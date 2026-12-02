@@ -1,3 +1,7 @@
+## 1.2.0-alpha.9 — MORPHOGENESIS (candidat expérimental)
+
+Exploration bornée et déterministe de compositions de transformations natives sur checkpoints HYDROS isolés, rapports de faisabilité sans score biologique, rejeu des candidats et recettes symboliques réévaluables localement. Pas de mutation du monde actif ni d’hérédité automatique. Module historique de rendu conservé.
+
 ## 1.2.0-alpha.8 — METAMORPHOSIS (candidat expérimental)
 
 Grammaire de division/fusion égales, filiation des incarnations régionales, vérification des reçus TRANSFIGURATIO, migration des articulations et partition vasculaire passive. Conservation des historiques PLASTICITAS par époques distinctes. Aucun nouveau corps ni matière créé par MORPHOS. Workspace stable non promu.

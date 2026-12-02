@@ -1,0 +1,24 @@
+name: MORPHOGENESIS search native candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: a184dc7223f4cf9f1929e08755b7407aa0994415
+          path: hydros-mpg
+          persist-credentials: false
+      - run: node --test tests/native-morphogenesis-search.test.js
+        env:
+          REQUIRE_MPG: '1'
+          MPG_HYDROS_ROOT: ${{ github.workspace }}/hydros-mpg
