@@ -11,6 +11,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+        env:
+          REQUIRE_BROWSER: '1'
+          MORPHOS_SCREENSHOTS: screenshots-cycle2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morphos-visual-smoke
+          path: screenshots-cycle2/
+          if-no-files-found: error
   hydros-cross:
     runs-on: ubuntu-latest
     steps:

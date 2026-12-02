@@ -50,7 +50,7 @@ else{
    const counts=[0,0,0,0];for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){const i=4*(y*canvas.width+x);if(pixels[i]>60)counts[Math.min(3,Math.floor(x*4/canvas.width))]++;}
    const error=gl.getError(),fits=document.documentElement.scrollWidth<=innerWidth+1;
    status.dataset.smoke=error===gl.NO_ERROR&&counts.every(n=>n>100)&&fits?'pass':'fail';
-   status.dataset.pixels=counts.join(',');status.dataset.error=String(error);status.dataset.viewport=String(innerWidth);status.dataset.fits=String(fits);
+   status.dataset.lod=lod;status.dataset.pixels=counts.join(',');status.dataset.error=String(error);status.dataset.viewport=String(innerWidth);status.dataset.fits=String(fits);
   }else requestAnimationFrame(render);
  }
  if(smoke){const params=new URLSearchParams(location.search);if(['near','mid','far'].includes(params.get('lod')))$('lod').value=params.get('lod');render(0);}else requestAnimationFrame(render);

@@ -12,3 +12,6 @@ applyDelta({upsert,remove}) accepts explicit full observations only for changed 
 
 ## Browser smoke test
 The native Node suite includes a Chromium/Chrome headless WebGL2 test when the executable is present (REQUIRE_BROWSER=1 forbids skipping). It renders the lab with near and far 3D LOD, requests desktop and narrow window sizes, reads actual framebuffer pixels for four figures, checks WebGL errors and horizontal overflow, and logs measured viewport. This uses software rendering and does not establish physical-device/mobile GPU performance or artistic acceptance.
+
+## CDP visual evidence
+A second browser test uses Chromium DevTools Protocol to set exact 1280×800 desktop and 390×844 mobile emulated viewport (not just window size), checks actual width, LOD, framebuffer output and WebGL errors. With MORPHOS_SCREENSHOTS set it captures PNG screenshots; CI uploads them as morphos-visual-smoke. This is software-rendered emulation and evidence for artistic review, not smartphone hardware or approval of the artistic style. Native CI now requires the browser and screenshot artifact.
