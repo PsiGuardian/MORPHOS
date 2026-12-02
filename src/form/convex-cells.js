@@ -88,3 +88,40 @@ export function convexCellMesh(cell){
  for(const f of cell.faces){const v=f.map(i=>cell.vertices[i]),n=faceNormal(v),c=mean(v);for(let i=0;i<v.length;i++){for(const p of [c,v[i],v[(i+1)%v.length]]){indices.push(indices.length);positions.push(...p);normals.push(...n);}}}
  return {version:1,cellId:cell.id,materialRef:structuredClone(cell.materialRef),positions,normals,indices,polyhedralVolumeM3:volumeM3,physicalEvaluation:'not-performed'};
 }
+
+// Continuous piecewise-affine shear x'=x+f(y), y'=y, z'=z.
+// Splitting at all knots makes the representation exact within the polyhedral model.
+export function shearConvexCell(cell,knots,attachments=[]){
+ const before=analyze(cell).volumeM3;
+ check(Array.isArray(knots)&&knots.length>=2&&knots.length<=18,'FORM shear knot budget');
+ const k=knots.map(p=>vec(p,2,-100,100,'shear knot'));
+ check(k.every((p,i)=>i===0||p[0]-k[i-1][0]>EPS),'FORM shear knot order');
+ const ys=cell.vertices.map(p=>p[1]);check(k[0][0]<=Math.min(...ys)&&k.at(-1)[0]>=Math.max(...ys),'FORM shear knot coverage');
+ const map=p=>{let i=k.findIndex(q=>q[0]>=p[1]-EPS);if(i<=0)i=1;if(i<0)i=k.length-1;const a=k[i-1],b=k[i],t=(p[1]-a[0])/(b[0]-a[0]);return [p[0]+a[1]+t*(b[1]-a[1]),p[1],p[2]];};
+ const planes=k.slice(1,-1).map(p=>({normal:[0,1,0],offsetM:p[0]}));
+ const partition=planes.length?fragmentConvexCell(cell,planes).cells:[structuredClone(cell)];
+ const cells=partition.map(c=>{const out={...c,vertices:c.vertices.map(map)};analyze(out);return out;});
+ const after=cells.reduce((s,c)=>s+measureConvexCell(c),0);check(close(before,after),'FORM shear volume residual');
+ const initial=remapConvexAttachments([cell],attachments);
+ const moved=initial.filter(a=>a.status==='unique').map(a=>({id:a.id,positionM:map(a.positionM)}));
+ const remapped=new Map(remapConvexAttachments(cells,moved).map(a=>[a.id,{...a,orientation:null}]));
+ return {version:1,cells,beforeM3:before,afterM3:after,residualM3:after-before,attachments:initial.map(a=>remapped.get(a.id)??{...a,orientation:null}),model:'continuous-piecewise-affine-shear',physicalEvaluation:'not-performed'};
+}
+// Ordered, explicitly supplied layers; their geometric fractions are not mass fractions.
+export function partitionConvexLaminate(cell,{normal,offsetsM,materials},registry){
+ const before=analyze(cell).volumeM3,n=plane({normal,offsetM:0}).normal;
+ check(Array.isArray(offsetsM)&&offsetsM.length>=1&&offsetsM.length<=16&&Array.isArray(materials)&&materials.length===offsetsM.length+1&&typeof registry?.get==='function','FORM laminate parameters');
+ offsetsM.forEach((v,i)=>{number(v,-200,200,'laminate offset');check(i===0||v-offsetsM[i-1]>EPS,'FORM laminate order');});
+ materials.forEach(r=>registry.get(ref(r)));let remaining=structuredClone(cell);const cells=[];
+ for(const d of offsetsM){const s=splitConvexCell(remaining,{normal:n,offsetM:d});check(s.negative&&s.positive,'FORM empty laminate layer');cells.push(s.negative);remaining=s.positive;}
+ cells.push(remaining);const layers=cells.map((c,i)=>({...c,materialRef:structuredClone(materials[i])})),volumes=layers.map(measureConvexCell),after=volumes.reduce((a,b)=>a+b,0);check(close(before,after),'FORM laminate residual');
+ return {version:1,cells:layers,geometricVolumeFractions:volumes.map(v=>v/after),beforeM3:before,afterM3:after,massFractions:null,inventoryCommitted:false,physicalEvaluation:'not-performed'};
+}
+// Coat an explicitly supplied convex inner cell by subtracting it from an enclosing outer cell.
+// Outer material describes the coating candidate, not an actual inventory acquisition.
+export function coatConvexCell(inner,outer){
+ const a=analyze(inner),b=analyze(outer);check(inner.id!==outer.id&&inner.vertices.every(v=>b.planes.every(p=>dot(p.normal,v)<=p.offsetM+EPS*4)),'FORM coating containment');
+ const planes=[];for(const p of a.planes)if(!planes.some(q=>norm(sub(p.normal,q.normal))<=EPS&&Math.abs(p.offsetM-q.offsetM)<=EPS))planes.push(p);
+ const shell=subtractConvexRegion(outer,planes);check(shell.removed&&close(shell.removedM3,a.volumeM3)&&shell.keptM3>1e-15,'FORM coating residual or empty shell');
+ return {version:1,core:structuredClone(inner),coating:shell.cells,coreM3:a.volumeM3,coatingM3:shell.keptM3,envelopeM3:b.volumeM3,physicalMassKg:null,inventoryCommitted:false,physicalEvaluation:'not-performed'};
+}
