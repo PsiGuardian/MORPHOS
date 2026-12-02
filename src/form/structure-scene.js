@@ -14,7 +14,7 @@ function fromProjection(p){
  });
  const links=p.links.map(({native:l})=>({key:key(scope,'link',l.id),kind:'axial-link',nativeId:l.id,bodyKeys:[key(scope,'body',l.a),key(scope,'body',l.b)],status:l.broken?'broken':'active',segmentM:l.broken?null:[l.anchorAWorldM,l.anchorBWorldM],native:l,surfaceAnchor:null,mechanicalRigidity:null}));
  const components=p.assemblies.map(a=>({key:key(scope,'component',a.bodyIds.slice().sort()),kind:'connected-component',bodyKeys:a.bodyIds.map(i=>key(scope,'body',i)),linkKeys:a.linkIds.map(i=>key(scope,'link',i)),rigidAssembly:false,architectureType:null,mechanicalStability:null}));
- return {version:1,scope,observationSchemaVersion:p.observationSchemaVersion??1,revision:p.revision,physicalTimeS:p.physicalTimeS,coordinateFrame:'hydros-world-meters',bodies,slots,links,components,contacts:p.contacts,balances:p.balances,unavailable:p.unavailable,terrainMesh:null,architectureCatalog:null,collapseEvent:null};
+ return {version:1,scope,observationSchemaVersion:p.observationSchemaVersion??1,revision:p.revision,...(p.observationSchemaVersion>=3?{grips:p.grips,joints:p.joints,actors:p.actors}:{}),physicalTimeS:p.physicalTimeS,coordinateFrame:'hydros-world-meters',bodies,slots,links,components,contacts:p.contacts,balances:p.balances,unavailable:p.unavailable,terrainMesh:null,architectureCatalog:null,collapseEvent:null};
 }
 export function projectStructureScene(scope,observation){return freeze(fromProjection(projectPhysicalWorld(scope,observation)));}
 function diff(a,b){const x=new Map(a.map(r=>[r.key,r])),y=new Map(b.map(r=>[r.key,r]));return {upsert:b.filter(r=>!x.has(r.key)||!eq(x.get(r.key),r)),remove:a.filter(r=>!y.has(r.key)).map(r=>r.key)};}
@@ -24,7 +24,7 @@ function stockChanges(changes){return changes.map(c=>{
  return {slotId:c.id,before:c.before,after:c.after,differenceG,heightChangeM:c.before&&c.after&&c.before.geometryModel==='reduced-column-volume'&&c.after.geometryModel==='reduced-column-volume'?c.after.heightM-c.before.heightM:null,volumeChangeM3:c.before&&c.after&&c.before.geometryModel==='reduced-column-volume'&&c.after.geometryModel==='reduced-column-volume'?c.after.volumeM3-c.before.volumeM3:null};
  });}
 export function projectStructureTransition(scope,previous,result){
- const old=projectStructureScene(scope,previous),transition=projectPhysicalTransition(scope,previous,result),frame=freeze(fromProjection(transition.projection)),changes=Object.fromEntries(['bodies','slots','links','components'].map(k=>[k,diff(old[k],frame[k])]));
+ const old=projectStructureScene(scope,previous),transition=projectPhysicalTransition(scope,previous,result),frame=freeze(fromProjection(transition.projection)),changes=Object.fromEntries(['bodies','slots','links','components',...(frame.observationSchemaVersion>=3?['grips']:[]),...(frame.observationSchemaVersion===5?['joints']:[])].map(k=>[k,diff(old[k],frame[k])]));
  const d=transition.delta,r=transition.receipt;
  const broken=d===null?[]:d.links.filter(c=>c.before?.broken===false&&c.after?.broken===true).map(c=>({linkId:c.id,bodyIds:[c.after.a,c.after.b],cause:r.kind==='detach'?'explicit-detachment':r.kind==='advance'?'native-advance-link-break':'unknown',nativeReceiptId:r.id??null}));
  return freeze({version:1,scope,status:transition.status,fromRevision:old.revision,toRevision:frame.revision,receipt:r,frame,changes,materialChanges:d===null?[]:stockChanges(d.slots),linkBreaks:broken,contacts:frame.contacts,collapseEvent:null});
