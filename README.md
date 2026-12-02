@@ -1,3 +1,7 @@
+## 1.2.0-alpha.5 — RENOVATIO (candidat expérimental)
+
+Suivi incrémental du renouvellement par région, constituant et phase. Séparation des variations observées et des transferts attestés, conservation des identités, audit du checkpoint par rejeu. Aucun déplacement de matière, rétablissement mécanique ou reconfiguration topologique créé par MORPHOS. Qualification en attente ; workspace stable non promu.
+
 ## 1.2.0-alpha.4 — HOMEOSTASIS (candidat expérimental)
 
 Projection régionale des déséquilibres, suivi longitudinal des compteurs d’intégrité et de réparation, phases et échantillons de pompage, vérification des transitions natives contiguës, reconstruction des fenêtres d’observation. Aucun score de vieillissement, durée de vie imposée ou restauration mécanique inférée. Qualification en attente ; workspace stable non promu.
