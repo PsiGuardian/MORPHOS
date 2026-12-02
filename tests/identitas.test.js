@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {humanIdentityProfile,humanoidPose,humanMorphology} from '../src/index.js';
+const profile=(sex='male',stage='adult',agentId=12,growth=1)=>humanIdentityProfile({agentId,sex,stage,growth});
+test('IDENTITAS deterministic restoration',()=>assert.deepEqual(profile(),humanIdentityProfile(JSON.parse(JSON.stringify({agentId:12,sex:'male',stage:'adult',growth:1})))));
+test('IDENTITAS shape not color',()=>{const m=profile(),f=profile('female');const part=(p,id)=>p.parts.find(x=>x.id===id);assert.ok(part(m,'torso').size[0]>part(f,'torso').size[0]);assert.ok(part(m,'waist').size[0]<part(f,'waist').size[0]);assert.equal(part(m,'torso').color,part(f,'torso').color);});
+test('IDENTITAS individual variation',()=>assert.notDeepEqual(profile().identity.visual,profile('male','adult',13).identity.visual));
+test('IDENTITAS native growth and unknowns',()=>{assert.ok(profile('female','juvenile',12,.5).leg.hip<profile().leg.hip);assert.equal(humanIdentityProfile({agentId:1}).stage,'unknown');assert.equal(humanIdentityProfile({agentId:1}).identity.native.growth,null);});
+test('IDENTITAS geometry and rig compatibility',()=>{for(const sex of ['male','female','unknown'])for(const stage of ['adult','juvenile','elder','unknown']){const p=profile(sex,stage);assert.deepEqual(p.joints.map(x=>x.id),humanMorphology().joints.map(x=>x.id));assert.equal(new Set(p.parts.map(x=>x.id)).size,p.parts.length);assert.ok(p.parts.every(x=>x.size.every(n=>Number.isFinite(n)&&n>0)));assert.ok(Object.values(humanoidPose(p,{moving:true,distance:.2}).angles).every(Number.isFinite));assert.deepEqual(p.equipment,[]);}});
+test('IDENTITAS rejects invalid native inputs',()=>{for(const input of [{},{agentId:-1},{agentId:1,sex:'x'},{agentId:1,growth:2}])assert.throws(()=>humanIdentityProfile(input),/IDENTITAS/);});

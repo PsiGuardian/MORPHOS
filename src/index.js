@@ -25,3 +25,5 @@ export * from './anatomy/anatomia.js';
 export * from "./anatomy/contractile.js";
 
 export * from './anatomy/graph-validation.js';
+
+export * from './anatomy/identitas.js';
