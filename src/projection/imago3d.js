@@ -36,7 +36,7 @@ export function human3DInstances(profile,pose,{lod='near',world=identity(),inclu
   active.add(id);
   const x=id==='head'?(pose?.headPitch??0):(pose?.angles?.[id]??0),z=id.startsWith('shoulder')?(pose?.shoulderSpread?.[id.at(-1)]??0):0;
   if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('IMAGO3D invalid pose');
-  const m=mm(j.parent===null?root:resolve(j.parent),matrix(transform(j.position,rot(x,z))));
+  const m=mm(j.parent===null?root:resolve(j.parent),matrix(transform(j.position,pose?.jointRotationsXYZW?.[id]??rot(x,z))));
   active.delete(id);matrices.set(id,m);return m;
  };
  const ids=new Set(),instances=[];

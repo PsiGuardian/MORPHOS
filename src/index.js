@@ -44,3 +44,4 @@ export * from './form/native-structure.js';
 export * from './projection/physical-observation.js';
 export * from './projection/representation-v1.js';
 export * from './projection/convergence-observation.js';
+export * from './anatomy/spatial-ik.js';

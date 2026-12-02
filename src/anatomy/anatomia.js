@@ -1,3 +1,4 @@
+import {point,matrix,transform} from '../core/math.js';
 import {validateAnatomicalGraph} from './graph-validation.js';
 // ANATOMIA v1: anatomical attachments, independent of renderer and transport.
 import {humanMorphology,humanoidPose} from './morphogenesis.js';
@@ -14,7 +15,7 @@ const humanWeights=[22,3,12,9,5,4,2,7,5,4,5,4,2,7,5,4];
 const animalWeights={mammoth:[40,13,7,8,8,8,8,8],wolf:[40,15,9,9,9,9,9],bird:[50,20,15,15],fish:[65,20,15]};
 function humanRegions(o){const profile=o.profile??humanMorphology(o.appearance),pose=o.resolvedPose??humanoidPose(profile,o.pose),joints=new Map(profile.joints.map(j=>[j.id,j]));
  const angles=id=>[id==='head'?pose.headPitch:pose.angles[id]??0,0,id.startsWith('shoulder')?pose.shoulderSpread[id.at(-1)]:0];
- const place=(id,p)=>{const j=joints.get(id),v=add(rotate(p,angles(id)),j.position);return j.parent?place(j.parent,v):v;};
+ const place=(id,p)=>{const j=joints.get(id),q=pose.jointRotationsXYZW?.[id],v=add(q?point(matrix(transform([0,0,0],q)),p):rotate(p,angles(id)),j.position);return j.parent?place(j.parent,v):v;};
  return humanParts.map((id,i)=>{const p=profile.parts.find(x=>x.id===id);return {id,parent:parentParts[id],attachment:p.parent,position:add(place(p.parent,p.position),pose.bodyOffsetM??[0,0,0]),size:[...p.size],weight:humanWeights[i]};});}
 function animalRegions(species,o){const data=ANIMAL_ANATOMY[species],rotations=animalNodeRotations({id:0,...o.pose,species}),map=new Map(data.regions.map(r=>[r.id,r]));
  const angles=id=>rotations[id]??[0,0,0];
