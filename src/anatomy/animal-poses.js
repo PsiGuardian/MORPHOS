@@ -27,7 +27,7 @@ export function animalRotationNodes(species){if(!Object.hasOwn(NODES,species))th
 export function writeAnimalNodeRotations(options,buffer,offset=0){
  const s=options.species,n=animalRotationNodes(s).length*3;
  if(!(buffer instanceof Float64Array)||!Number.isSafeInteger(offset)||offset<0||offset+n>buffer.length)throw Error('NATURA rotation buffer');
- const p=animalPose(options);buffer.fill(0,offset,offset+n);
+ const p=animalPose(options);if(!p.legs.every(Number.isFinite)||![p.head,p.trunk,p.tailZ,p.wing,p.tailY].every(Number.isFinite))throw Error('NATURA nonfinite pose');buffer.fill(0,offset,offset+n);
  if(s==='mammoth'||s==='wolf'){
   buffer[offset]=p.head;for(let i=0;i<4;i++)buffer[offset+3*(i+1)]=p.legs[i];
   if(s==='mammoth'){buffer[offset+15]=p.trunk;buffer[offset+20]=p.tailZ;}else buffer[offset+17]=p.tailZ;
