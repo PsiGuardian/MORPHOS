@@ -42,4 +42,48 @@ function createIdentityProfile(input,baseFactory){
  return {...p,sex,stage,identity:{version:2,visualAlgorithm:1,agentId:input.agentId,native:{sex,stage,growth},visual,geometryScale:overall,provenance:'procedural-visual-not-hereditary'},equipment:[]};
 }
 
-export function humanIdentityProfile(input){return createIdentityProfile(input,humanMorphology);}
+function faciesCorpus(profile){
+ const p=profile, {agentId,visual,native,geometryScale:s}=p.identity;
+ let seed=2166136261; for(const c of `facies:1:${agentId}`)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+ const range=(a,b)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return a+(b-a)*seed/4294967296;};
+ const detail={jaw:range(.84,1.15),chin:range(.85,1.15),cheeks:range(.88,1.12),eyeSpacing:range(.9,1.1),brow:range(.85,1.15),mouth:range(.85,1.15),ear:range(.85,1.15),limbBreadth:range(.89,1.11),trunkDepth:range(.9,1.1),hairVolume:range(.9,1.1)};
+ const byId=new Map(p.parts.map(q=>[q.id,q]));
+ const head=byId.get('head'), skin=head.color,hair=byId.get('hair').color;
+ const [w,h,d]=head.size;
+ const adult=native.stage==='adult'||native.stage==='elder';
+ const add=(id,parent,position,size,color,detail=true)=>p.parts.push({id,parent,kind:'ellipsoid',position,size,color,detail});
+ // Facial features expressed relative to the actual cranial envelope.
+ for(const side of [-1,1]){
+  const eye=byId.get('eye'+side);eye.position[0]=side*w*.19*detail.eyeSpacing;
+  const x=eye.position[0],y=eye.position[1];eye.position[2]=d*.5*Math.sqrt(Math.max(0,1-(2*x/w)**2-(2*y/h)**2));
+  add('facies-brow'+side,'head',[x,h*.19,d*.43],[w*.20*detail.brow,h*.038,d*.055],hair);
+  add('facies-cheek'+side,'head',[side*w*.26,-h*.10,d*.35],[w*.25*detail.cheeks,h*.22,d*.20],skin);
+  add('facies-ear'+side,'head',[side*w*.49,-h*.02,-d*.025],[w*.15*detail.ear,h*.25*detail.ear,d*.20],skin);
+ }
+ add('facies-jaw','head',[0,-h*.28,d*.12],[w*.72*detail.jaw,h*.39,d*.69],skin);
+ add('facies-chin','head',[0,-h*.43,d*.20],[w*.34*detail.chin,h*.17,d*.32],skin);
+ add('facies-mouth','head',[0,-h*.25,d*.47],[w*.31*detail.mouth,h*.045,d*.04],0x754a39);
+ const cap=byId.get('hair');cap.size[0]*=detail.hairVolume;cap.size[2]*=detail.hairVolume;
+ if(visual.hairStyle===1)for(const side of [-1,1])add('facies-lock'+side,'head',[side*w*.44,-h*.15,-d*.13],[w*.19,h*.53*visual.hairLength,d*.37],hair);
+ if(visual.hairStyle===2)for(const side of [-1,1])add('facies-crown'+side,'head',[side*w*.20,h*.39,-d*.13],[w*.32,h*.27,d*.46],hair);
+ const torso=byId.get('torso');torso.size[2]*=detail.trunkDepth;
+ const waist=byId.get('waist');waist.size[2]*=detail.trunkDepth;
+ for(const part of p.parts)if(/^(upper-arm|forearm|shin|short-leg)/.test(part.id)){part.size[0]*=detail.limbBreadth;part.size[2]*=detail.limbBreadth;}
+ // Add a continuous abdominal transition, not an item of equipment.
+ add('corpus-abdomen','body',[0,(torso.position[1]+waist.position[1])*.5,0],[Math.min(torso.size[0],waist.size[0])*.96,.30*s,Math.min(torso.size[2],waist.size[2])*.98],skin,false);
+ // Adult chest contour convention; no sex inference from geometry.
+ if(adult&&native.sex==='female')for(const side of [-1,1])add('corpus-chest'+side,'body',[side*torso.size[0]*.19,torso.position[1]+torso.size[1]*.10,torso.size[2]*.39],[torso.size[0]*.35,torso.size[1]*.29,torso.size[2]*.37],skin,false);
+ p.identity.visualAlgorithm=2;p.identity.visual={...visual,...detail};
+ // Eye socket follows the actual eye centres.
+ const eyes=p.sockets.find(q=>q.id==='eyes');if(eyes){const e=byId.get('eye1');eyes.position=[0,e.position[1],e.position[2]];p.eyeHeightM=p.joints.find(q=>q.id==='head').position[1]+e.position[1];}
+ return p;
+}
+
+// Algorithm 1 is retained for existing saved visual identities.
+export function humanIdentityProfile(input){
+ const algorithm=input?.visualAlgorithm??1;
+ if(algorithm!==1&&algorithm!==2)throw Error('IDENTITAS unsupported visual algorithm');
+ const profile=createIdentityProfile(input,humanMorphology);
+ return algorithm===2?faciesCorpus(profile):profile;
+}
+

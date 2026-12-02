@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {humanIdentityProfile,humanoidPose} from '../src/index.js';
+const input={agentId:27,sex:'female',stage:'adult',growth:1};
+const v2=(i={})=>humanIdentityProfile({...input,...i,visualAlgorithm:2});
+test('FACIES legacy default retained',()=>assert.deepEqual(humanIdentityProfile(input),humanIdentityProfile({...input,visualAlgorithm:1})));
+test('FACIES explicit version and replay',()=>{const p=v2();assert.equal(p.identity.visualAlgorithm,2);assert.deepEqual(p,humanIdentityProfile(JSON.parse(JSON.stringify({...input,visualAlgorithm:2}))));assert.throws(()=>humanIdentityProfile({...input,visualAlgorithm:3}),/unsupported/);});
+test('FACIES diverse geometry',()=>{const a=v2(),b=v2({agentId:28});assert.notDeepEqual(a.identity.visual,b.identity.visual);assert.notDeepEqual(a.parts.find(x=>x.id==='facies-jaw').size,b.parts.find(x=>x.id==='facies-jaw').size);});
+test('CORPUS finite geometry and legacy rig',()=>{for(const sex of ['male','female','unknown'])for(const stage of ['adult','juvenile','elder','unknown'])for(const growth of [.38,1]){const p=v2({sex,stage,growth});const base=humanIdentityProfile({...input,sex,stage,growth});assert.deepEqual(p.joints,base.joints);assert.equal(new Set(p.parts.map(x=>x.id)).size,p.parts.length);assert.ok(p.parts.every(x=>x.position.every(Number.isFinite)&&x.size.every(n=>Number.isFinite(n)&&n>0)));assert.ok(p.parts.every(x=>p.joints.some(j=>j.id===x.parent)));assert.ok(Object.values(humanoidPose(p,{moving:true,distance:.1}).angles).every(Number.isFinite));assert.deepEqual(p.equipment,[]);}});
+test('CORPUS adult contour is not applied to children or unknown sex',()=>{assert.ok(v2().parts.some(x=>x.id==='corpus-chest1'));for(const i of [{stage:'juvenile'},{sex:'unknown'},{sex:'male'},{stage:'unknown'}])assert.ok(!v2(i).parts.some(x=>x.id.startsWith('corpus-chest')));});
+test('FACIES eye socket follows eye geometry',()=>{const p=v2(),e=p.parts.find(x=>x.id==='eye1'),s=p.sockets.find(x=>x.id==='eyes');assert.deepEqual(s.position,[0,e.position[1],e.position[2]]);assert.equal(p.eyeHeightM,p.joints.find(x=>x.id==='head').position[1]+e.position[1]);});
