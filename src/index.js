@@ -36,3 +36,4 @@ export * from './anatomy/vestis.js';
 export * from './anatomy/natura.js';
 export * from './projection/imago3d.js';
 export * from './projection/observatorium.js';
+export * from './projection/human-population.js';

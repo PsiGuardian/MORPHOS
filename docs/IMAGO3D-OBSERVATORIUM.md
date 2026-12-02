@@ -3,3 +3,6 @@ humanUnitMesh uses a bounded cache of nine immutable mesh keys (box, ellipsoid, 
 
 ## Laboratory
 Run npm run lab; open http://127.0.0.1:8080/examples/imago3d/index.html. WebGL2 instanced rendering adapter in the example only (no renderer dependency in core). Synthetic adult male/female paired identity seed, juvenile and gestation fixture; monochrome, LOD, action and orbit controls. The browser has not been run in this session. A CPU smoke benchmark now runs in npm test for 100, 1000 and 5000 profiles; logs are not GPU or FPS measurements. No timing threshold claimed.
+
+## Incremental population
+Human3DPopulation.sync(entries) takes a complete roster (max 10,000). Entry: {identity,physiology?,action?,lod?,world?}; absent agents are removed. A canonical identity/physiology key separates immutable profile cache from pose/world/LOD frame cache. Unchanged frames are reused by reference; pose-only changes do not regenerate morphology. Duplicate IDs/invalid input reject before changing roster. Outputs recursively frozen; clients apply actor upserts/removals. The method still validates/compares each roster entry (O(N)); not an event-stream delta API, nor a GPU benchmark. CPU smoke benchmark exercises 5,000 cold, unchanged and one dirty actor. No stable performance threshold claimed.
