@@ -39,7 +39,7 @@ jobs:
           REQUIRE_HYDROS: '1'
           HYDROS_ROOT: ${{ github.workspace }}/hydros-native
   candidate-archive:
-    needs: [test, hydros-cross, coupling-cross]
+    needs: [test, hydros-cross, coupling-cross, animal-assets-cross]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -87,3 +87,23 @@ jobs:
           REQUIRE_COUPLING: '1'
           ZETA_ROOT: ${{ github.workspace }}/zeta-native
           COUPLING_ROOT: ${{ github.workspace }}/coupling-native
+
+  animal-assets-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ARKHE
+          ref: 4c79358b0dafbc273d954539cce35e0dd012c6c6
+          path: arkhe-native
+          persist-credentials: false
+      - run: node --test tests/native-animal-assets.test.js
+        env:
+          REQUIRE_ARKHE: '1'
+          ARKHE_ROOT: ${{ github.workspace }}/arkhe-native
