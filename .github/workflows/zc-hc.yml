@@ -1,0 +1,29 @@
+name: ZC HC native interoperability
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 477cb706c6d5c3b2033873a29ec73870377330e8
+          path: zeta-zc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: d06e3dea8dfbb495094651f6e1b566b71652d318
+          path: hydros-hc
+          persist-credentials: false
+      - run: node --test tests/zc-hc.test.js tests/native-zc-hc.test.js
+        env:
+          REQUIRE_ZC_HC: '1'
+          ZC_ZETA_ROOT: ${{ github.workspace }}/zeta-zc
+          HC_HYDROS_ROOT: ${{ github.workspace }}/hydros-hc

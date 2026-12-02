@@ -56,3 +56,5 @@ export * from './anatomy/vestis-textile.js';
 export * from './anatomy/vestis-correction.js';
 export * from './anatomy/vestis-native.js';
 export * from './anatomy/natura-morphology.js';
+export * from './projection/biological-events.js';
+export * from './projection/mechanical-anatomy.js';
