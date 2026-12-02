@@ -10,7 +10,8 @@
     ".": "./src/index.js",
     "./worker/node": "./adapters/worker/node.js",
     "./worker/browser": "./adapters/worker/browser.js",
-    "./worker/transport": "./adapters/worker/transport.js"
+    "./worker/transport": "./adapters/worker/transport.js",
+    "./coupling": "./adapters/coupling/human-identity.js"
   },
   "scripts": {
     "test": "node --test",
