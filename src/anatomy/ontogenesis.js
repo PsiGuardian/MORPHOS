@@ -27,11 +27,20 @@ export function proposeAnatomyAdmission({graph,actorId,primaryRegionId,segments,
  });
  check(byRegion.has(primaryRegionId),'primary region absent');const jointIds=new Set(),pairs=new Set();
  const connections=joints.map(j=>{
-  fields(j,['id','fromRegionId','toRegionId','maxGapM','maxForceN','maxTorqueNm']);id(j.id);
+  fields(j,['id','fromRegionId','toRegionId','maxGapM','maxForceN','maxTorqueNm'],['kind','axisWorld','min','max','limitTolerance','maxAxisErrorRad','maxMotorEffort']);id(j.id);
   const a=byRegion.get(j.fromRegionId),b=byRegion.get(j.toRegionId),key=JSON.stringify([a,b].sort());
   check(a&&b&&a!==b&&!jointIds.has(j.id)&&!pairs.has(key)&&positive(j.maxGapM)&&j.maxGapM>=1e-5&&j.maxGapM<=.05&&nonnegative(j.maxForceN)&&nonnegative(j.maxTorqueNm),'joint proposal');
   jointIds.add(j.id);pairs.add(key);
-  return {id:j.id,a,b,kind:'ball',contactIndex:'centroid',maxGapM:j.maxGapM,maxForceN:j.maxForceN,maxTorqueNm:j.maxTorqueNm};
+  const kind=j.kind??'ball',extra=['axisWorld','min','max','limitTolerance','maxAxisErrorRad','maxMotorEffort'];
+  check(['ball','hinge','slider'].includes(kind),'joint kind');
+  const native={id:j.id,a,b,kind,contactIndex:'centroid',maxGapM:j.maxGapM,maxForceN:j.maxForceN,maxTorqueNm:j.maxTorqueNm};
+  if(kind==='ball'){check(extra.every(k=>j[k]===undefined),'ball joint has no axis or motor');return native;}
+  const bound=kind==='hinge'?3:100,cap=kind==='hinge'?j.maxTorqueNm:j.maxForceN,motor=j.maxMotorEffort??0;
+  check(Array.isArray(j.axisWorld)&&j.axisWorld.length===3&&j.axisWorld.every(Number.isFinite)&&Math.abs(Math.hypot(...j.axisWorld)-1)<1e-8,'explicit unit world axis');
+  check(Number.isFinite(j.min)&&Number.isFinite(j.max)&&j.min>=-bound&&j.min<=0&&j.max>=0&&j.max<=bound&&j.min<j.max,'joint limits');
+  check(Number.isFinite(j.limitTolerance)&&j.limitTolerance>=1e-5&&j.limitTolerance<=.05&&Number.isFinite(j.maxAxisErrorRad)&&j.maxAxisErrorRad>=.001&&j.maxAxisErrorRad<=.2,'joint tolerances');
+  check(nonnegative(motor)&&motor<=cap,'motor capacity');
+  return {...native,axisWorld:copy(j.axisWorld),min:j.min,max:j.max,limitTolerance:j.limitTolerance,maxAxisErrorRad:j.maxAxisErrorRad,maxMotorEffort:motor};
  });
  const primaryBodyId=byRegion.get(primaryRegionId),connected=new Set([primaryBodyId]);for(let i=0;i<bodies.length;i++)for(const j of connections){if(connected.has(j.a))connected.add(j.b);if(connected.has(j.b))connected.add(j.a);}
  check(connected.size===bodies.length,'disconnected proposal');
