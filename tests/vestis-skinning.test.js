@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolveSkinnedEquipment,equipmentOverlapCandidates,MaterialRegistry,transform,matrix,identity,humanIdentityProfile,humanActionPose,human3DInstances} from '../src/index.js';
+const registry=new MaterialRegistry();
+registry.register({schemaVersion:1,id:'material:skin',revision:1,physicalRef:{id:'physical:skin',revision:1},provenance:{kind:'lab-fiction',source:'test'},visual:{baseColor:[.4,.2,.7],roughness:.7,metalness:0,opacity:1,structure:{kind:'granular',scaleM:.002,contrast:.3},seed:27}});
+const design={schemaVersion:1,designId:'design:test',revision:1,status:'confirmed',rootNodeId:'n',nodes:[{id:'n',kind:'box',sizeM:[1,1,1],materialRef:{id:'material:skin',revision:1},transform:transform()}],joints:[],sockets:[]};
+const req={ownerId:'human:7',itemId:'item:1',bindPlacement:identity(),bindFrames:{a:identity(),b:identity()},poseFrames:{a:identity(),b:matrix(transform([.2,0,0]))},bindings:{n:{kind:'blend',fromJoint:'a',toJoint:'b',axis:1,minM:-.5,maxM:.5}}};
+const port=async()=>({version:1,ownerId:req.ownerId,itemId:req.itemId,status:'acquired',authority:'fixture',design});
+test('VESTIS skin blend follows explicit joints without inventing acquisition',async()=>{const r=await resolveSkinnedEquipment(req,port,registry);assert.equal(r.status,'projected');const p=r.parts[0];assert.ok(Math.abs(p.bounds.max[0]-.7)<1e-12);assert.equal(p.volumeM3,null);assert.ok(p.normals.every(Number.isFinite));assert.equal((await resolveSkinnedEquipment(req,async()=>null,registry)).parts.length,0);await assert.rejects(resolveSkinnedEquipment({...req,bindings:{}},port,registry),/coverage/);});
+test('VESTIS broad phase reports possible overlaps only',async()=>{const r=await resolveSkinnedEquipment(req,port,registry);const o=equipmentOverlapCandidates(r,[{id:'torso',bounds:{min:[0,0,0],max:[1,1,1]}}]);assert.equal(o.pairs.length,1);assert.equal(o.method,'AABB candidates only');});
+test('IMAGO optional joint frames preserve rigid attachment data',()=>{const p=humanIdentityProfile({agentId:7,sex:'female',stage:'adult',growth:1,visualAlgorithm:2});const f=human3DInstances(p,humanActionPose(p),{includeJointFrames:true});assert.equal(Object.keys(f.jointFrames).length,p.joints.length);assert.equal(f.jointFrames.body.length,16);});

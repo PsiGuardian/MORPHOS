@@ -24,7 +24,7 @@ export function humanUnitMesh(kind,lod='near'){
  return meshes.get(key);
 }
 const rot=(x,z)=>{const a=x/2,b=z/2;return [Math.sin(a)*Math.cos(b),-Math.sin(a)*Math.sin(b),Math.cos(a)*Math.sin(b),Math.cos(a)*Math.cos(b)];};
-export function human3DInstances(profile,pose,{lod='near',world=identity()}={}){
+export function human3DInstances(profile,pose,{lod='near',world=identity(),includeJointFrames=false}={}){
  if(profile?.version!==1||!Object.hasOwn(lods,lod)||!Array.isArray(profile.joints)||!Array.isArray(profile.parts)||profile.joints.length>64||profile.parts.length>256)throw Error('IMAGO3D profile');
  rigidInverse(world);
  const joints=new Map(profile.joints.map(j=>[j.id,j])),matrices=new Map(),active=new Set();
@@ -42,7 +42,7 @@ export function human3DInstances(profile,pose,{lod='near',world=identity()}={}){
  const ids=new Set(),instances=[];
  for(const p of profile.parts){if(ids.has(p.id))throw Error('IMAGO3D duplicate part');ids.add(p.id);if(lod==='far'&&p.detail)continue;const mesh=humanUnitMesh(p.kind,lod);instances.push({partId:p.id,meshKey:mesh.key,color:p.color,matrix:mm(resolve(p.parent),matrix(transform(p.position,[0,0,0,1],p.size)))});}
  const sockets=Object.fromEntries((profile.sockets??[]).map(s=>[s.id,mm(resolve(s.joint),matrix(transform(s.position)))]));
- return {version:1,lod,instances,sockets,physicalEvaluation:'not-performed'};
+ return {version:1,lod,instances,sockets,...(includeJointFrames?{jointFrames:Object.fromEntries(profile.joints.map(j=>[j.id,resolve(j.id)]))}:{}),physicalEvaluation:'not-performed'};
 }
 export function diffHuman3DInstances(previous,next){
  const a=new Map(previous.instances.map(p=>[p.partId,p])),b=new Map(next.instances.map(p=>[p.partId,p]));
