@@ -63,3 +63,5 @@ export * from './anatomy/ontogenesis.js';
 export * from './anatomy/compartimenta.js';
 
 export * from './anatomy/interiora.js';
+
+export * from './anatomy/vascularia.js';
