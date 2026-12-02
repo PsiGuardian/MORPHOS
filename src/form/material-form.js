@@ -41,7 +41,7 @@ export function proposeMaterialForm(design,operation,registry){
     const f='xyz'[a]+(sign<0?'-':'+');if(!faces.includes(f))continue;
     const size=[...n.sizeM],pos=[0,0,0];size[a]=t;pos[a]=sign*(n.sizeM[a]/2+t/2);
     for(let b=0;b<a;b++){const minus=faces.includes('xyz'[b]+'-')?t:0,plus=faces.includes('xyz'[b]+'+')?t:0;size[b]+=minus+plus;pos[b]=(plus-minus)/2;}
-    child('cover-'+f,size,pos,operation.materialRef);
+    child('cover-'+ 'xyz'[a]+'-'+(sign<0?'negative':'positive'),size,pos,operation.materialRef);
    }
   }
   check(d.nodes.length+parts.length<=LIMITS.nodes,'FORM II node budget');
