@@ -40,7 +40,7 @@ jobs:
           REQUIRE_HYDROS: '1'
           HYDROS_ROOT: ${{ github.workspace }}/hydros-native
   candidate-archive:
-    needs: [test, hydros-cross, coupling-cross, animal-assets-cross, physical-observation-cross]
+    needs: [test, hydros-cross, coupling-cross, animal-assets-cross, physical-observation-cross, structura-cross]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -133,3 +133,28 @@ jobs:
         env:
           REQUIRE_HYDROS_OBSERVATION: '1'
           HYDROS_OBSERVATION_ROOT: ${{ github.workspace }}/hydros-observation
+
+  structura-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: f5f86d8d0dd279a2231a38c56b221bda7c0d3013
+          path: hydros-structura
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/COUPLING
+          ref: c254a7dba22fa683289c470b0cda61f788fab428
+          path: coupling-structura
+          persist-credentials: false
+      - run: node --test tests/native-structura-scene.test.js
+        env:
+          REQUIRE_STRUCTURA: '1'
+          STRUCTURA_HYDROS_ROOT: ${{ github.workspace }}/hydros-structura
+          STRUCTURA_COUPLING_ROOT: ${{ github.workspace }}/coupling-structura
