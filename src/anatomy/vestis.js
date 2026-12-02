@@ -13,7 +13,7 @@ export async function resolveWornEquipment({ownerId,itemId,bodySocket,objectSock
  if(r.status!=='acquired')return {version:1,status:'unavailable',parts:[]};
  check(r.design?.status==='confirmed'&&typeof r.authority==='string'&&r.authority.length>0,'VESTIS confirmed design required');
  const shape=compileShape(r.design,registry),m=attachRigid(shape,objectSocket,bodyMatrix);
- return {version:1,status:'projected',ownerId,itemId,bodySocket,authority:r.authority,parts:shape.parts.map(p=>({...p,matrix:mm(m,p.matrix)})),collisionEvaluation:'not-performed'};
+ return {version:1,status:'projected',ownerId,itemId,bodySocket,authority:r.authority,parts:shape.parts.map(p=>{const matrix=mm(m,p.matrix),min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];for(let i=0;i<p.positions.length;i+=3){const q=point(matrix,p.positions.slice(i,i+3));check(q.every(Number.isFinite),'VESTIS placed bounds');q.forEach((x,k)=>{min[k]=Math.min(min[k],x);max[k]=Math.max(max[k],x);});}return {...p,matrix,bounds:{min,max}};}),collisionEvaluation:'not-performed'};
 }
 
 // Explicit renderer-neutral skin binding, not a textile mechanics solver.

@@ -1,4 +1,5 @@
 import {humanIdentityProfile} from './identitas.js';
+import {anatomicalIdentityGraph} from './anatomia.js';
 
 // Physiological observation, separate from permanent identity.
 export function projectPhysiognomia(input,state={}){
@@ -6,7 +7,7 @@ export function projectPhysiognomia(input,state={}){
  const p=humanIdentityProfile(input);
  const copy=structuredClone(p);
  const progress=state.gestationProgress??null;
- if(progress!==null&&(!Number.isFinite(progress)||progress<0||progress>1||p.identity.native.sex!=="female"||!["adult","elder"].includes(p.identity.native.stage)))throw Error("PHYSIOGNOMIA gestation");
+ if(progress!==null&&(!Number.isFinite(progress)||progress<0||progress>1||(progress>0&&(p.identity.native.sex!=="female"||!["adult","elder"].includes(p.identity.native.stage)))))throw Error("PHYSIOGNOMIA gestation");
  const native={};
  for(const k of ["health","satiety","hydration","energy","rest"]){
   const v=state[k]??null;
@@ -16,7 +17,7 @@ export function projectPhysiognomia(input,state={}){
  const source=state.aetas??null;
  let damage=null;
  if(source!==null){
-  const ids=["torso","neck","head","waist","upper-armL","forearmL","palmL","short-legL","shinL","footL","upper-armR","forearmR","palmR","short-legR","shinR","footR"];
+  const ids=anatomicalIdentityGraph(p).regions.map(r=>r.id);
   if(source.version!==1||source.organismKey!==`human:${input.agentId}`||!Number.isSafeInteger(source.tick)||source.tick<0||!Array.isArray(source.regionIds)||!Array.isArray(source.damagePpm)||source.regionIds.length!==ids.length||source.damagePpm.length!==ids.length||!ids.every((id,i)=>source.regionIds[i]===id&&Number.isSafeInteger(source.damagePpm[i])&&source.damagePpm[i]>=0&&source.damagePpm[i]<=1000000))throw Error("PHYSIOGNOMIA AETAS identity/region");
   damage=ids.map((id,i)=>({id,damagePpm:source.damagePpm[i]}));
  }

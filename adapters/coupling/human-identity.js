@@ -16,7 +16,7 @@ export function snapshotCoupledHuman(actor,{tick,visualAlgorithm,action,lod,worl
  if(Object.hasOwn(v,'gestation')){
   const g=v.gestation;
   if(g===null)gestationProgress=0;
-  else{check(g&&Number.isSafeInteger(g.conceived)&&Number.isSafeInteger(g.due)&&g.conceived>=0&&g.due>g.conceived&&tick>=g.conceived&&tick<g.due,'IDENTITAS invalid native gestation/tick');gestationProgress=(tick-g.conceived)/(g.due-g.conceived);}
+  else{check(v.sex==='female'&&['adult','elder'].includes(v.stage),'IDENTITAS inconsistent native gestation');check(g&&Number.isSafeInteger(g.conceived)&&Number.isSafeInteger(g.due)&&g.conceived>=0&&g.due>g.conceived&&tick>=g.conceived&&tick<g.due,'IDENTITAS invalid native gestation/tick');gestationProgress=(tick-g.conceived)/(g.due-g.conceived);}
  }
  if(aetas!=null)check(aetas.tick===tick&&aetas.organismKey==='human:'+actor.agentId,'IDENTITAS inconsistent AETAS observation');
  const physiology={version:1,gestationProgress,health:v.health??null,satiety:v.satiety??null,hydration:v.hydration??null,energy:v.energy??null,rest:v.rest??null,...(aetas==null?{}:{aetas:structuredClone(aetas)})};
