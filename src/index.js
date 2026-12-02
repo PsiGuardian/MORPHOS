@@ -50,3 +50,4 @@ export * from './anatomy/coordinated-pose.js';
 export * from './anatomy/visual-atlas.js';
 export * from './anatomy/vestis-triangles.js';
 export * from './projection/imago3d-packed.js';
+export * from './form/convex-cells.js';
