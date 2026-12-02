@@ -1,3 +1,7 @@
+## 1.2.0-alpha.11 — SELECTIO (candidat expérimental)
+
+Expérimentations contextuelles multitâches sur checkpoints natifs distincts, fronts de Pareto explicites avec témoin, exclusion des mesures indisponibles, rejeu et export des résultats contextuels. Aucune sélection, admission ni connaissance personnelle automatique. Suite générale alpha.10 : échec du smoke WebGL2 à investiguer, test conservé.
+
 ## 1.2.0-alpha.10 — ADAPTATIO (candidat expérimental)
 
 Exploration morphologique sous contraintes explicites, regroupement des instantanés natifs exactement égaux, protocoles comparatifs sur états isolés, déplacements et travail natifs, indicateurs homéostatiques avec disponibilité explicite, réévaluation locale des recettes et export de résultats expérimentaux non personnels. Aucun score de fitness, sélection biologique ou admission automatique.
