@@ -71,3 +71,5 @@ export * from './anatomy/angiogenesis.js';
 export * from './anatomy/perfusio.js';
 
 export * from './anatomy/regeneratio.js';
+
+export * from './anatomy/homeostasis.js';

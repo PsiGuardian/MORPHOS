@@ -1,3 +1,7 @@
+## 1.2.0-alpha.4 — HOMEOSTASIS (candidat expérimental)
+
+Projection régionale des déséquilibres, suivi longitudinal des compteurs d’intégrité et de réparation, phases et échantillons de pompage, vérification des transitions natives contiguës, reconstruction des fenêtres d’observation. Aucun score de vieillissement, durée de vie imposée ou restauration mécanique inférée. Qualification en attente ; workspace stable non promu.
+
 ## 1.2.0-alpha.3 — REGENERATIO (candidat expérimental)
 
 Cartographie anatomique de l’intégrité native, vérification des reçus de réparation HYDROS, transferts solides et bilans de travail, continuité des attaches, géométries natives et restauration par reprojection. Aucun soin, remeshing ou rétablissement mécanique créé par MORPHOS. Qualification en attente ; workspace stable non promu.
