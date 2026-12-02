@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "compiler": "0.4.0",
+  "design": {
+    "designId": "design:lab-27",
+    "joints": [],
+    "nodes": [
+      {
+        "id": "layer",
+        "kind": "box",
+        "materialRef": {
+          "id": "material:lab-amber",
+          "revision": 1
+        },
+        "parentId": "root",
+        "sizeM": [
+          0.75,
+          0.045,
+          0.6
+        ],
+        "transform": {
+          "position": [
+            0,
+            0.10250000000000001,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "contourM": [
+          [
+            -0.5,
+            -0.4
+          ],
+          [
+            0.5,
+            -0.4
+          ],
+          [
+            0.5,
+            0.4
+          ],
+          [
+            -0.5,
+            0.4
+          ]
+        ],
+        "id": "plate",
+        "kind": "sheet",
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "parentId": "root",
+        "thicknessM": 0.035,
+        "transform": {
+          "position": [
+            0,
+            0.0175,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "root",
+        "kind": "group",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "top",
+        "kind": "box",
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "parentId": "root",
+        "sizeM": [
+          0.45,
+          0.055,
+          0.35
+        ],
+        "transform": {
+          "position": [
+            0,
+            0.19749999999999998,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "revision": 2,
+    "rootNodeId": "root",
+    "schemaVersion": 1,
+    "sockets": [],
+    "status": "candidate"
+  },
+  "operation": {
+    "kind": "stack",
+    "nodeIds": [
+      "plate",
+      "layer",
+      "top"
+    ],
+    "baseM": [
+      0,
+      0,
+      0
+    ],
+    "gapM": 0.045
+  },
+  "beforeHash": "5ebec32054d7b8e3",
+  "afterHash": "8e6c4614919f05a2",
+  "details": {
+    "kind": "stack",
+    "affected": [
+      "plate",
+      "layer",
+      "top"
+    ],
+    "outputs": [
+      "plate",
+      "layer",
+      "top"
+    ],
+    "removedLocalM3": 0,
+    "heightM": 0.22500000000000003,
+    "note": "Ordered rectangular layers in parent frame; no bonding, compression or external collision evaluation."
+  },
+  "balance": {
+    "kind": "analytic-part-sum-not-union",
+    "removedWorldM3": 0,
+    "materials": [
+      {
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "beforeKnownM3": 0.0366625,
+        "afterKnownM3": 0.0366625,
+        "beforeUnknownParts": 0,
+        "afterUnknownParts": 0
+      },
+      {
+        "materialRef": {
+          "id": "material:lab-amber",
+          "revision": 1
+        },
+        "beforeKnownM3": 0.02025,
+        "afterKnownM3": 0.02025,
+        "beforeUnknownParts": 0,
+        "afterUnknownParts": 0
+      }
+    ],
+    "occupiedM3": null,
+    "physicalMassKg": null
+  },
+  "physicalEvaluation": "not-performed"
+}

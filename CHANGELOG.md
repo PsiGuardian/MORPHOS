@@ -1,0 +1,54 @@
+## 1.1.6 — ANATOMIA : nouvelles APIs de géométrie circulatoire liée au rig et d’agrégation exacte. Aucun retrait de morphologie. Descripteurs GLB compilés, limites dans `docs/ANATOMIA.md`.
+
+# 0.6.0 — EMERGENCE
+
+- Extension `adapters/zeta` : politique paramétrique random/adaptive et orchestrateur de référence.
+- Port FABRICA/HYDROS V1 préservé ; apprentissage fondé sur les résultats réels du domaine de laboratoire.
+- Copie de paramètres réussis à l'occasion d'échanges horizontaux CONFLUENCE.
+- Checkpoints locaux, reprise par ID et contrôle croisé de reçus.
+- Pas de mutation du noyau ZETA ni du domaine HYDROS ; aucune confirmation physique en mode laboratoire.
+
+# 0.5.0 — FABRICA
+
+- Client transactionnel indépendant, contrat de domaine V1 et schémas.
+- Inventaire de laboratoire à masses entières, réservations, débit atomique en mémoire, déchets et rejeu.
+- 19 tests supplémentaires, 184 transactions mesurées, anciens journaux et caches compatibles.
+- Aucun adaptateur HYDROS réel disponible, aucun artefact physiquement confirmé.
+
+# 0.4.0 — FORM
+
+- Dix opérations géométriques candidates, secteurs polygonaux, pli à deux panneaux, longueur discrète des hélices et des tresses, assemblage/placement/couches.
+- Bilans analytiques sans volume occupé ni masse, historique borné et rejeu, deux schémas V1.
+- 18 tests supplémentaires, compatibilité 65 designs, 50 poses et 8 vues, laboratoire FR/EN, 16 PNG et benchmark.
+- R1 et descriptions historiques préservés, aucune fabrication autorisée, aucun autre framework modifié.
+
+# 0.3.0 — IMAGO
+
+- Rasterisation orthographique CPU RGBA8 avec z-buffer opaque et composition translucide par pixel.
+- Préparation immuable, quantification de phase et de vue, cache LRU exact et file bornée à révisions.
+- Métadonnées V1, laboratoire, export PNG Node et navigateur (ce dernier non validé), 18 tests supplémentaires et benchmark reproductible.
+- Les descriptions V1 restent valides ; clés de cache invalidées. Aucun autre framework modifié.
+
+# Changelog
+## 0.1.0 — GENESIS
+- Noyau indépendant ES modules ; registre matière ouverte, arbre, six primitives et repères rigides.
+- Validation bornée et données canonisées, cache LRU abstrait et aperçu Canvas autonome.
+- Fixtures, schémas V1, tests unitaires et benchmark ; contrôle navigateur bloqué par politique administrateur.
+
+## 0.2.0 — CORPUS
+- Profils anatomiques génériques, cinématique directe, charnières/rotules/fixes, clips et fallback explicite.
+- Équipements rigides et segmentés, rebind, second point de prise en diagnostic, AABB.
+- Laboratoire, schémas, deux exemples sérialisés, 16 nouveaux tests, audit de compatibilité et benchmark.
+- Les clés de cache sont invalidées par la version du compilateur ; aucun changement de format GENESIS. RIG-001 non disponible, navigateur bloqué.
+
+## 0.5.1 — FABRICA / HYDROS
+- Adaptateur de vérification géométrique V1 pour HYDROS FABRICATION, extension parallèle de 0.6.4.
+- Aucun changement des opérations FORM, de CORPUS ou d'IMAGO ; contrat transactionnel et compilation 0.4.0 préservés.
+- Banc de 19 tests croisés, 184 transactions et rejeu, données synthétiques ; persistance locale, pas de calibration empirique.
+
+## 1.0.0 — INTEGRATION
+- SDK/protocole V1, session et client, registre portable, Workers Node/navigateur, transfert RGBA, documentation et 12 tests.
+- Compilateur 0.4.0 conservé, contrats historiques non modifiés. Le couplage natif HYDROS et le style historique restent dans W10, pas dans le noyau.
+
+## 1.1.0 — MORPHOGENESIS
+Ajout du profil humanoïde v1, IK sagittale et sockets. SDK/compilateur inchangés.

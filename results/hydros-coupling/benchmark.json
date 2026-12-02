@@ -1,0 +1,40 @@
+{
+  "scope": "laboratory",
+  "node": "v22.16.0",
+  "notes": "Synchronous memory domain. No file fsync, network, rendering, empirical process calibration or mobile performance. All density and process inputs synthetic.",
+  "rows": [
+    {
+      "count": 12,
+      "totalMs": 140.945973,
+      "medianMs": 10.763379999999998,
+      "replayMs": 108.45154600000001,
+      "initialMg": 600000000,
+      "remainingProductMg": 596100000,
+      "wasteMg": 3900000,
+      "energyUsedMilliJ": 9900,
+      "replayed": 12
+    },
+    {
+      "count": 64,
+      "totalMs": 1048.31945,
+      "medianMs": 15.920253500000001,
+      "replayMs": 847.1785399999999,
+      "initialMg": 3200000000,
+      "remainingProductMg": 3172500000,
+      "wasteMg": 27500000,
+      "energyUsedMilliJ": 59500,
+      "replayed": 64
+    },
+    {
+      "count": 100,
+      "totalMs": 2032.2908029999999,
+      "medianMs": 19.37925999999993,
+      "replayMs": 1836.0348329999997,
+      "initialMg": 5000000000,
+      "remainingProductMg": 4955750000,
+      "wasteMg": 44250000,
+      "energyUsedMilliJ": 94250,
+      "replayed": 100
+    }
+  ]
+}

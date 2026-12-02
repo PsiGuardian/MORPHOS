@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "compiler": "0.4.0",
+  "design": {
+    "designId": "design:lab-27",
+    "joints": [],
+    "nodes": [
+      {
+        "id": "plate",
+        "kind": "group",
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "parentId": "root",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "contourM": [
+          [
+            -0.5,
+            -0.4
+          ],
+          [
+            0.0575,
+            -0.4
+          ],
+          [
+            0.0575,
+            0.4
+          ],
+          [
+            -0.5,
+            0.4
+          ]
+        ],
+        "id": "plate:negative",
+        "kind": "sheet",
+        "parentId": "plate",
+        "thicknessM": 0.035,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "contourM": [
+          [
+            0.10250000000000001,
+            -0.4
+          ],
+          [
+            0.5,
+            -0.4
+          ],
+          [
+            0.5,
+            0.4
+          ],
+          [
+            0.10250000000000001,
+            0.4
+          ]
+        ],
+        "id": "plate:positive",
+        "kind": "sheet",
+        "parentId": "plate",
+        "thicknessM": 0.035,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "root",
+        "kind": "group",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "revision": 2,
+    "rootNodeId": "root",
+    "schemaVersion": 1,
+    "sockets": [],
+    "status": "candidate"
+  },
+  "operation": {
+    "kind": "cut",
+    "nodeId": "plate",
+    "axis": "x",
+    "atM": 0.08,
+    "kerfM": 0.045
+  },
+  "beforeHash": "d9569318174536e1",
+  "afterHash": "317bd56cb0a53173",
+  "details": {
+    "kind": "cut",
+    "affected": [
+      "plate"
+    ],
+    "outputs": [
+      "plate:negative",
+      "plate:positive"
+    ],
+    "removedLocalM3": 0.0012600000000000011,
+    "note": "Kerf is a proposed geometric discard, not inventory waste."
+  },
+  "balance": {
+    "kind": "analytic-part-sum-not-union",
+    "removedWorldM3": 0.0012600000000000011,
+    "materials": [
+      {
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "beforeKnownM3": 0.028000000000000004,
+        "afterKnownM3": 0.026740000000000007,
+        "beforeUnknownParts": 0,
+        "afterUnknownParts": 0
+      }
+    ],
+    "occupiedM3": null,
+    "physicalMassKg": null
+  },
+  "physicalEvaluation": "not-performed"
+}

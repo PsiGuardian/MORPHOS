@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:morphos:snapshot:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "compiler",
+    "materials"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "compiler": {
+      "const": "0.4.0"
+    },
+    "materials": {
+      "type": "array",
+      "maxItems": 512,
+      "items": {
+        "$ref": "material-v1.schema.json"
+      }
+    }
+  },
+  "description": "Visual registry only. 240 KiB canonical JSON maximum; no physical state or cache."
+}

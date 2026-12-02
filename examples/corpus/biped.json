@@ -1,0 +1,2519 @@
+{
+  "profile": {
+    "schemaVersion": 1,
+    "id": "fixture:biped",
+    "revision": 1,
+    "joints": [
+      {
+        "id": "root",
+        "parentId": null,
+        "rest": {
+          "position": [
+            0,
+            0.9,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "fixed"
+        }
+      },
+      {
+        "id": "chest",
+        "parentId": "root",
+        "rest": {
+          "position": [
+            0,
+            0.24,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "ball",
+          "maxAngle": 1.4
+        }
+      },
+      {
+        "id": "head",
+        "parentId": "chest",
+        "rest": {
+          "position": [
+            0,
+            0.36,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "ball",
+          "maxAngle": 1.4
+        }
+      },
+      {
+        "id": "shoulder.L",
+        "parentId": "chest",
+        "rest": {
+          "position": [
+            -0.22,
+            0.16,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      },
+      {
+        "id": "elbow.L",
+        "parentId": "shoulder.L",
+        "rest": {
+          "position": [
+            0,
+            -0.28,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -2,
+          "max": 0
+        }
+      },
+      {
+        "id": "hand.L",
+        "parentId": "elbow.L",
+        "rest": {
+          "position": [
+            0,
+            -0.25,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "ball",
+          "maxAngle": 1.4
+        }
+      },
+      {
+        "id": "hip.L",
+        "parentId": "root",
+        "rest": {
+          "position": [
+            -0.1012,
+            -0.05,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      },
+      {
+        "id": "knee.L",
+        "parentId": "hip.L",
+        "rest": {
+          "position": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": 0,
+          "max": 2
+        }
+      },
+      {
+        "id": "foot.L",
+        "parentId": "knee.L",
+        "rest": {
+          "position": [
+            0,
+            -0.4,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      },
+      {
+        "id": "shoulder.R",
+        "parentId": "chest",
+        "rest": {
+          "position": [
+            0.22,
+            0.16,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      },
+      {
+        "id": "elbow.R",
+        "parentId": "shoulder.R",
+        "rest": {
+          "position": [
+            0,
+            -0.28,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -2,
+          "max": 0
+        }
+      },
+      {
+        "id": "hand.R",
+        "parentId": "elbow.R",
+        "rest": {
+          "position": [
+            0,
+            -0.25,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "ball",
+          "maxAngle": 1.4
+        }
+      },
+      {
+        "id": "hip.R",
+        "parentId": "root",
+        "rest": {
+          "position": [
+            0.1012,
+            -0.05,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      },
+      {
+        "id": "knee.R",
+        "parentId": "hip.R",
+        "rest": {
+          "position": [
+            0,
+            -0.41,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": 0,
+          "max": 2
+        }
+      },
+      {
+        "id": "foot.R",
+        "parentId": "knee.R",
+        "rest": {
+          "position": [
+            0,
+            -0.4,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      }
+    ],
+    "parts": [
+      {
+        "id": "hip",
+        "joint": "root",
+        "designRef": {
+          "id": "hip",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "torso",
+        "joint": "chest",
+        "designRef": {
+          "id": "torso",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "head",
+        "joint": "head",
+        "designRef": {
+          "id": "head",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "upperarm.L",
+        "joint": "shoulder.L",
+        "designRef": {
+          "id": "upperarm",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.14,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "forearm.L",
+        "joint": "elbow.L",
+        "designRef": {
+          "id": "forearm",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.125,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "hand.L",
+        "joint": "hand.L",
+        "designRef": {
+          "id": "hand",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.045,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "thigh.L",
+        "joint": "hip.L",
+        "designRef": {
+          "id": "thigh",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "shin.L",
+        "joint": "knee.L",
+        "designRef": {
+          "id": "shin",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "foot.L",
+        "joint": "foot.L",
+        "designRef": {
+          "id": "foot",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.01,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "upperarm.R",
+        "joint": "shoulder.R",
+        "designRef": {
+          "id": "upperarm",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.14,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "forearm.R",
+        "joint": "elbow.R",
+        "designRef": {
+          "id": "forearm",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.125,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "hand.R",
+        "joint": "hand.R",
+        "designRef": {
+          "id": "hand",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.045,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "thigh.R",
+        "joint": "hip.R",
+        "designRef": {
+          "id": "thigh",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "shin.R",
+        "joint": "knee.R",
+        "designRef": {
+          "id": "shin",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "foot.R",
+        "joint": "foot.R",
+        "designRef": {
+          "id": "foot",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.01,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "sockets": [
+      {
+        "id": "pelvis",
+        "joint": "root",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "chest",
+        "joint": "chest",
+        "transform": {
+          "position": [
+            0,
+            0.03,
+            0.13
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "back",
+        "joint": "chest",
+        "transform": {
+          "position": [
+            0,
+            0.03,
+            -0.15
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "head",
+        "joint": "head",
+        "transform": {
+          "position": [
+            0,
+            0.15,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "neck",
+        "joint": "head",
+        "transform": {
+          "position": [
+            0,
+            -0.15,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "shoulder.L",
+        "joint": "shoulder.L",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "forearm.L",
+        "joint": "elbow.L",
+        "transform": {
+          "position": [
+            0,
+            -0.13,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "hand.L",
+        "joint": "hand.L",
+        "transform": {
+          "position": [
+            0,
+            -0.045,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "thigh.L",
+        "joint": "hip.L",
+        "transform": {
+          "position": [
+            0,
+            -0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "shin.L",
+        "joint": "knee.L",
+        "transform": {
+          "position": [
+            0,
+            -0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "foot.L",
+        "joint": "foot.L",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "shoulder.R",
+        "joint": "shoulder.R",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "forearm.R",
+        "joint": "elbow.R",
+        "transform": {
+          "position": [
+            0,
+            -0.13,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "hand.R",
+        "joint": "hand.R",
+        "transform": {
+          "position": [
+            0,
+            -0.045,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "thigh.R",
+        "joint": "hip.R",
+        "transform": {
+          "position": [
+            0,
+            -0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "shin.R",
+        "joint": "knee.R",
+        "transform": {
+          "position": [
+            0,
+            -0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "foot.R",
+        "joint": "foot.R",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "clips": [
+      {
+        "id": "idle",
+        "tracks": []
+      },
+      {
+        "id": "walk",
+        "tracks": [
+          {
+            "joint": "shoulder.L",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": -0.55
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": 0.55
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "hip.L",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": 0.55
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": -0.55
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "knee.L",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": 0
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": 0.6
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "shoulder.R",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": 0.55
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": -0.55
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "hip.R",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": -0.55
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": 0.55
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "knee.R",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": 0.6
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": 0
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reach",
+        "tracks": [
+          {
+            "joint": "shoulder.R",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.5,
+                "value": -1.2
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "elbow.R",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.5,
+                "value": -0.6
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fallback": "idle"
+  },
+  "designs": [
+    {
+      "schemaVersion": 1,
+      "designId": "torso",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.39,
+            0.51,
+            0.23
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:wrap",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "mesh",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "head",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.25,
+            0.29,
+            0.24
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "mesh",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "hip",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.32,
+            0.22,
+            0.24
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:wrap",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "mesh",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "upperarm",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "capsule",
+          "radiusM": 0.055,
+          "lengthM": 0.29,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "forearm",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "capsule",
+          "radiusM": 0.047,
+          "lengthM": 0.27,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "hand",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.095,
+            0.13,
+            0.08
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "mesh",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "thigh",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "capsule",
+          "radiusM": 0.078,
+          "lengthM": 0.43,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "shin",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "capsule",
+          "radiusM": 0.06,
+          "lengthM": 0.43,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "foot",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.12,
+            0.1,
+            0.24
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "mesh",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "design:lab-27",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "a",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.32,
+            0.22,
+            0.24
+          ],
+          "transform": {
+            "position": [
+              0.22,
+              0.04,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-27",
+            "revision": 1
+          }
+        },
+        {
+          "id": "b",
+          "kind": "capsule",
+          "radiusM": 0.055,
+          "lengthM": 0.45,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-amber",
+            "revision": 1
+          }
+        },
+        {
+          "id": "c",
+          "kind": "sheet",
+          "contourM": [
+            [
+              -0.12,
+              -0.1
+            ],
+            [
+              0.12,
+              -0.1
+            ],
+            [
+              0.15,
+              0
+            ],
+            [
+              0.02,
+              0.16
+            ],
+            [
+              -0.12,
+              0.08
+            ]
+          ],
+          "thicknessM": 0.025,
+          "transform": {
+            "position": [
+              0.23,
+              0.16,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-27",
+            "revision": 1
+          }
+        },
+        {
+          "id": "d",
+          "kind": "tube",
+          "pathM": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.14,
+              0,
+              0
+            ],
+            [
+              0.24,
+              0.12,
+              0
+            ]
+          ],
+          "radiusM": 0.018,
+          "transform": {
+            "position": [
+              -0.22,
+              -0.03,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-amber",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "b",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "panel",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.24,
+            0.15,
+            0.06
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-amber",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "mesh",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    }
+  ],
+  "materials": [
+    {
+      "id": "material:body",
+      "physicalRef": null,
+      "provenance": {
+        "kind": "lab-fiction",
+        "source": "fixture-unknown"
+      },
+      "revision": 1,
+      "schemaVersion": 1,
+      "visual": {
+        "baseColor": [
+          0.64,
+          0.48,
+          0.36
+        ],
+        "metalness": 0,
+        "opacity": 1,
+        "roughness": 0.72,
+        "seed": 27,
+        "structure": {
+          "contrast": 0.3,
+          "kind": "uniform",
+          "scaleM": 0.002
+        }
+      }
+    },
+    {
+      "id": "material:lab-27",
+      "physicalRef": null,
+      "provenance": {
+        "kind": "lab-fiction",
+        "source": "fixture-unknown"
+      },
+      "revision": 1,
+      "schemaVersion": 1,
+      "visual": {
+        "baseColor": [
+          0.46,
+          0.31,
+          0.63
+        ],
+        "metalness": 0,
+        "opacity": 1,
+        "roughness": 0.72,
+        "seed": 27,
+        "structure": {
+          "contrast": 0.3,
+          "kind": "granular",
+          "scaleM": 0.002
+        }
+      }
+    },
+    {
+      "id": "material:lab-amber",
+      "physicalRef": null,
+      "provenance": {
+        "kind": "lab-fiction",
+        "source": "fixture-unknown"
+      },
+      "revision": 1,
+      "schemaVersion": 1,
+      "visual": {
+        "baseColor": [
+          0.69,
+          0.46,
+          0.18
+        ],
+        "metalness": 0,
+        "opacity": 1,
+        "roughness": 0.72,
+        "seed": 27,
+        "structure": {
+          "contrast": 0.3,
+          "kind": "fibrous",
+          "scaleM": 0.002
+        }
+      }
+    },
+    {
+      "id": "material:wrap",
+      "physicalRef": null,
+      "provenance": {
+        "kind": "lab-fiction",
+        "source": "fixture-unknown"
+      },
+      "revision": 1,
+      "schemaVersion": 1,
+      "visual": {
+        "baseColor": [
+          0.28,
+          0.39,
+          0.39
+        ],
+        "metalness": 0,
+        "opacity": 1,
+        "roughness": 0.72,
+        "seed": 27,
+        "structure": {
+          "contrast": 0.3,
+          "kind": "layered",
+          "scaleM": 0.002
+        }
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "objectId": "fixture:artifact",
+      "mode": "rigid",
+      "bindings": [
+        {
+          "id": "piece",
+          "designRef": {
+            "id": "design:lab-27",
+            "revision": 1
+          },
+          "socket": "hand.R",
+          "objectSocket": "grip"
+        }
+      ]
+    },
+    {
+      "objectId": "fixture:modular",
+      "mode": "segmented",
+      "bindings": [
+        {
+          "id": "panel0",
+          "designRef": {
+            "id": "panel",
+            "revision": 1
+          },
+          "socket": "forearm.L",
+          "objectSocket": "grip"
+        },
+        {
+          "id": "panel1",
+          "designRef": {
+            "id": "panel",
+            "revision": 1
+          },
+          "socket": "forearm.R",
+          "objectSocket": "grip"
+        }
+      ]
+    }
+  ],
+  "pose": {
+    "action": "walk",
+    "phase": 0.25
+  }
+}

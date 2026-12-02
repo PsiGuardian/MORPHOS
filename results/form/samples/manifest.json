@@ -1,0 +1,402 @@
+[
+  {
+    "file": "cut-before.png",
+    "state": "before",
+    "operation": "cut",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "scalePxPerM": 176.27361060803148,
+    "widthM": 1.4522877197384416,
+    "heightM": 1.4522877197384416,
+    "view": {
+      "azimuth": 35,
+      "elevation": 50,
+      "resolution": 256
+    },
+    "triangles": 12,
+    "pixelVisits": 155760,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "cut-after.png",
+    "state": "after",
+    "operation": "cut",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "scalePxPerM": 176.27361060803148,
+    "widthM": 1.4522877197384416,
+    "heightM": 1.4522877197384416,
+    "view": {
+      "azimuth": 35,
+      "elevation": 50,
+      "resolution": 256
+    },
+    "triangles": 24,
+    "pixelVisits": 187804,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "drill-before.png",
+    "state": "before",
+    "operation": "drill",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "scalePxPerM": 176.27361060803148,
+    "widthM": 1.4522877197384416,
+    "heightM": 1.4522877197384416,
+    "view": {
+      "azimuth": 35,
+      "elevation": 65,
+      "resolution": 256
+    },
+    "triangles": 12,
+    "pixelVisits": 182526,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "drill-after.png",
+    "state": "after",
+    "operation": "drill",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.49999999999999994
+    ],
+    "scalePxPerM": 176.27361060803153,
+    "widthM": 1.4522877197384412,
+    "heightM": 1.4522877197384412,
+    "view": {
+      "azimuth": 35,
+      "elevation": 65,
+      "resolution": 256
+    },
+    "triangles": 336,
+    "pixelVisits": 265799,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "fold-before.png",
+    "state": "before",
+    "operation": "fold",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "scalePxPerM": 175.96226009997085,
+    "widthM": 1.454857421441147,
+    "heightM": 1.454857421441147,
+    "view": {
+      "azimuth": 40,
+      "elevation": 25,
+      "resolution": 256
+    },
+    "triangles": 12,
+    "pixelVisits": 87638,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "fold-after.png",
+    "state": "after",
+    "operation": "fold",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.6012117861625701,
+      0.657848306089218
+    ],
+    "scalePxPerM": 216.43829337706356,
+    "widthM": 1.1827851532446472,
+    "heightM": 1.1827851532446472,
+    "view": {
+      "azimuth": 40,
+      "elevation": 25,
+      "resolution": 256
+    },
+    "triangles": 24,
+    "pixelVisits": 195319,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "wind-before.png",
+    "state": "before",
+    "operation": "wind",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.9390983973528064
+    ],
+    "scalePxPerM": 179.03777935186798,
+    "widthM": 1.4298658133872182,
+    "heightM": 1.4298658133872182,
+    "view": {
+      "azimuth": 40,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 64,
+    "pixelVisits": 1810,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "wind-after.png",
+    "state": "after",
+    "operation": "wind",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5000022636552657,
+      0.9296450140048835
+    ],
+    "scalePxPerM": 233.699462860252,
+    "widthM": 1.0954239982703056,
+    "heightM": 1.0954239982703056,
+    "view": {
+      "azimuth": 40,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 1568,
+    "pixelVisits": 20153,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "braid-before.png",
+    "state": "before",
+    "operation": "braid",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.4787944702369585,
+      0.9298972136993883
+    ],
+    "scalePxPerM": 177.16386001169252,
+    "widthM": 1.444989965691109,
+    "heightM": 1.444989965691109,
+    "view": {
+      "azimuth": 40,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 192,
+    "pixelVisits": 3564,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "braid-after.png",
+    "state": "after",
+    "operation": "braid",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5000015406901982,
+      0.9298377198654366
+    ],
+    "scalePxPerM": 229.3503255342796,
+    "widthM": 1.1161963664260737,
+    "heightM": 1.1161963664260737,
+    "view": {
+      "azimuth": 40,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4704,
+    "pixelVisits": 57278,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "plait-before.png",
+    "state": "before",
+    "operation": "plait",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.47292307692307695,
+      0.94
+    ],
+    "scalePxPerM": 173.29230769230767,
+    "widthM": 1.4772727272727275,
+    "heightM": 1.4772727272727275,
+    "view": {
+      "azimuth": 0,
+      "elevation": 0,
+      "resolution": 256
+    },
+    "triangles": 192,
+    "pixelVisits": 5424,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "plait-after.png",
+    "state": "after",
+    "operation": "plait",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.9389423419321496
+    ],
+    "scalePxPerM": 182.1346685623756,
+    "widthM": 1.4055533854189202,
+    "heightM": 1.4055533854189202,
+    "view": {
+      "azimuth": 0,
+      "elevation": 0,
+      "resolution": 256
+    },
+    "triangles": 4704,
+    "pixelVisits": 24783,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "stack-before.png",
+    "state": "before",
+    "operation": "stack",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "scalePxPerM": 176.27361060803148,
+    "widthM": 1.4522877197384416,
+    "heightM": 1.4522877197384416,
+    "view": {
+      "azimuth": 35,
+      "elevation": 25,
+      "resolution": 256
+    },
+    "triangles": 36,
+    "pixelVisits": 158886,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "stack-after.png",
+    "state": "after",
+    "operation": "stack",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.520438700713017
+    ],
+    "scalePxPerM": 176.27361060803148,
+    "widthM": 1.4522877197384416,
+    "heightM": 1.4522877197384416,
+    "view": {
+      "azimuth": 35,
+      "elevation": 25,
+      "resolution": 256
+    },
+    "triangles": 36,
+    "pixelVisits": 158087,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "assemble-before.png",
+    "state": "before",
+    "operation": "assemble",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.5392846069307423
+    ],
+    "scalePxPerM": 176.27361060803148,
+    "widthM": 1.4522877197384416,
+    "heightM": 1.4522877197384416,
+    "view": {
+      "azimuth": 35,
+      "elevation": 25,
+      "resolution": 256
+    },
+    "triangles": 236,
+    "pixelVisits": 110535,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "file": "assemble-after.png",
+    "state": "after",
+    "operation": "assemble",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.5392846069307423
+    ],
+    "scalePxPerM": 176.27361060803148,
+    "widthM": 1.4522877197384416,
+    "heightM": 1.4522877197384416,
+    "view": {
+      "azimuth": 35,
+      "elevation": 25,
+      "resolution": 256
+    },
+    "triangles": 236,
+    "pixelVisits": 110535,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed"
+  }
+]

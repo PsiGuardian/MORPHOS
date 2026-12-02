@@ -1,0 +1,413 @@
+
+> @arkhe/morphos@0.3.0 benchmark:imago
+> node examples/imago/benchmark.js
+
+{
+  "node": "v22.16.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "scope": "sequential sprite requests, 4 prepared appearances, 16 recurring view/phase combinations, 20% requests switch to a fifth, initially uncached appearance in third pass; not actual simultaneous drawing, FPS, GPU or mobile",
+  "prepareMs": 150.102516,
+  "budgetBytes": 33554432,
+  "rows": [
+    {
+      "resolution": 128,
+      "count": 12,
+      "pass": "cold",
+      "totalMs": 492.565041,
+      "p50Ms": 35.40559600000006,
+      "p95Ms": 84.63144300000005,
+      "maxMs": 84.63144300000005,
+      "hits": 0,
+      "misses": 12,
+      "evictions": 0,
+      "cacheBytes": 1189576,
+      "entries": 12,
+      "missTiming": {
+        "p50Ms": 35.40559600000006,
+        "p95Ms": 84.63144300000005,
+        "maxMs": 84.63144300000005
+      },
+      "hitTiming": null
+    },
+    {
+      "resolution": 128,
+      "count": 12,
+      "pass": "repeat",
+      "totalMs": 0.9732740000000604,
+      "p50Ms": 0.06138499999997293,
+      "p95Ms": 0.2251099999999724,
+      "maxMs": 0.2251099999999724,
+      "hits": 12,
+      "misses": 0,
+      "evictions": 0,
+      "cacheBytes": 1189576,
+      "entries": 12,
+      "missTiming": null,
+      "hitTiming": {
+        "p50Ms": 0.06138499999997293,
+        "p95Ms": 0.2251099999999724,
+        "maxMs": 0.2251099999999724
+      }
+    },
+    {
+      "resolution": 128,
+      "count": 12,
+      "pass": "equipment-change",
+      "totalMs": 104.16553599999997,
+      "p50Ms": 0.07822399999997742,
+      "p95Ms": 37.57502199999999,
+      "maxMs": 37.57502199999999,
+      "hits": 9,
+      "misses": 3,
+      "evictions": 0,
+      "cacheBytes": 1511762,
+      "entries": 15,
+      "missTiming": {
+        "p50Ms": 33.177999,
+        "p95Ms": 37.57502199999999,
+        "maxMs": 37.57502199999999
+      },
+      "hitTiming": {
+        "p50Ms": 0.0606879999999137,
+        "p95Ms": 0.15492100000005848,
+        "maxMs": 0.15492100000005848
+      }
+    },
+    {
+      "resolution": 128,
+      "count": 100,
+      "pass": "cold",
+      "totalMs": 515.654284,
+      "p50Ms": 0.06492900000012014,
+      "p95Ms": 35.96222499999999,
+      "maxMs": 45.48928299999989,
+      "hits": 84,
+      "misses": 16,
+      "evictions": 0,
+      "cacheBytes": 1586266,
+      "entries": 16,
+      "missTiming": {
+        "p50Ms": 34.334105000000136,
+        "p95Ms": 45.48928299999989,
+        "maxMs": 45.48928299999989
+      },
+      "hitTiming": {
+        "p50Ms": 0.06125300000007883,
+        "p95Ms": 0.1874399999999241,
+        "maxMs": 1.2942069999999148
+      }
+    },
+    {
+      "resolution": 128,
+      "count": 100,
+      "pass": "repeat",
+      "totalMs": 6.537841000000071,
+      "p50Ms": 0.060481999999865366,
+      "p95Ms": 0.10508800000002338,
+      "maxMs": 0.1604499999998552,
+      "hits": 100,
+      "misses": 0,
+      "evictions": 0,
+      "cacheBytes": 1586266,
+      "entries": 16,
+      "missTiming": null,
+      "hitTiming": {
+        "p50Ms": 0.060481999999865366,
+        "p95Ms": 0.10508800000002338,
+        "maxMs": 0.1604499999998552
+      }
+    },
+    {
+      "resolution": 128,
+      "count": 100,
+      "pass": "equipment-change",
+      "totalMs": 157.36029600000006,
+      "p50Ms": 0.05898000000001957,
+      "p95Ms": 0.30684999999994034,
+      "maxMs": 47.23169800000005,
+      "hits": 96,
+      "misses": 4,
+      "evictions": 0,
+      "cacheBytes": 2015888,
+      "entries": 20,
+      "missTiming": {
+        "p50Ms": 33.301806999999826,
+        "p95Ms": 47.23169800000005,
+        "maxMs": 47.23169800000005
+      },
+      "hitTiming": {
+        "p50Ms": 0.05881400000021131,
+        "p95Ms": 0.18054699999993318,
+        "maxMs": 0.6586989999998423
+      }
+    },
+    {
+      "resolution": 128,
+      "count": 500,
+      "pass": "cold",
+      "totalMs": 514.8010730000001,
+      "p50Ms": 0.06597099999999045,
+      "p95Ms": 0.4242339999998421,
+      "maxMs": 47.75402699999995,
+      "hits": 484,
+      "misses": 16,
+      "evictions": 0,
+      "cacheBytes": 1586266,
+      "entries": 16,
+      "missTiming": {
+        "p50Ms": 28.313572999999906,
+        "p95Ms": 47.75402699999995,
+        "maxMs": 47.75402699999995
+      },
+      "hitTiming": {
+        "p50Ms": 0.0653540000000703,
+        "p95Ms": 0.30961999999999534,
+        "maxMs": 1.0522880000000896
+      }
+    },
+    {
+      "resolution": 128,
+      "count": 500,
+      "pass": "repeat",
+      "totalMs": 50.41675400000008,
+      "p50Ms": 0.06271700000002056,
+      "p95Ms": 0.18452899999988404,
+      "maxMs": 8.219500000000153,
+      "hits": 500,
+      "misses": 0,
+      "evictions": 0,
+      "cacheBytes": 1586266,
+      "entries": 16,
+      "missTiming": null,
+      "hitTiming": {
+        "p50Ms": 0.06271700000002056,
+        "p95Ms": 0.18452899999988404,
+        "maxMs": 8.219500000000153
+      }
+    },
+    {
+      "resolution": 128,
+      "count": 500,
+      "pass": "equipment-change",
+      "totalMs": 193.49852799999985,
+      "p50Ms": 0.05336799999986397,
+      "p95Ms": 0.2846209999997882,
+      "maxMs": 41.9925989999997,
+      "hits": 496,
+      "misses": 4,
+      "evictions": 0,
+      "cacheBytes": 2015888,
+      "entries": 20,
+      "missTiming": {
+        "p50Ms": 34.094231000000036,
+        "p95Ms": 41.9925989999997,
+        "maxMs": 41.9925989999997
+      },
+      "hitTiming": {
+        "p50Ms": 0.053162000000156695,
+        "p95Ms": 0.27640199999996184,
+        "maxMs": 1.593511000000035
+      }
+    },
+    {
+      "resolution": 256,
+      "count": 12,
+      "pass": "cold",
+      "totalMs": 411.64826700000003,
+      "p50Ms": 34.260265000000345,
+      "p95Ms": 60.40311400000019,
+      "maxMs": 60.40311400000019,
+      "hits": 0,
+      "misses": 12,
+      "evictions": 0,
+      "cacheBytes": 3548912,
+      "entries": 12,
+      "missTiming": {
+        "p50Ms": 34.260265000000345,
+        "p95Ms": 60.40311400000019,
+        "maxMs": 60.40311400000019
+      },
+      "hitTiming": null
+    },
+    {
+      "resolution": 256,
+      "count": 12,
+      "pass": "repeat",
+      "totalMs": 2.415056000000277,
+      "p50Ms": 0.17397399999981644,
+      "p95Ms": 0.4446850000003906,
+      "maxMs": 0.4446850000003906,
+      "hits": 12,
+      "misses": 0,
+      "evictions": 0,
+      "cacheBytes": 3548912,
+      "entries": 12,
+      "missTiming": null,
+      "hitTiming": {
+        "p50Ms": 0.17397399999981644,
+        "p95Ms": 0.4446850000003906,
+        "maxMs": 0.4446850000003906
+      }
+    },
+    {
+      "resolution": 256,
+      "count": 12,
+      "pass": "equipment-change",
+      "totalMs": 147.62971799999968,
+      "p50Ms": 0.35421999999971376,
+      "p95Ms": 66.76133100000015,
+      "maxMs": 66.76133100000015,
+      "hits": 9,
+      "misses": 3,
+      "evictions": 0,
+      "cacheBytes": 4460932,
+      "entries": 15,
+      "missTiming": {
+        "p50Ms": 40.07223400000021,
+        "p95Ms": 66.76133100000015,
+        "maxMs": 66.76133100000015
+      },
+      "hitTiming": {
+        "p50Ms": 0.31417400000009366,
+        "p95Ms": 0.8279950000001008,
+        "maxMs": 0.8279950000001008
+      }
+    },
+    {
+      "resolution": 256,
+      "count": 100,
+      "pass": "cold",
+      "totalMs": 615.8801030000004,
+      "p50Ms": 0.17085999999972046,
+      "p95Ms": 38.77012999999988,
+      "maxMs": 71.99547500000017,
+      "hits": 84,
+      "misses": 16,
+      "evictions": 0,
+      "cacheBytes": 4732046,
+      "entries": 16,
+      "missTiming": {
+        "p50Ms": 33.728937000000315,
+        "p95Ms": 71.99547500000017,
+        "maxMs": 71.99547500000017
+      },
+      "hitTiming": {
+        "p50Ms": 0.15781299999980547,
+        "p95Ms": 0.38889400000016394,
+        "maxMs": 0.8463710000000901
+      }
+    },
+    {
+      "resolution": 256,
+      "count": 100,
+      "pass": "repeat",
+      "totalMs": 40.08948099999998,
+      "p50Ms": 0.18849600000021383,
+      "p95Ms": 1.2692720000000008,
+      "maxMs": 2.555069000000003,
+      "hits": 100,
+      "misses": 0,
+      "evictions": 0,
+      "cacheBytes": 4732046,
+      "entries": 16,
+      "missTiming": null,
+      "hitTiming": {
+        "p50Ms": 0.18849600000021383,
+        "p95Ms": 1.2692720000000008,
+        "maxMs": 2.555069000000003
+      }
+    },
+    {
+      "resolution": 256,
+      "count": 100,
+      "pass": "equipment-change",
+      "totalMs": 272.48056499999984,
+      "p50Ms": 0.872030999999879,
+      "p95Ms": 2.381503000000066,
+      "maxMs": 61.432244999999966,
+      "hits": 96,
+      "misses": 4,
+      "evictions": 0,
+      "cacheBytes": 5948114,
+      "entries": 20,
+      "missTiming": {
+        "p50Ms": 53.71528499999977,
+        "p95Ms": 61.432244999999966,
+        "maxMs": 61.432244999999966
+      },
+      "hitTiming": {
+        "p50Ms": 0.6857190000000628,
+        "p95Ms": 1.3605059999999867,
+        "maxMs": 2.9707429999998567
+      }
+    },
+    {
+      "resolution": 256,
+      "count": 500,
+      "pass": "cold",
+      "totalMs": 907.5533950000004,
+      "p50Ms": 0.16341599999941536,
+      "p95Ms": 2.1538110000001325,
+      "maxMs": 107.39569100000062,
+      "hits": 484,
+      "misses": 16,
+      "evictions": 0,
+      "cacheBytes": 4732046,
+      "entries": 16,
+      "missTiming": {
+        "p50Ms": 36.96074799999951,
+        "p95Ms": 107.39569100000062,
+        "maxMs": 107.39569100000062
+      },
+      "hitTiming": {
+        "p50Ms": 0.16049699999985023,
+        "p95Ms": 1.2073740000005273,
+        "maxMs": 11.5187590000005
+      }
+    },
+    {
+      "resolution": 256,
+      "count": 500,
+      "pass": "repeat",
+      "totalMs": 155.59296600000016,
+      "p50Ms": 0.19745999999940977,
+      "p95Ms": 0.8075280000002749,
+      "maxMs": 8.925635000000511,
+      "hits": 500,
+      "misses": 0,
+      "evictions": 0,
+      "cacheBytes": 4732046,
+      "entries": 16,
+      "missTiming": null,
+      "hitTiming": {
+        "p50Ms": 0.19745999999940977,
+        "p95Ms": 0.8075280000002749,
+        "maxMs": 8.925635000000511
+      }
+    },
+    {
+      "resolution": 256,
+      "count": 500,
+      "pass": "equipment-change",
+      "totalMs": 316.26233500000035,
+      "p50Ms": 0.1640510000006543,
+      "p95Ms": 0.7668939999994109,
+      "maxMs": 70.32235200000014,
+      "hits": 496,
+      "misses": 4,
+      "evictions": 0,
+      "cacheBytes": 5948114,
+      "entries": 20,
+      "missTiming": {
+        "p50Ms": 41.59591200000068,
+        "p95Ms": 70.32235200000014,
+        "maxMs": 70.32235200000014
+      },
+      "hitTiming": {
+        "p50Ms": 0.16319599999951606,
+        "p95Ms": 0.6738279999999577,
+        "maxMs": 4.59858499999973
+      }
+    }
+  ]
+}

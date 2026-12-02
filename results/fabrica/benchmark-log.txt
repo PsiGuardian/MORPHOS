@@ -1,0 +1,45 @@
+
+> @arkhe/morphos@0.5.0 benchmark:fabrica
+> node examples/fabrica/benchmark.js
+
+{
+  "node": "v22.16.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "scope": "laboratory",
+  "protocol": "sequential cut transactions, new independent stock per operation; no HYDROS, network, GPU or persistence",
+  "results": [
+    {
+      "count": 12,
+      "totalMs": 117.153097,
+      "medianMs": 8.487167,
+      "replayMs": 73.38019200000002,
+      "snapshotBytes": 74942,
+      "massInitialMg": 600000000,
+      "wasteMg": 3900000,
+      "remainingObjectMassMg": 596100000,
+      "energyUsedMilliJ": 18000
+    },
+    {
+      "count": 64,
+      "totalMs": 958.172107,
+      "medianMs": 15.704463000000032,
+      "replayMs": 930.507208,
+      "snapshotBytes": 399211,
+      "massInitialMg": 3200000000,
+      "wasteMg": 27500000,
+      "remainingObjectMassMg": 3172500000,
+      "energyUsedMilliJ": 96000
+    },
+    {
+      "count": 100,
+      "totalMs": 1984.0439059999999,
+      "medianMs": 19.07924200000025,
+      "replayMs": 1852.6392290000003,
+      "snapshotBytes": 623728,
+      "massInitialMg": 5000000000,
+      "wasteMg": 44250000,
+      "remainingObjectMassMg": 4955750000,
+      "energyUsedMilliJ": 150000
+    }
+  ]
+}

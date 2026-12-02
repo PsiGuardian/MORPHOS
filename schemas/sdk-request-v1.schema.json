@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:morphos:request:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocolVersion",
+    "id",
+    "command",
+    "args"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "not": {
+        "enum": [
+          "constructor",
+          "prototype"
+        ]
+      }
+    },
+    "command": {
+      "enum": [
+        "capabilities",
+        "registerMaterial",
+        "material",
+        "snapshot",
+        "restore",
+        "validateMaterial",
+        "validateDesign",
+        "validateBodyProfile",
+        "compile",
+        "applyForm",
+        "runForm",
+        "replayForm",
+        "pose",
+        "compose",
+        "renderShape",
+        "renderAppearance",
+        "prepareFabrication",
+        "cacheStats",
+        "clearCache"
+      ]
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "description": "Envelope only; command arguments and resource limits validated by MorphosSession."
+}

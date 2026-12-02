@@ -1,0 +1,4 @@
+/examples/fabrica/index.html HTTP OK
+/examples/fabrica/lab.js HTTP OK
+/examples/fabrica/authority.js HTTP OK
+/src/fabrica/client.js HTTP OK

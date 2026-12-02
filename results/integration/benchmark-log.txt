@@ -1,0 +1,67 @@
+
+> @arkhe/morphos@1.0.0 benchmark:sdk
+> node examples/sdk/benchmark.js
+
+{
+  "node": "v22.16.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "resolution": 128,
+  "distinctViews": 4,
+  "scope": "sequential calls, one repeated appearance; worker started before measurement; not game FPS",
+  "rows": [
+    {
+      "transport": "local",
+      "count": 12,
+      "coldMs": 384.479688,
+      "warmMs": 18.797713000000044,
+      "medianMs": 2.0633830000000444,
+      "cacheBytes": 420272,
+      "entries": 4
+    },
+    {
+      "transport": "local",
+      "count": 100,
+      "coldMs": 409.798047,
+      "warmMs": 160.84205099999997,
+      "medianMs": 1.622669999999971,
+      "cacheBytes": 420272,
+      "entries": 4
+    },
+    {
+      "transport": "local",
+      "count": 500,
+      "coldMs": 1026.9723960000001,
+      "warmMs": 797.509665,
+      "medianMs": 1.4823010000000068,
+      "cacheBytes": 420272,
+      "entries": 4
+    },
+    {
+      "transport": "worker",
+      "count": 12,
+      "coldMs": 479.6407760000002,
+      "warmMs": 25.668419000000085,
+      "medianMs": 2.360041999999794,
+      "cacheBytes": 420272,
+      "entries": 4
+    },
+    {
+      "transport": "worker",
+      "count": 100,
+      "coldMs": 443.2514540000002,
+      "warmMs": 216.05792199999996,
+      "medianMs": 2.2149359999998524,
+      "cacheBytes": 420272,
+      "entries": 4
+    },
+    {
+      "transport": "worker",
+      "count": 500,
+      "coldMs": 1352.8433569999997,
+      "warmMs": 1120.0615829999997,
+      "medianMs": 2.0971159999999145,
+      "cacheBytes": 420272,
+      "entries": 4
+    }
+  ]
+}

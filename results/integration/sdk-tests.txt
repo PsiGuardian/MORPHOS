@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: capabilities separates SDK, compiler and physical authority
+ok 1 - capabilities separates SDK, compiler and physical authority
+  ---
+  duration_ms: 3.238136
+  type: 'test'
+  ...
+# Subtest: strict envelope and invalid command leave session unchanged
+ok 2 - strict envelope and invalid command leave session unchanged
+  ---
+  duration_ms: 1.338877
+  type: 'test'
+  ...
+# Subtest: runtime materials immutable, idempotent and detached
+ok 3 - runtime materials immutable, idempotent and detached
+  ---
+  duration_ms: 6.800108
+  type: 'test'
+  ...
+# Subtest: snapshot restoration is atomic, portable and resets cache
+ok 4 - snapshot restoration is atomic, portable and resets cache
+  ---
+  duration_ms: 31.711554
+  type: 'test'
+  ...
+# Subtest: 64 generated designs match legacy compiler exactly
+ok 5 - 64 generated designs match legacy compiler exactly
+  ---
+  duration_ms: 51.139523
+  type: 'test'
+  ...
+# Subtest: FORM journals remain exactly compatible and tampering rejects
+ok 6 - FORM journals remain exactly compatible and tampering rejects
+  ---
+  duration_ms: 10.408424
+  type: 'test'
+  ...
+# Subtest: CORPUS scene matches direct API for multiple poses
+ok 7 - CORPUS scene matches direct API for multiple poses
+  ---
+  duration_ms: 587.127096
+  type: 'test'
+  ...
+# Subtest: RGBA cache matches original and returned pixels are detached
+ok 8 - RGBA cache matches original and returned pixels are detached
+  ---
+  duration_ms: 338.525746
+  type: 'test'
+  ...
+# Subtest: fabrication preparation is candidate only and registry does not mutate
+ok 9 - fabrication preparation is candidate only and registry does not mutate
+  ---
+  duration_ms: 7.864837
+  type: 'test'
+  ...
+# Subtest: client rejects concurrent calls and invalid transport response
+ok 10 - client rejects concurrent calls and invalid transport response
+  ---
+  duration_ms: 0.902703
+  type: 'test'
+  ...
+# Subtest: real worker transfers RGBA8 and restores portable session
+ok 11 - real worker transfers RGBA8 and restores portable session
+  ---
+  duration_ms: 205.047977
+  type: 'test'
+  ...
+# Subtest: worker cache remains valid after transfer of returned buffers
+ok 12 - worker cache remains valid after transfer of returned buffers
+  ---
+  duration_ms: 331.698827
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1721.631812

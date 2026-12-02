@@ -1,0 +1,14 @@
+export const VERSION='0.4.0', SCHEMA_VERSION=1;
+export const LIMITS=Object.freeze({nodes:128,depth:16,points:256,triangles:50000,dimension:100,bytes:262144,materials:512,sockets:256});
+export const requireThat=(v,msg)=>{if(!v)throw new TypeError(msg);};
+export const plain=x=>x!==null&&typeof x==='object'&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null);
+export function fields(x,required,optional=[]){requireThat(plain(x),'Expected plain object');const allowed=new Set([...required,...optional]);for(const k of Object.keys(x))requireThat(allowed.has(k),'Unexpected field: '+k);for(const k of required)requireThat(Object.hasOwn(x,k),'Missing field: '+k);}
+export function jsonData(x){let count=0;const active=new Set();function visit(v,d){requireThat(++count<=100000&&d<=40,'JSON complexity limit');if(v===null||typeof v==='boolean')return;if(typeof v==='number'){requireThat(Number.isFinite(v),'Nonfinite number');return;}if(typeof v==='string'){requireThat(v.length<=262144,'String budget');return;}requireThat(typeof v==='object'&&!active.has(v),'Invalid JSON or cycle');active.add(v);if(Array.isArray(v)){requireThat(v.length<=50000&&Object.keys(v).length===v.length,'Invalid array');for(let i=0;i<v.length;i++){const p=Object.getOwnPropertyDescriptor(v,String(i));requireThat(p&&'value' in p,'Sparse array or accessor');visit(p.value,d+1);}}else{requireThat(plain(v),'Nonplain JSON object');for(const k of Object.keys(v)){requireThat(!['__proto__','constructor','prototype'].includes(k),'Forbidden key');const p=Object.getOwnPropertyDescriptor(v,k);requireThat(p&&'value' in p,'Accessor forbidden');visit(p.value,d+1);}}active.delete(v);}visit(x,0);requireThat(new TextEncoder().encode(JSON.stringify(x)).length<=LIMITS.bytes,'JSON byte budget');return x;}
+export const number=(x,min,max,name='number')=>{requireThat(typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max,`Invalid ${name}`);return x;};
+export const integer=(x,min,max,name)=>{number(x,min,max,name);requireThat(Number.isSafeInteger(x),'Expected integer: '+name);return x;};
+export const id=x=>{requireThat(typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(x)&&!['constructor','prototype'].includes(x),'Invalid ID');return x;};
+export const vec=(x,n,min,max,name)=>{requireThat(Array.isArray(x)&&x.length===n,'Invalid '+name);return x.map(v=>number(v,min,max,name));};
+export const ref=x=>{fields(x,['id','revision']);id(x.id);integer(x.revision,1,Number.MAX_SAFE_INTEGER,'revision');return x;};
+export const validation=fn=>{try{fn();return {ok:true,errors:[]};}catch(e){return {ok:false,errors:[String(e.message)]};}};
+export const canonical=x=>JSON.stringify(x,(_k,v)=>plain(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+export function fingerprint(str){let h=0xcbf29ce484222325n;for(const b of new TextEncoder().encode(str))h=BigInt.asUintN(64,(h^BigInt(b))*0x100000001b3n);return h.toString(16).padStart(16,'0');}

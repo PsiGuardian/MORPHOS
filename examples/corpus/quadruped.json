@@ -1,0 +1,1150 @@
+{
+  "profile": {
+    "schemaVersion": 1,
+    "id": "fixture:quadruped",
+    "revision": 1,
+    "joints": [
+      {
+        "id": "root",
+        "parentId": null,
+        "rest": {
+          "position": [
+            0,
+            0.8,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "fixed"
+        }
+      },
+      {
+        "id": "neck",
+        "parentId": "root",
+        "rest": {
+          "position": [
+            0,
+            0.15,
+            0.61
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "ball",
+          "maxAngle": 1.4
+        }
+      },
+      {
+        "id": "front.L",
+        "parentId": "root",
+        "rest": {
+          "position": [
+            -0.22,
+            -0.17,
+            0.42
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      },
+      {
+        "id": "front.R",
+        "parentId": "root",
+        "rest": {
+          "position": [
+            0.22,
+            -0.17,
+            0.42
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      },
+      {
+        "id": "rear.L",
+        "parentId": "root",
+        "rest": {
+          "position": [
+            -0.22,
+            -0.17,
+            -0.42
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      },
+      {
+        "id": "rear.R",
+        "parentId": "root",
+        "rest": {
+          "position": [
+            0.22,
+            -0.17,
+            -0.42
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "motion": {
+          "kind": "hinge",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "min": -1.4,
+          "max": 1.4
+        }
+      }
+    ],
+    "parts": [
+      {
+        "id": "body",
+        "joint": "root",
+        "designRef": {
+          "id": "qbody",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "head",
+        "joint": "neck",
+        "designRef": {
+          "id": "qhead",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "front.L",
+        "joint": "front.L",
+        "designRef": {
+          "id": "qleg",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "front.R",
+        "joint": "front.R",
+        "designRef": {
+          "id": "qleg",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "rear.L",
+        "joint": "rear.L",
+        "designRef": {
+          "id": "qleg",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "rear.R",
+        "joint": "rear.R",
+        "designRef": {
+          "id": "qleg",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            -0.27,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "sockets": [
+      {
+        "id": "back",
+        "joint": "root",
+        "transform": {
+          "position": [
+            0,
+            0.35,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "head",
+        "joint": "neck",
+        "transform": {
+          "position": [
+            0,
+            0.22,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "front.L",
+        "joint": "front.L",
+        "transform": {
+          "position": [
+            0,
+            -0.52,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "front.R",
+        "joint": "front.R",
+        "transform": {
+          "position": [
+            0,
+            -0.52,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "rear.L",
+        "joint": "rear.L",
+        "transform": {
+          "position": [
+            0,
+            -0.52,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "rear.R",
+        "joint": "rear.R",
+        "transform": {
+          "position": [
+            0,
+            -0.52,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "clips": [
+      {
+        "id": "idle",
+        "tracks": []
+      },
+      {
+        "id": "walk",
+        "tracks": [
+          {
+            "joint": "front.L",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": -0.55
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": 0.55
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "front.R",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": 0.55
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": -0.55
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "rear.L",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": 0.55
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": -0.55
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          },
+          {
+            "joint": "rear.R",
+            "keys": [
+              {
+                "phase": 0,
+                "value": 0
+              },
+              {
+                "phase": 0.25,
+                "value": -0.55
+              },
+              {
+                "phase": 0.5,
+                "value": 0
+              },
+              {
+                "phase": 0.75,
+                "value": 0.55
+              },
+              {
+                "phase": 1,
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "fallback": "idle"
+  },
+  "designs": [
+    {
+      "schemaVersion": 1,
+      "designId": "qbody",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.55,
+            0.65,
+            1.3
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:wrap",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "mesh",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "qhead",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.38,
+            0.42,
+            0.49
+          ],
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "mesh",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "qleg",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "mesh",
+          "kind": "capsule",
+          "radiusM": 0.09,
+          "lengthM": 0.55,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:body",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [],
+      "rootNodeId": "root"
+    },
+    {
+      "schemaVersion": 1,
+      "designId": "design:lab-27",
+      "revision": 1,
+      "status": "candidate",
+      "nodes": [
+        {
+          "id": "root",
+          "kind": "group",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "a",
+          "kind": "ellipsoid",
+          "sizeM": [
+            0.32,
+            0.22,
+            0.24
+          ],
+          "transform": {
+            "position": [
+              0.22,
+              0.04,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-27",
+            "revision": 1
+          }
+        },
+        {
+          "id": "b",
+          "kind": "capsule",
+          "radiusM": 0.055,
+          "lengthM": 0.45,
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-amber",
+            "revision": 1
+          }
+        },
+        {
+          "id": "c",
+          "kind": "sheet",
+          "contourM": [
+            [
+              -0.12,
+              -0.1
+            ],
+            [
+              0.12,
+              -0.1
+            ],
+            [
+              0.15,
+              0
+            ],
+            [
+              0.02,
+              0.16
+            ],
+            [
+              -0.12,
+              0.08
+            ]
+          ],
+          "thicknessM": 0.025,
+          "transform": {
+            "position": [
+              0.23,
+              0.16,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-27",
+            "revision": 1
+          }
+        },
+        {
+          "id": "d",
+          "kind": "tube",
+          "pathM": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0.14,
+              0,
+              0
+            ],
+            [
+              0.24,
+              0.12,
+              0
+            ]
+          ],
+          "radiusM": 0.018,
+          "transform": {
+            "position": [
+              -0.22,
+              -0.03,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "parentId": "root",
+          "materialRef": {
+            "id": "material:lab-amber",
+            "revision": 1
+          }
+        }
+      ],
+      "joints": [],
+      "sockets": [
+        {
+          "id": "grip",
+          "nodeId": "b",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "rootNodeId": "root"
+    }
+  ],
+  "materials": [
+    {
+      "id": "material:body",
+      "physicalRef": null,
+      "provenance": {
+        "kind": "lab-fiction",
+        "source": "fixture-unknown"
+      },
+      "revision": 1,
+      "schemaVersion": 1,
+      "visual": {
+        "baseColor": [
+          0.64,
+          0.48,
+          0.36
+        ],
+        "metalness": 0,
+        "opacity": 1,
+        "roughness": 0.72,
+        "seed": 27,
+        "structure": {
+          "contrast": 0.3,
+          "kind": "uniform",
+          "scaleM": 0.002
+        }
+      }
+    },
+    {
+      "id": "material:lab-27",
+      "physicalRef": null,
+      "provenance": {
+        "kind": "lab-fiction",
+        "source": "fixture-unknown"
+      },
+      "revision": 1,
+      "schemaVersion": 1,
+      "visual": {
+        "baseColor": [
+          0.46,
+          0.31,
+          0.63
+        ],
+        "metalness": 0,
+        "opacity": 1,
+        "roughness": 0.72,
+        "seed": 27,
+        "structure": {
+          "contrast": 0.3,
+          "kind": "granular",
+          "scaleM": 0.002
+        }
+      }
+    },
+    {
+      "id": "material:lab-amber",
+      "physicalRef": null,
+      "provenance": {
+        "kind": "lab-fiction",
+        "source": "fixture-unknown"
+      },
+      "revision": 1,
+      "schemaVersion": 1,
+      "visual": {
+        "baseColor": [
+          0.69,
+          0.46,
+          0.18
+        ],
+        "metalness": 0,
+        "opacity": 1,
+        "roughness": 0.72,
+        "seed": 27,
+        "structure": {
+          "contrast": 0.3,
+          "kind": "fibrous",
+          "scaleM": 0.002
+        }
+      }
+    },
+    {
+      "id": "material:wrap",
+      "physicalRef": null,
+      "provenance": {
+        "kind": "lab-fiction",
+        "source": "fixture-unknown"
+      },
+      "revision": 1,
+      "schemaVersion": 1,
+      "visual": {
+        "baseColor": [
+          0.28,
+          0.39,
+          0.39
+        ],
+        "metalness": 0,
+        "opacity": 1,
+        "roughness": 0.72,
+        "seed": 27,
+        "structure": {
+          "contrast": 0.3,
+          "kind": "layered",
+          "scaleM": 0.002
+        }
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "objectId": "fixture:artifact",
+      "mode": "rigid",
+      "bindings": [
+        {
+          "id": "piece",
+          "designRef": {
+            "id": "design:lab-27",
+            "revision": 1
+          },
+          "socket": "back",
+          "objectSocket": "grip"
+        }
+      ]
+    }
+  ],
+  "pose": {
+    "action": "walk",
+    "phase": 0.25
+  }
+}

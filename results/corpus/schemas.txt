@@ -1,0 +1,6 @@
+body-profile-v1 biped OK
+body-profile-v1 quadruped OK
+pose-v1 biped OK
+pose-v1 quadruped OK
+equipment-v1 biped OK
+equipment-v1 quadruped OK

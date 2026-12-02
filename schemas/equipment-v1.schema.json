@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "equipment-v1",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "objectId": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+      },
+      "mode": {
+        "enum": [
+          "rigid",
+          "segmented"
+        ]
+      },
+      "bindings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "designRef": {
+              "$ref": "#/$defs/ref"
+            },
+            "socket": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "objectSocket": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "offset": {
+              "$ref": "#/$defs/transform"
+            },
+            "secondary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "socket": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+                },
+                "objectSocket": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+                },
+                "toleranceM": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.1
+                }
+              },
+              "required": [
+                "socket",
+                "objectSocket",
+                "toleranceM"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "designRef",
+            "socket",
+            "objectSocket"
+          ]
+        },
+        "minItems": 1,
+        "maxItems": 64
+      }
+    },
+    "required": [
+      "objectId",
+      "mode",
+      "bindings"
+    ]
+  },
+  "minItems": 0,
+  "maxItems": 32,
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ]
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "scale": {
+          "const": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "required": [
+        "position",
+        "rotation",
+        "scale"
+      ]
+    }
+  }
+}

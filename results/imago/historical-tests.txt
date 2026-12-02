@@ -1,0 +1,224 @@
+
+> @arkhe/morphos@0.3.0 test
+> node --test
+
+TAP version 13
+# Subtest: arbitrary rig: bipeds and quadrupeds share evaluator
+ok 1 - arbitrary rig: bipeds and quadrupeds share evaluator
+  ---
+  duration_ms: 125.502654
+  type: 'test'
+  ...
+# Subtest: hierarchical FK with world rotation and translation, exact rigid sockets
+ok 2 - hierarchical FK with world rotation and translation, exact rigid sockets
+  ---
+  duration_ms: 56.694952
+  type: 'test'
+  ...
+# Subtest: 101 phases keep artifact grip coincident through motion
+ok 3 - 101 phases keep artifact grip coincident through motion
+  ---
+  duration_ms: 1654.339408
+  type: 'test'
+  ...
+# Subtest: rebind both hands and back, detach without modifying source or design
+ok 4 - rebind both hands and back, detach without modifying source or design
+  ---
+  duration_ms: 69.787718
+  type: 'test'
+  ...
+# Subtest: segmented garment has unique object identity and independent rigid pieces
+ok 5 - segmented garment has unique object identity and independent rigid pieces
+  ---
+  duration_ms: 29.947265
+  type: 'test'
+  ...
+# Subtest: secondary grip mismatch reported without moving primary; compatible grip passes
+ok 6 - secondary grip mismatch reported without moving primary; compatible grip passes
+  ---
+  duration_ms: 43.138702
+  type: 'test'
+  ...
+# Subtest: unknown action fallback explicit, never changes requested action
+ok 7 - unknown action fallback explicit, never changes requested action
+  ---
+  duration_ms: 16.21932
+  type: 'test'
+  ...
+# Subtest: limits and overrides: fixed, hinge, ball, invalid phase, unknown joint
+ok 8 - limits and overrides: fixed, hinge, ball, invalid phase, unknown joint
+  ---
+  duration_ms: 15.278147
+  type: 'test'
+  ...
+# Subtest: ball interpolation stays inside cone even for opposite axes
+ok 9 - ball interpolation stays inside cone even for opposite axes
+  ---
+  duration_ms: 51.043731
+  type: 'test'
+  ...
+# Subtest: profile rejects cycles, missing parent, duplicate joints, nonrigid rest, invalid tracks
+ok 10 - profile rejects cycles, missing parent, duplicate joints, nonrigid rest, invalid tracks
+  ---
+  duration_ms: 4.233275
+  type: 'test'
+  ...
+# Subtest: invalid references, duplicate ownership, bindings and sockets rejected
+ok 11 - invalid references, duplicate ownership, bindings and sockets rejected
+  ---
+  duration_ms: 48.149143
+  type: 'test'
+  ...
+# Subtest: bounds recomputed from posed vertices and overlap candidates are conservative
+ok 12 - bounds recomputed from posed vertices and overlap candidates are conservative
+  ---
+  duration_ms: 34.110018
+  type: 'test'
+  ...
+# Subtest: prepared profile and output detached; identity independent appearance hash
+ok 13 - prepared profile and output detached; identity independent appearance hash
+  ---
+  duration_ms: 52.733776
+  type: 'test'
+  ...
+# Subtest: pose repeatability, input order independence, valid render keys
+ok 14 - pose repeatability, input order independence, valid render keys
+  ---
+  duration_ms: 55.530265
+  type: 'test'
+  ...
+# Subtest: invalid world extent and aggregate triangle budget are rejected
+ok 15 - invalid world extent and aggregate triangle budget are rejected
+  ---
+  duration_ms: 68.404961
+  type: 'test'
+  ...
+# Subtest: MOR-001 canonical key, node order, object field order and detached output
+ok 16 - MOR-001 canonical key, node order, object field order and detached output
+  ---
+  duration_ms: 78.015122
+  type: 'test'
+  ...
+# Subtest: MOR-002 runtime material arbitrary id and immutable revision
+ok 17 - MOR-002 runtime material arbitrary id and immutable revision
+  ---
+  duration_ms: 7.27024
+  type: 'test'
+  ...
+# Subtest: unknown visual and unfamiliar structure fallback
+ok 18 - unknown visual and unfamiliar structure fallback
+  ---
+  duration_ms: 1.525728
+  type: 'test'
+  ...
+# Subtest: MOR-003 rejects invalid and unsafe material
+ok 19 - MOR-003 rejects invalid and unsafe material
+  ---
+  duration_ms: 0.597135
+  type: 'test'
+  ...
+# Subtest: reject missing material, dimensions, transforms, references, joints
+ok 20 - reject missing material, dimensions, transforms, references, joints
+  ---
+  duration_ms: 4.612035
+  type: 'test'
+  ...
+# Subtest: reject cycles, duplicate nodes, root parent and depth
+ok 21 - reject cycles, duplicate nodes, root parent and depth
+  ---
+  duration_ms: 5.968401
+  type: 'test'
+  ...
+# Subtest: reject node, triangle, extent and request budgets
+ok 22 - reject node, triangle, extent and request budgets
+  ---
+  duration_ms: 57.410381
+  type: 'test'
+  ...
+# Subtest: MOR-004 six primitives, analytic volumes and valid oriented mesh
+ok 23 - MOR-004 six primitives, analytic volumes and valid oriented mesh
+  ---
+  duration_ms: 15.72911
+  type: 'test'
+  ...
+# Subtest: sheet rejects crossing or degenerate; tube rejects folded/self-crossing
+ok 24 - sheet rejects crossing or degenerate; tube rejects folded/self-crossing
+  ---
+  duration_ms: 2.264716
+  type: 'test'
+  ...
+# Subtest: scaling volume determinant; overlap not summed
+ok 25 - scaling volume determinant; overlap not summed
+  ---
+  duration_ms: 1.682593
+  type: 'test'
+  ...
+# Subtest: MOR-005 attachment equation matches position and orientation through poses
+ok 26 - MOR-005 attachment equation matches position and orientation through poses
+  ---
+  duration_ms: 497.22687
+  type: 'test'
+  ...
+# Subtest: reject nonrigid or absent socket
+ok 27 - reject nonrigid or absent socket
+  ---
+  duration_ms: 5.173584
+  type: 'test'
+  ...
+# Subtest: MOR-006 appearance leaves source objects unchanged
+ok 28 - MOR-006 appearance leaves source objects unchanged
+  ---
+  duration_ms: 52.071044
+  type: 'test'
+  ...
+# Subtest: MOR-010 candidate status not promoted; missing physical ref blocks confirmed
+ok 29 - MOR-010 candidate status not promoted; missing physical ref blocks confirmed
+  ---
+  duration_ms: 5.57958
+  type: 'test'
+  ...
+# Subtest: MOR-008 cache exact-content collision isolation, LRU and byte bound
+ok 30 - MOR-008 cache exact-content collision isolation, LRU and byte bound
+  ---
+  duration_ms: 0.710273
+  type: 'test'
+  ...
+# Subtest: render key deterministic and view/revision sensitive
+ok 31 - render key deterministic and view/revision sensitive
+  ---
+  duration_ms: 0.322194
+  type: 'test'
+  ...
+# Subtest: bounded generative regression 64 arbitrary graphs
+ok 32 - bounded generative regression 64 arbitrary graphs
+  ---
+  duration_ms: 146.880621
+  type: 'test'
+  ...
+# Subtest: CPU projection command stream deterministic, cleared and framed
+ok 33 - CPU projection command stream deterministic, cleared and framed
+  ---
+  duration_ms: 43.148515
+  type: 'test'
+  ...
+# Subtest: CPU projection reacts to pose and view without mutation
+ok 34 - CPU projection reacts to pose and view without mutation
+  ---
+  duration_ms: 363.257206
+  type: 'test'
+  ...
+# Subtest: CORPUS Canvas command stream for biped and quadruped, pose and view coherent
+ok 35 - CORPUS Canvas command stream for biped and quadruped, pose and view coherent
+  ---
+  duration_ms: 362.076455
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2468.683242

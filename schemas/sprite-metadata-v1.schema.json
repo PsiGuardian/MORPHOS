@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MORPHOS IMAGO sprite metadata V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","style","width","height","pivot","scalePxPerM","widthM","heightM","view","triangles","pixelVisits","transparentFragments","physicalEvaluation"],
+  "properties": {
+    "schemaVersion": {"const":1}, "style":{"const":"imago-flat-1"},
+    "width":{"enum":[128,256,512]}, "height":{"enum":[128,256,512]},
+    "pivot":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","minimum":0,"maximum":1}},
+    "scalePxPerM":{"type":"number","exclusiveMinimum":0},"widthM":{"type":"number","exclusiveMinimum":0},"heightM":{"type":"number","exclusiveMinimum":0},
+    "view":{"type":"object","additionalProperties":false,"required":["azimuth","elevation","resolution"],"properties":{"azimuth":{"type":"number","minimum":-360,"maximum":360},"elevation":{"type":"number","minimum":-90,"maximum":90},"resolution":{"enum":[128,256,512]}}},
+    "triangles":{"type":"integer","minimum":0,"maximum":50000},"pixelVisits":{"type":"integer","minimum":0,"maximum":32000000},"transparentFragments":{"type":"integer","minimum":0,"maximum":262144},"physicalEvaluation":{"const":"not-performed"},
+    "phase":{"type":"number","minimum":0,"maximum":1},"action":{"type":"string"},"resolvedAction":{"type":["string","null"]},"direction":{"type":"integer","minimum":0,"maximum":7},"phaseIndex":{"type":"integer","minimum":0,"maximum":11},"phases":{"type":"integer","minimum":4,"maximum":12},"key":{"type":"string","pattern":"^[0-9a-f]{16}$"}
+  }
+}

@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 1,
+  "initial": {
+    "ownerId": "lab:owner",
+    "energyMilliJ": 100000,
+    "costPerOperationMilliJ": 1500,
+    "densities": [
+      {
+        "physicalRef": {
+          "id": "lab:solid-27",
+          "revision": 1
+        },
+        "densityKgM3": 1000
+      }
+    ],
+    "items": [
+      {
+        "id": "stock:0",
+        "revision": 1,
+        "design": {
+          "schemaVersion": 1,
+          "designId": "design:lab-27",
+          "revision": 1,
+          "status": "candidate",
+          "nodes": [
+            {
+              "id": "root",
+              "kind": "group",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "plate",
+              "kind": "box",
+              "sizeM": [
+                1,
+                0.1,
+                0.5
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "parentId": "root",
+              "materialRef": {
+                "id": "material:lab-27",
+                "revision": 1
+              }
+            }
+          ],
+          "joints": [],
+          "sockets": [],
+          "rootNodeId": "root"
+        }
+      },
+      {
+        "id": "stock:1",
+        "revision": 1,
+        "design": {
+          "schemaVersion": 1,
+          "designId": "design:lab-27",
+          "revision": 1,
+          "status": "candidate",
+          "nodes": [
+            {
+              "id": "root",
+              "kind": "group",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "plate",
+              "kind": "box",
+              "sizeM": [
+                1,
+                0.1,
+                0.5
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "parentId": "root",
+              "materialRef": {
+                "id": "material:lab-27",
+                "revision": 1
+              }
+            }
+          ],
+          "joints": [],
+          "sockets": [],
+          "rootNodeId": "root"
+        }
+      }
+    ]
+  },
+  "journal": [
+    {
+      "schemaVersion": 1,
+      "command": "reserve",
+      "args": {
+        "proposal": {
+          "schemaVersion": 1,
+          "operationId": "op:1",
+          "ownerId": "lab:owner",
+          "sourceId": "stock:0",
+          "sourceRevision": 1,
+          "energyBudgetMilliJ": 2000,
+          "plan": {
+            "schemaVersion": 1,
+            "compiler": "0.4.0",
+            "initial": {
+              "designId": "design:lab-27",
+              "joints": [],
+              "nodes": [
+                {
+                  "id": "plate",
+                  "kind": "box",
+                  "materialRef": {
+                    "id": "material:lab-27",
+                    "revision": 1
+                  },
+                  "parentId": "root",
+                  "sizeM": [
+                    1,
+                    0.1,
+                    0.5
+                  ],
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "id": "root",
+                  "kind": "group",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ],
+              "revision": 1,
+              "rootNodeId": "root",
+              "schemaVersion": 1,
+              "sockets": [],
+              "status": "candidate"
+            },
+            "design": {
+              "designId": "design:lab-27",
+              "joints": [],
+              "nodes": [
+                {
+                  "id": "plate",
+                  "kind": "group",
+                  "materialRef": {
+                    "id": "material:lab-27",
+                    "revision": 1
+                  },
+                  "parentId": "root",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "id": "plate:negative",
+                  "kind": "box",
+                  "parentId": "plate",
+                  "sizeM": [
+                    0.49,
+                    0.1,
+                    0.5
+                  ],
+                  "transform": {
+                    "position": [
+                      -0.255,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "id": "plate:positive",
+                  "kind": "box",
+                  "parentId": "plate",
+                  "sizeM": [
+                    0.49,
+                    0.1,
+                    0.5
+                  ],
+                  "transform": {
+                    "position": [
+                      0.255,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "id": "root",
+                  "kind": "group",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ],
+              "revision": 2,
+              "rootNodeId": "root",
+              "schemaVersion": 1,
+              "sockets": [],
+              "status": "candidate"
+            },
+            "steps": [
+              {
+                "schemaVersion": 1,
+                "compiler": "0.4.0",
+                "operation": {
+                  "kind": "cut",
+                  "nodeId": "plate",
+                  "axis": "x",
+                  "atM": 0,
+                  "kerfM": 0.02
+                },
+                "beforeHash": "75176936f8e8174d",
+                "afterHash": "b34534babc8a6314",
+                "details": {
+                  "kind": "cut",
+                  "affected": [
+                    "plate"
+                  ],
+                  "outputs": [
+                    "plate:negative",
+                    "plate:positive"
+                  ],
+                  "removedLocalM3": 0.001,
+                  "note": "Kerf is a proposed geometric discard, not inventory waste."
+                },
+                "balance": {
+                  "kind": "analytic-part-sum-not-union",
+                  "removedWorldM3": 0.001,
+                  "materials": [
+                    {
+                      "materialRef": {
+                        "id": "material:lab-27",
+                        "revision": 1
+                      },
+                      "beforeKnownM3": 0.05,
+                      "afterKnownM3": 0.049,
+                      "beforeUnknownParts": 0,
+                      "afterUnknownParts": 0
+                    }
+                  ],
+                  "occupiedM3": null,
+                  "physicalMassKg": null
+                },
+                "physicalEvaluation": "not-performed"
+              }
+            ],
+            "physicalEvaluation": "not-performed"
+          },
+          "materials": [
+            {
+              "visualRef": {
+                "id": "material:lab-27",
+                "revision": 1
+              },
+              "physicalRef": {
+                "id": "lab:solid-27",
+                "revision": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "command": "evaluate",
+      "args": {
+        "operationId": "op:1"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "command": "commit",
+      "args": {
+        "operationId": "op:1"
+      }
+    }
+  ],
+  "state": {
+    "energyMilliJ": 98500,
+    "items": [
+      {
+        "id": "fab:op:1",
+        "revision": 1,
+        "ownerId": "lab:owner",
+        "design": {
+          "designId": "design:lab-27",
+          "joints": [],
+          "nodes": [
+            {
+              "id": "plate",
+              "kind": "group",
+              "materialRef": {
+                "id": "material:lab-27",
+                "revision": 1
+              },
+              "parentId": "root",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "plate:negative",
+              "kind": "box",
+              "parentId": "plate",
+              "sizeM": [
+                0.49,
+                0.1,
+                0.5
+              ],
+              "transform": {
+                "position": [
+                  -0.255,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "plate:positive",
+              "kind": "box",
+              "parentId": "plate",
+              "sizeM": [
+                0.49,
+                0.1,
+                0.5
+              ],
+              "transform": {
+                "position": [
+                  0.255,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "root",
+              "kind": "group",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ],
+          "revision": 2,
+          "rootNodeId": "root",
+          "schemaVersion": 1,
+          "sockets": [],
+          "status": "candidate"
+        },
+        "mass": [
+          {
+            "physicalRef": {
+              "id": "lab:solid-27",
+              "revision": 1
+            },
+            "massMg": 49000000
+          }
+        ]
+      },
+      {
+        "id": "stock:1",
+        "revision": 1,
+        "design": {
+          "schemaVersion": 1,
+          "designId": "design:lab-27",
+          "revision": 1,
+          "status": "candidate",
+          "nodes": [
+            {
+              "id": "root",
+              "kind": "group",
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "id": "plate",
+              "kind": "box",
+              "sizeM": [
+                1,
+                0.1,
+                0.5
+              ],
+              "transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "parentId": "root",
+              "materialRef": {
+                "id": "material:lab-27",
+                "revision": 1
+              }
+            }
+          ],
+          "joints": [],
+          "sockets": [],
+          "rootNodeId": "root"
+        },
+        "mass": [
+          {
+            "physicalRef": {
+              "id": "lab:solid-27",
+              "revision": 1
+            },
+            "massMg": 50000000
+          }
+        ],
+        "ownerId": "lab:owner"
+      }
+    ],
+    "waste": [
+      {
+        "operationId": "op:1",
+        "physicalRef": {
+          "id": "lab:solid-27",
+          "revision": 1
+        },
+        "massMg": 1000000
+      }
+    ],
+    "operations": [
+      {
+        "operationId": "op:1",
+        "proposal": {
+          "schemaVersion": 1,
+          "operationId": "op:1",
+          "ownerId": "lab:owner",
+          "sourceId": "stock:0",
+          "sourceRevision": 1,
+          "energyBudgetMilliJ": 2000,
+          "plan": {
+            "schemaVersion": 1,
+            "compiler": "0.4.0",
+            "initial": {
+              "designId": "design:lab-27",
+              "joints": [],
+              "nodes": [
+                {
+                  "id": "plate",
+                  "kind": "box",
+                  "materialRef": {
+                    "id": "material:lab-27",
+                    "revision": 1
+                  },
+                  "parentId": "root",
+                  "sizeM": [
+                    1,
+                    0.1,
+                    0.5
+                  ],
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "id": "root",
+                  "kind": "group",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ],
+              "revision": 1,
+              "rootNodeId": "root",
+              "schemaVersion": 1,
+              "sockets": [],
+              "status": "candidate"
+            },
+            "design": {
+              "designId": "design:lab-27",
+              "joints": [],
+              "nodes": [
+                {
+                  "id": "plate",
+                  "kind": "group",
+                  "materialRef": {
+                    "id": "material:lab-27",
+                    "revision": 1
+                  },
+                  "parentId": "root",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "id": "plate:negative",
+                  "kind": "box",
+                  "parentId": "plate",
+                  "sizeM": [
+                    0.49,
+                    0.1,
+                    0.5
+                  ],
+                  "transform": {
+                    "position": [
+                      -0.255,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "id": "plate:positive",
+                  "kind": "box",
+                  "parentId": "plate",
+                  "sizeM": [
+                    0.49,
+                    0.1,
+                    0.5
+                  ],
+                  "transform": {
+                    "position": [
+                      0.255,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "id": "root",
+                  "kind": "group",
+                  "transform": {
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ],
+              "revision": 2,
+              "rootNodeId": "root",
+              "schemaVersion": 1,
+              "sockets": [],
+              "status": "candidate"
+            },
+            "steps": [
+              {
+                "schemaVersion": 1,
+                "compiler": "0.4.0",
+                "operation": {
+                  "kind": "cut",
+                  "nodeId": "plate",
+                  "axis": "x",
+                  "atM": 0,
+                  "kerfM": 0.02
+                },
+                "beforeHash": "75176936f8e8174d",
+                "afterHash": "b34534babc8a6314",
+                "details": {
+                  "kind": "cut",
+                  "affected": [
+                    "plate"
+                  ],
+                  "outputs": [
+                    "plate:negative",
+                    "plate:positive"
+                  ],
+                  "removedLocalM3": 0.001,
+                  "note": "Kerf is a proposed geometric discard, not inventory waste."
+                },
+                "balance": {
+                  "kind": "analytic-part-sum-not-union",
+                  "removedWorldM3": 0.001,
+                  "materials": [
+                    {
+                      "materialRef": {
+                        "id": "material:lab-27",
+                        "revision": 1
+                      },
+                      "beforeKnownM3": 0.05,
+                      "afterKnownM3": 0.049,
+                      "beforeUnknownParts": 0,
+                      "afterUnknownParts": 0
+                    }
+                  ],
+                  "occupiedM3": null,
+                  "physicalMassKg": null
+                },
+                "physicalEvaluation": "not-performed"
+              }
+            ],
+            "physicalEvaluation": "not-performed"
+          },
+          "materials": [
+            {
+              "visualRef": {
+                "id": "material:lab-27",
+                "revision": 1
+              },
+              "physicalRef": {
+                "id": "lab:solid-27",
+                "revision": 1
+              }
+            }
+          ]
+        },
+        "status": "committed",
+        "mass": [
+          {
+            "physicalRef": {
+              "id": "lab:solid-27",
+              "revision": 1
+            },
+            "inputMg": 50000000,
+            "outputMg": 49000000,
+            "wasteMg": 1000000
+          }
+        ],
+        "energyUsedMilliJ": 1500,
+        "outputId": "fab:op:1"
+      }
+    ]
+  }
+}

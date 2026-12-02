@@ -1,0 +1,2 @@
+# Règles des versions
+Repartir de l'archive vérifiée. Lire AGENTS.md et le référentiel R1 conservé. Toute modification du schéma exige une version ou migration explicite. Les matériaux et designs référencés ne changent pas en place ; créer une nouvelle révision. Ne pas confondre hash visuel et autorité physique. Préserver les tests historiques et publier les limites, journaux et manifeste SHA-256. Les adaptateurs d'intégration ne sont développés qu'après inspection des sources correspondantes. Aucun changement dans les frameworks voisins hors lot identifié.

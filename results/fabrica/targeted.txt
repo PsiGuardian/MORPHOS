@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: no authority: candidate, no physical approval
+ok 1 - no authority: candidate, no physical approval
+  ---
+  duration_ms: 23.115041
+  type: 'test'
+  ...
+# Subtest: unknown physical ref never sent to authority
+ok 2 - unknown physical ref never sent to authority
+  ---
+  duration_ms: 7.288883
+  type: 'test'
+  ...
+# Subtest: exact cut accounting and energy debit, laboratory remains candidate
+ok 3 - exact cut accounting and energy debit, laboratory remains candidate
+  ---
+  duration_ms: 21.715364
+  type: 'test'
+  ...
+# Subtest: same id same content is idempotent, altered request conflicts
+ok 4 - same id same content is idempotent, altered request conflicts
+  ---
+  duration_ms: 17.66437
+  type: 'test'
+  ...
+# Subtest: two simultaneous reservations cannot lock same input
+ok 5 - two simultaneous reservations cannot lock same input
+  ---
+  duration_ms: 11.963824
+  type: 'test'
+  ...
+# Subtest: reservation holds budget; cancellation releases without debit
+ok 6 - reservation holds budget; cancellation releases without debit
+  ---
+  duration_ms: 23.504636
+  type: 'test'
+  ...
+# Subtest: owner revision and initial geometry validated by domain
+ok 7 - owner revision and initial geometry validated by domain
+  ---
+  duration_ms: 13.185866
+  type: 'test'
+  ...
+# Subtest: unsupported transform releases lock; no material or energy changes
+ok 8 - unsupported transform releases lock; no material or energy changes
+  ---
+  duration_ms: 4.409665
+  type: 'test'
+  ...
+# Subtest: commit before evaluation rejected atomically; insufficient budget releases
+ok 9 - commit before evaluation rejected atomically; insufficient budget releases
+  ---
+  duration_ms: 6.166904
+  type: 'test'
+  ...
+# Subtest: tampered candidate or balance rejected before reservation
+ok 10 - tampered candidate or balance rejected before reservation
+  ---
+  duration_ms: 11.422473
+  type: 'test'
+  ...
+# Subtest: exact per-material balances reject duplicate and overflow
+ok 11 - exact per-material balances reject duplicate and overflow
+  ---
+  duration_ms: 0.433205
+  type: 'test'
+  ...
+# Subtest: restore replays reservation and committed transactions, rejects forged snapshot
+ok 12 - restore replays reservation and committed transactions, rejects forged snapshot
+  ---
+  duration_ms: 42.1918
+  type: 'test'
+  ...
+# Subtest: lost commit response recovered by status without double debit
+ok 13 - lost commit response recovered by status without double debit
+  ---
+  duration_ms: 11.728697
+  type: 'test'
+  ...
+# Subtest: production client refuses laboratory scope even if receipt committed
+ok 14 - production client refuses laboratory scope even if receipt committed
+  ---
+  duration_ms: 9.224919
+  type: 'test'
+  ...
+# Subtest: receipt must bind full proposal and conserve mass
+ok 15 - receipt must bind full proposal and conserve mass
+  ---
+  duration_ms: 12.54252
+  type: 'test'
+  ...
+# Subtest: 64 generated cuts conserve integer mass, repeated commit does not change domain
+ok 16 - 64 generated cuts conserve integer mass, repeated commit does not change domain
+  ---
+  duration_ms: 1024.715439
+  type: 'test'
+  ...
+# Subtest: drill and mixed materials conserve each revision separately
+ok 17 - drill and mixed materials conserve each revision separately
+  ---
+  duration_ms: 24.323364
+  type: 'test'
+  ...
+# Subtest: successive transactions consume the actual prior output exactly once
+ok 18 - successive transactions consume the actual prior output exactly once
+  ---
+  duration_ms: 17.266673
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1441.579669

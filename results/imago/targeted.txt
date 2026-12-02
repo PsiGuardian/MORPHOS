@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: opaque depth independent of triangle submission order for distinct depths
+ok 1 - opaque depth independent of triangle submission order for distinct depths
+  ---
+  duration_ms: 21.926057
+  type: 'test'
+  ...
+# Subtest: crossing surfaces use interpolated pixel depth rather than triangle centroid
+ok 2 - crossing surfaces use interpolated pixel depth rather than triangle centroid
+  ---
+  duration_ms: 7.685021
+  type: 'test'
+  ...
+# Subtest: translucent layers sorted by pixel depth, opaque occludes rear layers
+ok 3 - translucent layers sorted by pixel depth, opaque occludes rear layers
+  ---
+  duration_ms: 105.122618
+  type: 'test'
+  ...
+# Subtest: single translucent quad has no double alpha seam; empty background is zero
+ok 4 - single translucent quad has no double alpha seam; empty background is zero
+  ---
+  duration_ms: 20.71255
+  type: 'test'
+  ...
+# Subtest: zero opacity yields truly transparent RGBA; empty scene supported
+ok 5 - zero opacity yields truly transparent RGBA; empty scene supported
+  ---
+  duration_ms: 2.818921
+  type: 'test'
+  ...
+# Subtest: frame includes long object and origin; pivot preserves metric projection
+ok 6 - frame includes long object and origin; pivot preserves metric projection
+  ---
+  duration_ms: 1.056792
+  type: 'test'
+  ...
+# Subtest: quantization handles wrap, extremes, and phase endpoints
+ok 7 - quantization handles wrap, extremes, and phase endpoints
+  ---
+  duration_ms: 1.045495
+  type: 'test'
+  ...
+# Subtest: all 24 directions/elevations on both anatomical profiles yield RGBA sprites with transparent margins
+ok 8 - all 24 directions/elevations on both anatomical profiles yield RGBA sprites with transparent margins
+  ---
+  duration_ms: 1633.663958
+  type: 'test'
+  ...
+# Subtest: identical equipped appearances share cache without recomposition; detached output
+ok 9 - identical equipped appearances share cache without recomposition; detached output
+  ---
+  duration_ms: 98.684731
+  type: 'test'
+  ...
+# Subtest: different equipment, materials, phase and view invalidate exact keys
+ok 10 - different equipment, materials, phase and view invalidate exact keys
+  ---
+  duration_ms: 67.509387
+  type: 'test'
+  ...
+# Subtest: prepared input is immutable, cache does not mutate profile or pose
+ok 11 - prepared input is immutable, cache does not mutate profile or pose
+  ---
+  duration_ms: 68.337702
+  type: 'test'
+  ...
+# Subtest: LRU bounded by payload plus key, oversized bypass and eviction
+ok 12 - LRU bounded by payload plus key, oversized bypass and eviction
+  ---
+  duration_ms: 185.515871
+  type: 'test'
+  ...
+# Subtest: scheduler shares jobs, serves priority, rejects stale revision and frees consumers
+ok 13 - scheduler shares jobs, serves priority, rejects stale revision and frees consumers
+  ---
+  duration_ms: 106.950325
+  type: 'test'
+  ...
+# Subtest: late active result cannot replace newer revision; queue capacity and cancellation
+ok 14 - late active result cannot replace newer revision; queue capacity and cancellation
+  ---
+  duration_ms: 98.916872
+  type: 'test'
+  ...
+# Subtest: reset cancels active work and allows regeneration without stale cache insert
+ok 15 - reset cancels active work and allows regeneration without stale cache insert
+  ---
+  duration_ms: 91.652288
+  type: 'test'
+  ...
+# Subtest: invalid mesh, invalid view and excessive transparency reject explicitly
+ok 16 - invalid mesh, invalid view and excessive transparency reject explicitly
+  ---
+  duration_ms: 108.149174
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2734.538094

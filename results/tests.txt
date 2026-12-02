@@ -1,0 +1,128 @@
+
+> @arkhe/morphos@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: MOR-001 canonical key, node order, object field order and detached output
+ok 1 - MOR-001 canonical key, node order, object field order and detached output
+  ---
+  duration_ms: 35.621571
+  type: 'test'
+  ...
+# Subtest: MOR-002 runtime material arbitrary id and immutable revision
+ok 2 - MOR-002 runtime material arbitrary id and immutable revision
+  ---
+  duration_ms: 2.024129
+  type: 'test'
+  ...
+# Subtest: unknown visual and unfamiliar structure fallback
+ok 3 - unknown visual and unfamiliar structure fallback
+  ---
+  duration_ms: 1.51746
+  type: 'test'
+  ...
+# Subtest: MOR-003 rejects invalid and unsafe material
+ok 4 - MOR-003 rejects invalid and unsafe material
+  ---
+  duration_ms: 0.60041
+  type: 'test'
+  ...
+# Subtest: reject missing material, dimensions, transforms, references, joints
+ok 5 - reject missing material, dimensions, transforms, references, joints
+  ---
+  duration_ms: 2.309391
+  type: 'test'
+  ...
+# Subtest: reject cycles, duplicate nodes, root parent and depth
+ok 6 - reject cycles, duplicate nodes, root parent and depth
+  ---
+  duration_ms: 3.070129
+  type: 'test'
+  ...
+# Subtest: reject node, triangle, extent and request budgets
+ok 7 - reject node, triangle, extent and request budgets
+  ---
+  duration_ms: 30.14526
+  type: 'test'
+  ...
+# Subtest: MOR-004 six primitives, analytic volumes and valid oriented mesh
+ok 8 - MOR-004 six primitives, analytic volumes and valid oriented mesh
+  ---
+  duration_ms: 8.533788
+  type: 'test'
+  ...
+# Subtest: sheet rejects crossing or degenerate; tube rejects folded/self-crossing
+ok 9 - sheet rejects crossing or degenerate; tube rejects folded/self-crossing
+  ---
+  duration_ms: 1.960777
+  type: 'test'
+  ...
+# Subtest: scaling volume determinant; overlap not summed
+ok 10 - scaling volume determinant; overlap not summed
+  ---
+  duration_ms: 4.816014
+  type: 'test'
+  ...
+# Subtest: MOR-005 attachment equation matches position and orientation through poses
+ok 11 - MOR-005 attachment equation matches position and orientation through poses
+  ---
+  duration_ms: 262.045765
+  type: 'test'
+  ...
+# Subtest: reject nonrigid or absent socket
+ok 12 - reject nonrigid or absent socket
+  ---
+  duration_ms: 2.54367
+  type: 'test'
+  ...
+# Subtest: MOR-006 appearance leaves source objects unchanged
+ok 13 - MOR-006 appearance leaves source objects unchanged
+  ---
+  duration_ms: 33.068741
+  type: 'test'
+  ...
+# Subtest: MOR-010 candidate status not promoted; missing physical ref blocks confirmed
+ok 14 - MOR-010 candidate status not promoted; missing physical ref blocks confirmed
+  ---
+  duration_ms: 4.459575
+  type: 'test'
+  ...
+# Subtest: MOR-008 cache exact-content collision isolation, LRU and byte bound
+ok 15 - MOR-008 cache exact-content collision isolation, LRU and byte bound
+  ---
+  duration_ms: 1.051167
+  type: 'test'
+  ...
+# Subtest: render key deterministic and view/revision sensitive
+ok 16 - render key deterministic and view/revision sensitive
+  ---
+  duration_ms: 0.269753
+  type: 'test'
+  ...
+# Subtest: bounded generative regression 64 arbitrary graphs
+ok 17 - bounded generative regression 64 arbitrary graphs
+  ---
+  duration_ms: 73.817897
+  type: 'test'
+  ...
+# Subtest: CPU projection command stream deterministic, cleared and framed
+ok 18 - CPU projection command stream deterministic, cleared and framed
+  ---
+  duration_ms: 44.783931
+  type: 'test'
+  ...
+# Subtest: CPU projection reacts to pose and view without mutation
+ok 19 - CPU projection reacts to pose and view without mutation
+  ---
+  duration_ms: 202.57206
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 573.903794

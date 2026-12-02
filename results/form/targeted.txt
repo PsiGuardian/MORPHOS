@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: cut preserves both pieces, reports kerf and increments revision without mutation
+ok 1 - cut preserves both pieces, reports kerf and increments revision without mutation
+  ---
+  duration_ms: 13.215996
+  type: 'test'
+  ...
+# Subtest: 64 generated cuts conserve analytic part sums under nonuniform parent scales
+ok 2 - 64 generated cuts conserve analytic part sums under nonuniform parent scales
+  ---
+  duration_ms: 88.931372
+  type: 'test'
+  ...
+# Subtest: convex oblique contour clipped by plane; zero kerf retains area
+ok 3 - convex oblique contour clipped by plane; zero kerf retains area
+  ---
+  duration_ms: 4.649386
+  type: 'test'
+  ...
+# Subtest: perforation sectors cover rectangle minus actual polygonal aperture
+ok 4 - perforation sectors cover rectangle minus actual polygonal aperture
+  ---
+  duration_ms: 39.475948
+  type: 'test'
+  ...
+# Subtest: 24 off-center perforations preserve volume and center is transparent in top view
+ok 5 - 24 off-center perforations preserve volume and center is transparent in top view
+  ---
+  duration_ms: 265.365586
+  type: 'test'
+  ...
+# Subtest: fold preserves analytic sums and hinge line for 31 angles
+ok 6 - fold preserves analytic sums and hinge line for 31 angles
+  ---
+  duration_ms: 65.471906
+  type: 'test'
+  ...
+# Subtest: wind preserves discrete local centerline length, not tube volume
+ok 7 - wind preserves discrete local centerline length, not tube volume
+  ---
+  duration_ms: 20.968078
+  type: 'test'
+  ...
+# Subtest: braid accepts two to four equal strands, preserves each material identity
+ok 8 - braid accepts two to four equal strands, preserves each material identity
+  ---
+  duration_ms: 99.207954
+  type: 'test'
+  ...
+# Subtest: group and detach keep all geometry and sockets at same world coordinates
+ok 9 - group and detach keep all geometry and sockets at same world coordinates
+  ---
+  duration_ms: 5.228085
+  type: 'test'
+  ...
+# Subtest: stack aligns layers with chosen gap and preserves volumes
+ok 10 - stack aligns layers with chosen gap and preserves volumes
+  ---
+  duration_ms: 3.731621
+  type: 'test'
+  ...
+# Subtest: place preserves scale and changes only local placement
+ok 11 - place preserves scale and changes only local placement
+  ---
+  duration_ms: 1.209945
+  type: 'test'
+  ...
+# Subtest: unknown runtime material inherited by generated parts; source registry unchanged
+ok 12 - unknown runtime material inherited by generated parts; source registry unchanged
+  ---
+  duration_ms: 6.070329
+  type: 'test'
+  ...
+# Subtest: strict rejects degenerate geometry, unsupported case, nonfinite and extra fields
+ok 13 - strict rejects degenerate geometry, unsupported case, nonfinite and extra fields
+  ---
+  duration_ms: 2.782545
+  type: 'test'
+  ...
+# Subtest: reject topology changes with unmapped sockets, ID conflicts and nonleaf nodes
+ok 14 - reject topology changes with unmapped sockets, ID conflicts and nonleaf nodes
+  ---
+  duration_ms: 1.705616
+  type: 'test'
+  ...
+# Subtest: reject insufficient length, mismatched strand frames and unequal lengths
+ok 15 - reject insufficient length, mismatched strand frames and unequal lengths
+  ---
+  duration_ms: 3.521656
+  type: 'test'
+  ...
+# Subtest: atomic multi-step journal replay and tamper rejection
+ok 16 - atomic multi-step journal replay and tamper rejection
+  ---
+  duration_ms: 6.791508
+  type: 'test'
+  ...
+# Subtest: canonical source node and key order has no effect; no prior result mutation
+ok 17 - canonical source node and key order has no effect; no prior result mutation
+  ---
+  duration_ms: 6.918598
+  type: 'test'
+  ...
+# Subtest: three-strand over-under plait preserves each length and has alternating crossing heights
+ok 18 - three-strand over-under plait preserves each length and has alternating crossing heights
+  ---
+  duration_ms: 34.645905
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 799.382043

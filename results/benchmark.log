@@ -1,0 +1,45 @@
+
+> @arkhe/morphos@0.1.0 benchmark
+> node examples/benchmark.js
+
+{
+  "runtime": "v22.16.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "platform": "linux",
+  "note": "Sequential cold compilation of slightly varied objects; bytes are 8 per numeric entry, not actual heap or GPU memory; heap delta includes GC.",
+  "runs": [
+    {
+      "count": 12,
+      "trianglesPerDesign": 592,
+      "elapsedMs": 53.75054100000001,
+      "compileMs": {
+        "p50": 4.040770999999992,
+        "p95": 6.294268000000002
+      },
+      "logicalNumericBytes": 1193472,
+      "heapDeltaBytes": 2697560
+    },
+    {
+      "count": 100,
+      "trianglesPerDesign": 592,
+      "elapsedMs": 220.02141,
+      "compileMs": {
+        "p50": 1.6890109999999936,
+        "p95": 4.373381999999992
+      },
+      "logicalNumericBytes": 9945600,
+      "heapDeltaBytes": 1939440
+    },
+    {
+      "count": 500,
+      "trianglesPerDesign": 592,
+      "elapsedMs": 919.3737759999999,
+      "compileMs": {
+        "p50": 1.5882439999999178,
+        "p95": 2.796336999999994
+      },
+      "logicalNumericBytes": 49728000,
+      "heapDeltaBytes": -1495888
+    }
+  ]
+}

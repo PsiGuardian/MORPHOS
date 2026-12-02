@@ -1,0 +1,332 @@
+
+> @arkhe/morphos@0.3.0 test
+> node --test
+
+TAP version 13
+# Subtest: arbitrary rig: bipeds and quadrupeds share evaluator
+ok 1 - arbitrary rig: bipeds and quadrupeds share evaluator
+  ---
+  duration_ms: 105.084599
+  type: 'test'
+  ...
+# Subtest: hierarchical FK with world rotation and translation, exact rigid sockets
+ok 2 - hierarchical FK with world rotation and translation, exact rigid sockets
+  ---
+  duration_ms: 63.903239
+  type: 'test'
+  ...
+# Subtest: 101 phases keep artifact grip coincident through motion
+ok 3 - 101 phases keep artifact grip coincident through motion
+  ---
+  duration_ms: 2142.132009
+  type: 'test'
+  ...
+# Subtest: rebind both hands and back, detach without modifying source or design
+ok 4 - rebind both hands and back, detach without modifying source or design
+  ---
+  duration_ms: 90.904063
+  type: 'test'
+  ...
+# Subtest: segmented garment has unique object identity and independent rigid pieces
+ok 5 - segmented garment has unique object identity and independent rigid pieces
+  ---
+  duration_ms: 44.690835
+  type: 'test'
+  ...
+# Subtest: secondary grip mismatch reported without moving primary; compatible grip passes
+ok 6 - secondary grip mismatch reported without moving primary; compatible grip passes
+  ---
+  duration_ms: 44.775232
+  type: 'test'
+  ...
+# Subtest: unknown action fallback explicit, never changes requested action
+ok 7 - unknown action fallback explicit, never changes requested action
+  ---
+  duration_ms: 18.52607
+  type: 'test'
+  ...
+# Subtest: limits and overrides: fixed, hinge, ball, invalid phase, unknown joint
+ok 8 - limits and overrides: fixed, hinge, ball, invalid phase, unknown joint
+  ---
+  duration_ms: 22.178058
+  type: 'test'
+  ...
+# Subtest: ball interpolation stays inside cone even for opposite axes
+ok 9 - ball interpolation stays inside cone even for opposite axes
+  ---
+  duration_ms: 69.000498
+  type: 'test'
+  ...
+# Subtest: profile rejects cycles, missing parent, duplicate joints, nonrigid rest, invalid tracks
+ok 10 - profile rejects cycles, missing parent, duplicate joints, nonrigid rest, invalid tracks
+  ---
+  duration_ms: 4.630963
+  type: 'test'
+  ...
+# Subtest: invalid references, duplicate ownership, bindings and sockets rejected
+ok 11 - invalid references, duplicate ownership, bindings and sockets rejected
+  ---
+  duration_ms: 58.933832
+  type: 'test'
+  ...
+# Subtest: bounds recomputed from posed vertices and overlap candidates are conservative
+ok 12 - bounds recomputed from posed vertices and overlap candidates are conservative
+  ---
+  duration_ms: 36.127138
+  type: 'test'
+  ...
+# Subtest: prepared profile and output detached; identity independent appearance hash
+ok 13 - prepared profile and output detached; identity independent appearance hash
+  ---
+  duration_ms: 81.544335
+  type: 'test'
+  ...
+# Subtest: pose repeatability, input order independence, valid render keys
+ok 14 - pose repeatability, input order independence, valid render keys
+  ---
+  duration_ms: 75.695825
+  type: 'test'
+  ...
+# Subtest: invalid world extent and aggregate triangle budget are rejected
+ok 15 - invalid world extent and aggregate triangle budget are rejected
+  ---
+  duration_ms: 66.582625
+  type: 'test'
+  ...
+# Subtest: MOR-001 canonical key, node order, object field order and detached output
+ok 16 - MOR-001 canonical key, node order, object field order and detached output
+  ---
+  duration_ms: 50.197949
+  type: 'test'
+  ...
+# Subtest: MOR-002 runtime material arbitrary id and immutable revision
+ok 17 - MOR-002 runtime material arbitrary id and immutable revision
+  ---
+  duration_ms: 2.98811
+  type: 'test'
+  ...
+# Subtest: unknown visual and unfamiliar structure fallback
+ok 18 - unknown visual and unfamiliar structure fallback
+  ---
+  duration_ms: 2.189655
+  type: 'test'
+  ...
+# Subtest: MOR-003 rejects invalid and unsafe material
+ok 19 - MOR-003 rejects invalid and unsafe material
+  ---
+  duration_ms: 0.936291
+  type: 'test'
+  ...
+# Subtest: reject missing material, dimensions, transforms, references, joints
+ok 20 - reject missing material, dimensions, transforms, references, joints
+  ---
+  duration_ms: 3.519138
+  type: 'test'
+  ...
+# Subtest: reject cycles, duplicate nodes, root parent and depth
+ok 21 - reject cycles, duplicate nodes, root parent and depth
+  ---
+  duration_ms: 5.262845
+  type: 'test'
+  ...
+# Subtest: reject node, triangle, extent and request budgets
+ok 22 - reject node, triangle, extent and request budgets
+  ---
+  duration_ms: 58.812758
+  type: 'test'
+  ...
+# Subtest: MOR-004 six primitives, analytic volumes and valid oriented mesh
+ok 23 - MOR-004 six primitives, analytic volumes and valid oriented mesh
+  ---
+  duration_ms: 15.282607
+  type: 'test'
+  ...
+# Subtest: sheet rejects crossing or degenerate; tube rejects folded/self-crossing
+ok 24 - sheet rejects crossing or degenerate; tube rejects folded/self-crossing
+  ---
+  duration_ms: 2.184068
+  type: 'test'
+  ...
+# Subtest: scaling volume determinant; overlap not summed
+ok 25 - scaling volume determinant; overlap not summed
+  ---
+  duration_ms: 1.674618
+  type: 'test'
+  ...
+# Subtest: MOR-005 attachment equation matches position and orientation through poses
+ok 26 - MOR-005 attachment equation matches position and orientation through poses
+  ---
+  duration_ms: 485.107656
+  type: 'test'
+  ...
+# Subtest: reject nonrigid or absent socket
+ok 27 - reject nonrigid or absent socket
+  ---
+  duration_ms: 5.462029
+  type: 'test'
+  ...
+# Subtest: MOR-006 appearance leaves source objects unchanged
+ok 28 - MOR-006 appearance leaves source objects unchanged
+  ---
+  duration_ms: 59.878532
+  type: 'test'
+  ...
+# Subtest: MOR-010 candidate status not promoted; missing physical ref blocks confirmed
+ok 29 - MOR-010 candidate status not promoted; missing physical ref blocks confirmed
+  ---
+  duration_ms: 4.480381
+  type: 'test'
+  ...
+# Subtest: MOR-008 cache exact-content collision isolation, LRU and byte bound
+ok 30 - MOR-008 cache exact-content collision isolation, LRU and byte bound
+  ---
+  duration_ms: 0.51201
+  type: 'test'
+  ...
+# Subtest: render key deterministic and view/revision sensitive
+ok 31 - render key deterministic and view/revision sensitive
+  ---
+  duration_ms: 0.414786
+  type: 'test'
+  ...
+# Subtest: bounded generative regression 64 arbitrary graphs
+ok 32 - bounded generative regression 64 arbitrary graphs
+  ---
+  duration_ms: 143.474324
+  type: 'test'
+  ...
+# Subtest: opaque depth independent of triangle submission order for distinct depths
+ok 33 - opaque depth independent of triangle submission order for distinct depths
+  ---
+  duration_ms: 43.60405
+  type: 'test'
+  ...
+# Subtest: crossing surfaces use interpolated pixel depth rather than triangle centroid
+ok 34 - crossing surfaces use interpolated pixel depth rather than triangle centroid
+  ---
+  duration_ms: 24.538649
+  type: 'test'
+  ...
+# Subtest: translucent layers sorted by pixel depth, opaque occludes rear layers
+ok 35 - translucent layers sorted by pixel depth, opaque occludes rear layers
+  ---
+  duration_ms: 238.931847
+  type: 'test'
+  ...
+# Subtest: single translucent quad has no double alpha seam; empty background is zero
+ok 36 - single translucent quad has no double alpha seam; empty background is zero
+  ---
+  duration_ms: 62.055194
+  type: 'test'
+  ...
+# Subtest: zero opacity yields truly transparent RGBA; empty scene supported
+ok 37 - zero opacity yields truly transparent RGBA; empty scene supported
+  ---
+  duration_ms: 3.89497
+  type: 'test'
+  ...
+# Subtest: frame includes long object and origin; pivot preserves metric projection
+ok 38 - frame includes long object and origin; pivot preserves metric projection
+  ---
+  duration_ms: 1.600142
+  type: 'test'
+  ...
+# Subtest: quantization handles wrap, extremes, and phase endpoints
+ok 39 - quantization handles wrap, extremes, and phase endpoints
+  ---
+  duration_ms: 1.152394
+  type: 'test'
+  ...
+# Subtest: all 24 directions/elevations on both anatomical profiles yield RGBA sprites with transparent margins
+ok 40 - all 24 directions/elevations on both anatomical profiles yield RGBA sprites with transparent margins
+  ---
+  duration_ms: 2210.56663
+  type: 'test'
+  ...
+# Subtest: identical equipped appearances share cache without recomposition; detached output
+ok 41 - identical equipped appearances share cache without recomposition; detached output
+  ---
+  duration_ms: 127.669623
+  type: 'test'
+  ...
+# Subtest: different equipment, materials, phase and view invalidate exact keys
+ok 42 - different equipment, materials, phase and view invalidate exact keys
+  ---
+  duration_ms: 108.762736
+  type: 'test'
+  ...
+# Subtest: prepared input is immutable, cache does not mutate profile or pose
+ok 43 - prepared input is immutable, cache does not mutate profile or pose
+  ---
+  duration_ms: 90.682171
+  type: 'test'
+  ...
+# Subtest: LRU bounded by payload plus key, oversized bypass and eviction
+ok 44 - LRU bounded by payload plus key, oversized bypass and eviction
+  ---
+  duration_ms: 190.082476
+  type: 'test'
+  ...
+# Subtest: scheduler shares jobs, serves priority, rejects stale revision and frees consumers
+ok 45 - scheduler shares jobs, serves priority, rejects stale revision and frees consumers
+  ---
+  duration_ms: 102.352589
+  type: 'test'
+  ...
+# Subtest: late active result cannot replace newer revision; queue capacity and cancellation
+ok 46 - late active result cannot replace newer revision; queue capacity and cancellation
+  ---
+  duration_ms: 94.383196
+  type: 'test'
+  ...
+# Subtest: reset cancels active work and allows regeneration without stale cache insert
+ok 47 - reset cancels active work and allows regeneration without stale cache insert
+  ---
+  duration_ms: 101.442389
+  type: 'test'
+  ...
+# Subtest: invalid mesh, invalid view and excessive transparency reject explicitly
+ok 48 - invalid mesh, invalid view and excessive transparency reject explicitly
+  ---
+  duration_ms: 150.399408
+  type: 'test'
+  ...
+# Subtest: new runtime material changes sprite without a new recipe or material branch
+ok 49 - new runtime material changes sprite without a new recipe or material branch
+  ---
+  duration_ms: 90.109096
+  type: 'test'
+  ...
+# Subtest: 512px frame has correct pixel size, metric extent and alpha margins
+ok 50 - 512px frame has correct pixel size, metric extent and alpha margins
+  ---
+  duration_ms: 122.365484
+  type: 'test'
+  ...
+# Subtest: CPU projection command stream deterministic, cleared and framed
+ok 51 - CPU projection command stream deterministic, cleared and framed
+  ---
+  duration_ms: 49.306922
+  type: 'test'
+  ...
+# Subtest: CPU projection reacts to pose and view without mutation
+ok 52 - CPU projection reacts to pose and view without mutation
+  ---
+  duration_ms: 259.3207
+  type: 'test'
+  ...
+# Subtest: CORPUS Canvas command stream for biped and quadruped, pose and view coherent
+ok 53 - CORPUS Canvas command stream for biped and quadruped, pose and view coherent
+  ---
+  duration_ms: 517.855048
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3963.945821

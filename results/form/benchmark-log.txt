@@ -1,0 +1,427 @@
+
+> @arkhe/morphos@0.4.0 benchmark:form
+> node examples/form/benchmark.js
+
+{
+  "node": "v22.16.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "protocol": "30 sequential operations per fixture after one warmup, includes pre/post compile, volume check and canonicalization; single additional raster, no cache",
+  "rows": [
+    {
+      "operation": "cut",
+      "iterations": 30,
+      "medianMs": 1.3818550000000016,
+      "p95Ms": 2.3229919999999993,
+      "totalMs": 44.91886600000003,
+      "nodes": 4,
+      "triangles": 24,
+      "renderMs": 39.93418700000001,
+      "pixels": 65536,
+      "balance": {
+        "kind": "analytic-part-sum-not-union",
+        "removedWorldM3": 0.0012600000000000011,
+        "materials": [
+          {
+            "materialRef": {
+              "id": "material:lab-27",
+              "revision": 1
+            },
+            "beforeKnownM3": 0.028000000000000004,
+            "afterKnownM3": 0.026740000000000007,
+            "beforeUnknownParts": 0,
+            "afterUnknownParts": 0
+          }
+        ],
+        "occupiedM3": null,
+        "physicalMassKg": null
+      },
+      "details": {
+        "kind": "cut",
+        "affected": [
+          "plate"
+        ],
+        "outputs": [
+          "plate:negative",
+          "plate:positive"
+        ],
+        "removedLocalM3": 0.0012600000000000011,
+        "note": "Kerf is a proposed geometric discard, not inventory waste."
+      }
+    },
+    {
+      "operation": "drill",
+      "iterations": 30,
+      "medianMs": 4.765298000000001,
+      "p95Ms": 9.153025000000014,
+      "totalMs": 171.18212200000005,
+      "nodes": 30,
+      "triangles": 336,
+      "renderMs": 66.03068999999999,
+      "pixels": 65536,
+      "balance": {
+        "kind": "analytic-part-sum-not-union",
+        "removedWorldM3": 0.00392756405898491,
+        "materials": [
+          {
+            "materialRef": {
+              "id": "material:lab-27",
+              "revision": 1
+            },
+            "beforeKnownM3": 0.028000000000000004,
+            "afterKnownM3": 0.02407243594101509,
+            "beforeUnknownParts": 0,
+            "afterUnknownParts": 0
+          }
+        ],
+        "occupiedM3": null,
+        "physicalMassKg": null
+      },
+      "details": {
+        "kind": "drill",
+        "affected": [
+          "plate"
+        ],
+        "outputs": [
+          "plate:sector0",
+          "plate:sector1",
+          "plate:sector2",
+          "plate:sector3",
+          "plate:sector4",
+          "plate:sector5",
+          "plate:sector6",
+          "plate:sector7",
+          "plate:sector8",
+          "plate:sector9",
+          "plate:sector10",
+          "plate:sector11",
+          "plate:sector12",
+          "plate:sector13",
+          "plate:sector14",
+          "plate:sector15",
+          "plate:sector16",
+          "plate:sector17",
+          "plate:sector18",
+          "plate:sector19",
+          "plate:sector20",
+          "plate:sector21",
+          "plate:sector22",
+          "plate:sector23",
+          "plate:sector24",
+          "plate:sector25",
+          "plate:sector26",
+          "plate:sector27"
+        ],
+        "removedLocalM3": 0.00392756405898491,
+        "holeAreaM2": 0.11221611597099744,
+        "idealCircleAreaM2": 0.11341149479459152,
+        "maxRadialErrorM": 0.0016254763389760274,
+        "note": "Polygonal through-hole; internal sector faces are not a physical weld."
+      }
+    },
+    {
+      "operation": "fold",
+      "iterations": 30,
+      "medianMs": 0.7359069999999974,
+      "p95Ms": 1.421701999999982,
+      "totalMs": 26.61110199999996,
+      "nodes": 4,
+      "triangles": 24,
+      "renderMs": 23.956592999999998,
+      "pixels": 65536,
+      "balance": {
+        "kind": "analytic-part-sum-not-union",
+        "removedWorldM3": 0,
+        "materials": [
+          {
+            "materialRef": {
+              "id": "material:lab-27",
+              "revision": 1
+            },
+            "beforeKnownM3": 0.028000000000000004,
+            "afterKnownM3": 0.028000000000000004,
+            "beforeUnknownParts": 0,
+            "afterUnknownParts": 0
+          }
+        ],
+        "occupiedM3": null,
+        "physicalMassKg": null
+      },
+      "details": {
+        "kind": "fold",
+        "affected": [
+          "plate"
+        ],
+        "outputs": [
+          "plate:fixed",
+          "plate:folded"
+        ],
+        "removedLocalM3": 0,
+        "note": "Rigid panel hinge along local Z; finite-thickness intersection, bend radius and strain not evaluated."
+      }
+    },
+    {
+      "operation": "wind",
+      "iterations": 30,
+      "medianMs": 8.697048999999993,
+      "p95Ms": 36.93777399999999,
+      "totalMs": 331.517104,
+      "nodes": 2,
+      "triangles": 1568,
+      "renderMs": 17.134003000000007,
+      "pixels": 65536,
+      "balance": {
+        "kind": "analytic-part-sum-not-union",
+        "removedWorldM3": null,
+        "materials": [
+          {
+            "materialRef": {
+              "id": "material:lab-27",
+              "revision": 1
+            },
+            "beforeKnownM3": 0,
+            "afterKnownM3": 0,
+            "beforeUnknownParts": 1,
+            "afterUnknownParts": 1
+          }
+        ],
+        "occupiedM3": null,
+        "physicalMassKg": null
+      },
+      "details": {
+        "kind": "wind",
+        "affected": [
+          "strand0"
+        ],
+        "outputs": [
+          "strand0"
+        ],
+        "removedLocalM3": null,
+        "centerlineBeforeM": 1.3,
+        "centerlineAfterM": 1.2999999999999994,
+        "heightM": 0.9898003302531877,
+        "note": "Polyline length preserved in local coordinates; tube volume unknown, no strain or material feasibility."
+      }
+    },
+    {
+      "operation": "braid",
+      "iterations": 30,
+      "medianMs": 23.35661499999992,
+      "p95Ms": 56.071473000000196,
+      "totalMs": 802.9427679999999,
+      "nodes": 4,
+      "triangles": 4704,
+      "renderMs": 59.60899399999994,
+      "pixels": 65536,
+      "balance": {
+        "kind": "analytic-part-sum-not-union",
+        "removedWorldM3": null,
+        "materials": [
+          {
+            "materialRef": {
+              "id": "material:lab-27",
+              "revision": 1
+            },
+            "beforeKnownM3": 0,
+            "afterKnownM3": 0,
+            "beforeUnknownParts": 2,
+            "afterUnknownParts": 2
+          },
+          {
+            "materialRef": {
+              "id": "material:lab-amber",
+              "revision": 1
+            },
+            "beforeKnownM3": 0,
+            "afterKnownM3": 0,
+            "beforeUnknownParts": 1,
+            "afterUnknownParts": 1
+          }
+        ],
+        "occupiedM3": null,
+        "physicalMassKg": null
+      },
+      "details": {
+        "kind": "braid",
+        "affected": [
+          "strand0",
+          "strand1",
+          "strand2"
+        ],
+        "outputs": [
+          "strand0",
+          "strand1",
+          "strand2"
+        ],
+        "removedLocalM3": null,
+        "centerlineBeforeM": 3.9000000000000004,
+        "centerlineAfterM": 3.8999999999999986,
+        "heightM": 0.9898003302531877,
+        "note": "Multi-strand helical lay (twist), not general over-under braid. Inter-strand collisions not certified; tube volume unknown."
+      }
+    },
+    {
+      "operation": "plait",
+      "iterations": 30,
+      "medianMs": 22.134404999999788,
+      "p95Ms": 29.107521000000133,
+      "totalMs": 689.3738139999996,
+      "nodes": 4,
+      "triangles": 4704,
+      "renderMs": 65.12088700000004,
+      "pixels": 65536,
+      "balance": {
+        "kind": "analytic-part-sum-not-union",
+        "removedWorldM3": null,
+        "materials": [
+          {
+            "materialRef": {
+              "id": "material:lab-27",
+              "revision": 1
+            },
+            "beforeKnownM3": 0,
+            "afterKnownM3": 0,
+            "beforeUnknownParts": 2,
+            "afterUnknownParts": 2
+          },
+          {
+            "materialRef": {
+              "id": "material:lab-amber",
+              "revision": 1
+            },
+            "beforeKnownM3": 0,
+            "afterKnownM3": 0,
+            "beforeUnknownParts": 1,
+            "afterUnknownParts": 1
+          }
+        ],
+        "occupiedM3": null,
+        "physicalMassKg": null
+      },
+      "details": {
+        "kind": "plait",
+        "affected": [
+          "strand0",
+          "strand1",
+          "strand2"
+        ],
+        "outputs": [
+          "strand0",
+          "strand1",
+          "strand2"
+        ],
+        "removedLocalM3": null,
+        "crossings": 6,
+        "centerlineBeforeM": 3.9000000000000004,
+        "centerlineAfterM": 3.8999999999999995,
+        "heightM": 1.2339120541225372,
+        "note": "Alternating over-under adjacent crossings; discrete length preserved. Inter-strand collision and material strain not certified."
+      }
+    },
+    {
+      "operation": "stack",
+      "iterations": 30,
+      "medianMs": 1.8937909999999647,
+      "p95Ms": 2.7422520000000077,
+      "totalMs": 55.892228000000614,
+      "nodes": 4,
+      "triangles": 36,
+      "renderMs": 1.547884999999951,
+      "pixels": 65536,
+      "balance": {
+        "kind": "analytic-part-sum-not-union",
+        "removedWorldM3": 0,
+        "materials": [
+          {
+            "materialRef": {
+              "id": "material:lab-27",
+              "revision": 1
+            },
+            "beforeKnownM3": 0.0366625,
+            "afterKnownM3": 0.0366625,
+            "beforeUnknownParts": 0,
+            "afterUnknownParts": 0
+          },
+          {
+            "materialRef": {
+              "id": "material:lab-amber",
+              "revision": 1
+            },
+            "beforeKnownM3": 0.02025,
+            "afterKnownM3": 0.02025,
+            "beforeUnknownParts": 0,
+            "afterUnknownParts": 0
+          }
+        ],
+        "occupiedM3": null,
+        "physicalMassKg": null
+      },
+      "details": {
+        "kind": "stack",
+        "affected": [
+          "plate",
+          "layer",
+          "top"
+        ],
+        "outputs": [
+          "plate",
+          "layer",
+          "top"
+        ],
+        "removedLocalM3": 0,
+        "heightM": 0.22500000000000003,
+        "note": "Ordered rectangular layers in parent frame; no bonding, compression or external collision evaluation."
+      }
+    },
+    {
+      "operation": "assemble",
+      "iterations": 30,
+      "medianMs": 1.7207909999997355,
+      "p95Ms": 4.624554999999873,
+      "totalMs": 68.84525099999928,
+      "nodes": 4,
+      "triangles": 236,
+      "renderMs": 1.8970509999999194,
+      "pixels": 65536,
+      "balance": {
+        "kind": "analytic-part-sum-not-union",
+        "removedWorldM3": 0,
+        "materials": [
+          {
+            "materialRef": {
+              "id": "material:lab-27",
+              "revision": 1
+            },
+            "beforeKnownM3": 0.028000000000000004,
+            "afterKnownM3": 0.028000000000000004,
+            "beforeUnknownParts": 0,
+            "afterUnknownParts": 0
+          },
+          {
+            "materialRef": {
+              "id": "material:lab-amber",
+              "revision": 1
+            },
+            "beforeKnownM3": 0.03351032163829113,
+            "afterKnownM3": 0.03351032163829113,
+            "beforeUnknownParts": 0,
+            "afterUnknownParts": 0
+          }
+        ],
+        "occupiedM3": null,
+        "physicalMassKg": null
+      },
+      "details": {
+        "kind": "assemble",
+        "affected": [
+          "plate",
+          "element"
+        ],
+        "outputs": [
+          "assembly"
+        ],
+        "removedLocalM3": 0,
+        "note": "Identity group preserves world transforms; no joint strength or fusion."
+      }
+    }
+  ]
+}

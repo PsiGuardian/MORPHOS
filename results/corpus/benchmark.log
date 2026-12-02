@@ -1,0 +1,71 @@
+
+> @arkhe/morphos@0.2.0 benchmark:corpus
+> node examples/corpus/benchmark.js
+
+{
+  "node": "v22.16.0",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "scope": "sequential CPU composition, excludes drawing and mobile",
+  "rows": [
+    {
+      "profile": "biped",
+      "joints": 15,
+      "triangles": 4656,
+      "count": 12,
+      "prepareMs": 37.412077999999994,
+      "totalMs": 203.24978499999997,
+      "medianMs": 14.114281000000005,
+      "p95Ms": 54.18895900000001
+    },
+    {
+      "profile": "biped",
+      "joints": 15,
+      "triangles": 4656,
+      "count": 100,
+      "prepareMs": 37.412077999999994,
+      "totalMs": 1209.155667,
+      "medianMs": 11.33173899999997,
+      "p95Ms": 18.50176999999985
+    },
+    {
+      "profile": "biped",
+      "joints": 15,
+      "triangles": 4656,
+      "count": 500,
+      "prepareMs": 37.412077999999994,
+      "totalMs": 5500.195228,
+      "medianMs": 10.744305000000168,
+      "p95Ms": 13.929749000000356
+    },
+    {
+      "profile": "quadruped",
+      "joints": 6,
+      "triangles": 2064,
+      "count": 12,
+      "prepareMs": 8.034244999999828,
+      "totalMs": 52.42813699999988,
+      "medianMs": 4.318529000000126,
+      "p95Ms": 5.452644999999393
+    },
+    {
+      "profile": "quadruped",
+      "joints": 6,
+      "triangles": 2064,
+      "count": 100,
+      "prepareMs": 8.034244999999828,
+      "totalMs": 515.1179590000002,
+      "medianMs": 4.325893000000178,
+      "p95Ms": 8.395199999999932
+    },
+    {
+      "profile": "quadruped",
+      "joints": 6,
+      "triangles": 2064,
+      "count": 500,
+      "prepareMs": 8.034244999999828,
+      "totalMs": 2058.7886259999996,
+      "medianMs": 4.022535999998581,
+      "p95Ms": 4.95162800000071
+    }
+  ]
+}

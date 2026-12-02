@@ -1,0 +1,3 @@
+# MORPHOGENESIS 1.1.0
+
+API publique `humanMorphology` et `humanoidPose`, profil v1 rendu-neutre. Unités : mètres, radians, axe Y haut, avant +Z. Profil humain paramétrique avec variantes visuelles et sockets ; IK sagittale à deux segments par jambe. Cycle nominal 0,96 m. Les calculs ne créent aucun état biologique ni matériel. Le SDK reste 1.0.0 et le compilateur 0.4.0 ; aucun format de session existant n'est modifié. Les tests de `morphogenesis.test.js` couvrent déterminisme, topologie, IK et appuis. Ce profil n'est pas un squelette universel, ni un moteur d'évolution, ni un solveur de tissus.

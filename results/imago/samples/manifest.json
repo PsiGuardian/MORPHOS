@@ -1,0 +1,482 @@
+[
+  {
+    "file": "biped-0.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.48586254625441355,
+      0.9164184577442196
+    ],
+    "scalePxPerM": 137.87383462362396,
+    "widthM": 1.856770000622988,
+    "heightM": 1.856770000622988,
+    "view": {
+      "azimuth": 0,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4656,
+    "pixelVisits": 79261,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 0,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "238d651d236225c9"
+  },
+  {
+    "file": "biped-45.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.44551187330780995,
+      0.9172158010726192
+    ],
+    "scalePxPerM": 137.9807122883526,
+    "widthM": 1.855331776118174,
+    "heightM": 1.855331776118174,
+    "view": {
+      "azimuth": 45,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4656,
+    "pixelVisits": 159643,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 1,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "23ae6845440a1bbb"
+  },
+  {
+    "file": "biped-90.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.46263660576710197,
+      0.9365222519650185
+    ],
+    "scalePxPerM": 141.06638917824756,
+    "widthM": 1.8147483712546546,
+    "heightM": 1.8147483712546546,
+    "view": {
+      "azimuth": 90,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4656,
+    "pixelVisits": 200401,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 2,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "c51d5594df22eb60"
+  },
+  {
+    "file": "biped-135.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.47918117735107113,
+      0.9374583370087186
+    ],
+    "scalePxPerM": 141.23902778310975,
+    "widthM": 1.8125301768086377,
+    "heightM": 1.8125301768086377,
+    "view": {
+      "azimuth": 135,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4656,
+    "pixelVisits": 172683,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 3,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "db41210505502625"
+  },
+  {
+    "file": "biped-180.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5141259594543378,
+      0.9157221567439715
+    ],
+    "scalePxPerM": 137.76173791658974,
+    "widthM": 1.858280854114948,
+    "heightM": 1.858280854114948,
+    "view": {
+      "azimuth": 180,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4656,
+    "pixelVisits": 81989,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 4,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "44e1c38e7a56a166"
+  },
+  {
+    "file": "biped-225.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5545089473806829,
+      0.9175433554270959
+    ],
+    "scalePxPerM": 138.0334366817752,
+    "widthM": 1.8546230982438483,
+    "heightM": 1.8546230982438483,
+    "view": {
+      "azimuth": 225,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4656,
+    "pixelVisits": 166454,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 5,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "2fe7d62767002003"
+  },
+  {
+    "file": "biped-270.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5375116397230524,
+      0.94
+    ],
+    "scalePxPerM": 141.62609357441863,
+    "widthM": 1.8075765103658856,
+    "heightM": 1.8075765103658856,
+    "view": {
+      "azimuth": 270,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4656,
+    "pixelVisits": 201019,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 6,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "b71434687781df5e"
+  },
+  {
+    "file": "biped-315.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5208106859167257,
+      0.9371153952570157
+    ],
+    "scalePxPerM": 141.18382657576595,
+    "widthM": 1.8132388546829636,
+    "heightM": 1.8132388546829636,
+    "view": {
+      "azimuth": 315,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 4656,
+    "pixelVisits": 161296,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 7,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "eacd090049319839"
+  },
+  {
+    "file": "quadruped-0.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.9182423590287949
+    ],
+    "scalePxPerM": 165.2512402220251,
+    "widthM": 1.5491563007699574,
+    "heightM": 1.5491563007699574,
+    "view": {
+      "azimuth": 0,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 2064,
+    "pixelVisits": 134916,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 0,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "4659e09339fa4219"
+  },
+  {
+    "file": "quadruped-45.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5572212573475173,
+      0.94
+    ],
+    "scalePxPerM": 168.94299936506292,
+    "widthM": 1.515303983959813,
+    "heightM": 1.515303983959813,
+    "view": {
+      "azimuth": 45,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 2064,
+    "pixelVisits": 314652,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 1,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "d5b61d0b2c0ff98b"
+  },
+  {
+    "file": "quadruped-90.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5388197397821809,
+      0.8740230943751864
+    ],
+    "scalePxPerM": 143.365910390922,
+    "widthM": 1.7856406680078531,
+    "heightM": 1.7856406680078531,
+    "view": {
+      "azimuth": 90,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 2064,
+    "pixelVisits": 278343,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 2,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "6b0544a3f22ffff0"
+  },
+  {
+    "file": "quadruped-135.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.4870003898414884,
+      0.9387795241055168
+    ],
+    "scalePxPerM": 168.474383778093,
+    "widthM": 1.5195188387641878,
+    "heightM": 1.5195188387641878,
+    "view": {
+      "azimuth": 135,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 2064,
+    "pixelVisits": 313806,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 3,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "c66a4709e8160a75"
+  },
+  {
+    "file": "quadruped-180.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5,
+      0.9182423590287949
+    ],
+    "scalePxPerM": 165.2512402220251,
+    "widthM": 1.5491563007699574,
+    "heightM": 1.5491563007699574,
+    "view": {
+      "azimuth": 180,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 2064,
+    "pixelVisits": 134919,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 4,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "3e8919799fdbe576"
+  },
+  {
+    "file": "quadruped-225.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.443778082785656,
+      0.9220921153137098
+    ],
+    "scalePxPerM": 165.99249587544523,
+    "widthM": 1.5422383924637963,
+    "heightM": 1.5422383924637963,
+    "view": {
+      "azimuth": 225,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 2064,
+    "pixelVisits": 301033,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 5,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "4211c7ddf50ab313"
+  },
+  {
+    "file": "quadruped-270.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.4611802602178191,
+      0.8722897842488213
+    ],
+    "scalePxPerM": 143.365910390922,
+    "widthM": 1.7856406680078531,
+    "heightM": 1.7856406680078531,
+    "view": {
+      "azimuth": 270,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 2064,
+    "pixelVisits": 278481,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 6,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "2f69f3806c48cc2e"
+  },
+  {
+    "file": "quadruped-315.png",
+    "schemaVersion": 1,
+    "style": "imago-flat-1",
+    "width": 256,
+    "height": 256,
+    "pivot": [
+      0.5128081058213653,
+      0.9220921153137099
+    ],
+    "scalePxPerM": 165.99249587544526,
+    "widthM": 1.5422383924637961,
+    "heightM": 1.5422383924637961,
+    "view": {
+      "azimuth": 315,
+      "elevation": 15,
+      "resolution": 256
+    },
+    "triangles": 2064,
+    "pixelVisits": 299556,
+    "transparentFragments": 0,
+    "physicalEvaluation": "not-performed",
+    "phase": 0.2857142857142857,
+    "action": "walk",
+    "resolvedAction": "walk",
+    "direction": 7,
+    "phaseIndex": 2,
+    "phases": 8,
+    "key": "ff8242e8ee4ecd49"
+  }
+]

@@ -1,0 +1,135 @@
+## 1.1.6 — ANATOMIA : nouvelles APIs de géométrie circulatoire liée au rig et d’agrégation exacte. Aucun retrait de morphologie. Descripteurs GLB compilés, limites dans `docs/ANATOMIA.md`.
+
+## 1.1.4 — KINESIS
+HumanoidPose : gestes rythmiques stationnaires et cycle inversé, descripteurs sans dépendance de rendu. Voir `docs/KINESIS.md`.
+
+## 1.1.3 — PHANTASIA
+Export `subjectiveForm`, descripteur visuel procédural sans masse ni collider. Voir `docs/PHANTASIA.md`.
+
+## 1.1.2 — Poses animales
+Export public `animalPose` : fonction pure de cinématique des mammouths, loups, oiseaux et poissons, indépendante du renderer et des autres moteurs. `npm test` inclut les tests de poses. Voir `docs/NATURA-v2.md`.
+
+# MORPHOS 1.1.0 — MORPHOGENESIS
+
+Nouveau module public `humanMorphology`, `humanoidPose` : description géométrique portable, articulations et IK sagittale, sans dépendance de rendu. SDK 1.0.0, compilateur 0.4.0 et formats historiques inchangés.
+
+Framework indépendant de représentation procédurale. SDK V1 synchrone en session, client asynchrone local ou Worker, registre portable et cache borné. Aucun GLB de personnage imposé, aucune dépendance npm externe, aucun accès physique ou logique par le rendu. Le compilateur reste 0.4.0. Lire [INTEGRATION.md](docs/INTEGRATION.md) et les limites de recette. Node.js >=20 pour le noyau ; Node.js 22.13+ pour le workspace W10 SQLite.
+
+```sh
+sha256sum -c SHA256SUMS
+npm test
+npm run benchmark:sdk
+npm run lab
+```
+
+Laboratoire Worker : http://127.0.0.1:8080/examples/sdk/index.html (recette navigateur non réalisée).
+
+# MORPHOS 0.6.0 — EMERGENCE
+
+Premier laboratoire autonome couplant ZETA 1.7.0, MORPHOS 0.6.0 et HYDROS 0.6.4+fabrica.1. Le noyau géométrique est inchangé ; l'extension externe `adapters/zeta` représente une politique d'expérimentation du domaine ZETA, pas une décision du rendu. Voir [EMERGENCE](docs/EMERGENCE.md). Aucun catalogue d'objets ou de recettes. Le banc complet, ses tests et sa démonstration sont dans l'archive de workspace `MORPHOS-0.6.0-EMERGENCE-Workspace.zip`. `npm test` vérifie les 90 tests historiques ; les tests de couplage se lancent depuis le répertoire externe du workspace.
+
+# MORPHOS 0.5.1 — FABRICA / HYDROS
+
+Adaptateur géométrique indépendant pour HYDROS FABRICATION V1 (extension 0.6.4+fabrica.1). 90 tests MORPHOS préservés, 152 tests HYDROS préservés, 19 tests croisés externes. Le domaine historique de laboratoire reste disponible. Voir [HYDROS-COUPLING.md](docs/HYDROS-COUPLING.md).
+
+# MORPHOS — Procedural Morphogenesis Framework
+## 0.5.0 FABRICA
+
+Contrat transactionnel V1, réservations, idempotence, conservation entière, consultation et rejeu. Domaine d'inventaire expérimental indépendant : aucune fabrication physique confirmée, aucune API HYDROS supposée. 90 tests Node, aucune nouvelle dépendance. Compiler FORM 0.4.0 volontairement inchangé.
+
+```sh
+sha256sum -c SHA256SUMS
+npm test
+npm run benchmark:fabrica
+npm run lab
+```
+
+Laboratoire : http://127.0.0.1:8080/examples/fabrica/index.html. Voir [FABRICA](docs/FABRICA.md), [port HYDROS](adapters/hydros/README.md) et [recette R1](docs/ACCEPTANCE.md).
+
+## Historique : FORM
+
+# MORPHOS — Procedural Morphogenesis Framework
+## 0.4.0 FORM
+
+Dix transformations bornées : découpage, perçage polygonal, pliage rigide, enroulement, torsade, tresse à trois brins, assemblage, détachement, placement et superposition. Journal/rejeu et bilans analytiques de pièces ; aucune création ni débit de matière. 71 tests Node (18 nouveaux), 65 designs, 50 poses, 8 vues raster historiques comparées, 16 PNG avant/après. Aucune dépendance npm externe ; Node >=20.
+
+```sh
+sha256sum -c SHA256SUMS
+npm test
+npm run benchmark:form
+node examples/form/export-samples.js
+npm run lab
+```
+
+Laboratoire FORM : http://127.0.0.1:8080/examples/form/index.html. Voir [FORM.md](docs/FORM.md), [ACCEPTANCE.md](docs/ACCEPTANCE.md), [ROADMAP.md](ROADMAP.md). Les PNG de référence sont dans `results/form/samples/`. Descriptions V1 compatibles, caches invalidés. Chromium bloque la navigation locale ; aucun test mobile, validation physique ou certification Lean. ZETA, HYDROS et ARKHÉ inchangés.
+
+## Historique : IMAGO
+
+# MORPHOS — Procedural Morphogenesis Framework
+## 0.3.0 IMAGO
+
+Sprites procéduraux RGBA8, profondeur par pixel, orientations et phases, cache LRU, file bornée. 53 tests Node, 65 designs et 50 poses historiques comparés, 16 PNG de référence réels. Noyau sans dépendance npm externe. R1 intact ; aucun autre moteur modifié. Style facetté de laboratoire, pas de validation du style historique ARKHÉ.
+
+```sh
+sha256sum -c SHA256SUMS
+npm test
+npm run benchmark:imago
+node examples/imago/export-samples.js
+npm run lab
+```
+
+Laboratoire IMAGO : http://127.0.0.1:8080/examples/imago/index.html. Voir [IMAGO.md](docs/IMAGO.md), [ACCEPTANCE.md](docs/ACCEPTANCE.md), [ROADMAP.md](ROADMAP.md). Les PNG et métadonnées sont dans `results/imago/samples/`. Les caches antérieurs sont invalidés par la version ; les descriptions V1 restent compatibles. Le contrôle Chromium est bloqué et le rendu à froid dépasse le budget de 2ms ; pas de validation mobile ni de couplage réel.
+
+## Historique : CORPUS
+
+# MORPHOS — Procedural Morphogenesis Framework
+## 0.2.0 CORPUS
+
+Cinématique générique, squelettes configurables, clips et équipements rigides/segmentés. 35 tests Node, 65 designs GENESIS comparés, deux profils de démonstration, aucune dépendance npm externe. R1 préservé. Aucun autre framework modifié. RIG-001 reste à adapter faute de sources ARKHÉ.
+
+```sh
+sha256sum -c SHA256SUMS
+npm test
+npm run benchmark:corpus
+npm run lab
+```
+
+Laboratoire CORPUS : http://127.0.0.1:8080/examples/corpus/index.html ; GENESIS reste disponible à la racine. Lire [CORPUS.md](docs/CORPUS.md), [ACCEPTANCE.md](docs/ACCEPTANCE.md), [ROADMAP.md](ROADMAP.md). Les résultats sont dans `results/corpus/`. Les descriptions JSON GENESIS restent valides ; régénérer les caches. Le contrôle Chromium est bloqué, pas de validation sur smartphone.
+
+## Historique : GENESIS
+
+# MORPHOS — Procedural Morphogenesis Framework
+## 0.1.0 GENESIS
+
+Framework indépendant de représentation procédurale, fondé sur les quinze documents R1 conservés intacts dans `docs/R1/`. Noyau ES modules Node >=20 et navigateur, sans dépendance npm. Les autres moteurs ne sont ni requis ni modifiés.
+
+```sh
+npm test
+npm run benchmark
+npm run lab
+```
+
+Ouvrir http://127.0.0.1:8080/ (PORT configurable). Le serveur écoute uniquement sur loopback. Dans le laboratoire, éditer le JSON du design, ajouter une matière JSON au registre, référencer son ID et sa révision, compiler, changer la vue et la pose du corps de démonstration ; exporter le JSON ou le PNG transparent. Le PNG est un aperçu Canvas, non un sprite de production IMAGO. Le corps est une fixture schématique, pas le style ARKHÉ final.
+
+### Exemple minimal
+```js
+import { MaterialRegistry, compileShape, transform } from './src/index.js';
+const registry = new MaterialRegistry();
+registry.register({schemaVersion:1,id:'material:new',revision:1,
+  physicalRef:null,provenance:{kind:'lab-fiction',source:'example'},
+  visual:{baseColor:[.4,.2,.7],roughness:.7,metalness:0,opacity:1,
+    structure:{kind:'granular',scaleM:.002,contrast:.3},seed:27}});
+const design = {schemaVersion:1,designId:'design:new',revision:1,status:'candidate',
+  rootNodeId:'n',nodes:[{id:'n',kind:'ellipsoid',sizeM:[.12,.07,.09],
+    materialRef:{id:'material:new',revision:1},transform:transform()}],joints:[],sockets:[]};
+const shape=compileShape(design,registry);
+console.log(shape.triangles,shape.bounds,shape.warnings);
+```
+
+- `docs/GENESIS.md` : implémentation, choix, contrats et limites.
+- `docs/ACCEPTANCE.md` : état de la recette R1.
+- `schemas/` : schémas JSON V1 ; le validateur JS ajoute les règles géométriques et relationnelles.
+- `results/` : 19 tests passés, benchmark 12/100/500 compilations, échec documenté du test Chromium (politique administrateur).
+- `SHA256SUMS` : contrôle `sha256sum -c SHA256SUMS`.
+
+MORPHOS ne crée ni matière, ni inventaire, ni savoir. Aucune invention autonome n'est démontrée. CORPUS est le prochain lot : récupérer les sources du rig historique ARKHÉ et valider le mapping avant de remplacer la fixture.

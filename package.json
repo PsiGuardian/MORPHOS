@@ -1,0 +1,26 @@
+{
+  "name": "@arkhe/morphos",
+  "version": "1.1.7",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./worker/node": "./adapters/worker/node.js",
+    "./worker/browser": "./adapters/worker/browser.js",
+    "./worker/transport": "./adapters/worker/transport.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lab": "node tools/server.js",
+    "benchmark": "node examples/benchmark.js",
+    "benchmark:corpus": "node examples/corpus/benchmark.js",
+    "benchmark:imago": "node examples/imago/benchmark.js",
+    "benchmark:form": "node examples/form/benchmark.js",
+    "benchmark:fabrica": "node examples/fabrica/benchmark.js",
+    "benchmark:sdk": "node examples/sdk/benchmark.js"
+  },
+  "license": "MIT"
+}

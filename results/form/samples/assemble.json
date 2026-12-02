@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "compiler": "0.4.0",
+  "design": {
+    "designId": "design:lab-27",
+    "joints": [],
+    "nodes": [
+      {
+        "id": "assembly",
+        "kind": "group",
+        "parentId": "root",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "element",
+        "kind": "ellipsoid",
+        "materialRef": {
+          "id": "material:lab-amber",
+          "revision": 1
+        },
+        "parentId": "assembly",
+        "sizeM": [
+          0.4,
+          0.4,
+          0.4
+        ],
+        "transform": {
+          "position": [
+            0,
+            0.21,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "contourM": [
+          [
+            -0.5,
+            -0.4
+          ],
+          [
+            0.5,
+            -0.4
+          ],
+          [
+            0.5,
+            0.4
+          ],
+          [
+            -0.5,
+            0.4
+          ]
+        ],
+        "id": "plate",
+        "kind": "sheet",
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "parentId": "assembly",
+        "thicknessM": 0.035,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "root",
+        "kind": "group",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "revision": 2,
+    "rootNodeId": "root",
+    "schemaVersion": 1,
+    "sockets": [],
+    "status": "candidate"
+  },
+  "operation": {
+    "kind": "assemble",
+    "nodeIds": [
+      "plate",
+      "element"
+    ],
+    "groupId": "assembly"
+  },
+  "beforeHash": "70927e18c58ac2d1",
+  "afterHash": "8efac87ab834f58e",
+  "details": {
+    "kind": "assemble",
+    "affected": [
+      "plate",
+      "element"
+    ],
+    "outputs": [
+      "assembly"
+    ],
+    "removedLocalM3": 0,
+    "note": "Identity group preserves world transforms; no joint strength or fusion."
+  },
+  "balance": {
+    "kind": "analytic-part-sum-not-union",
+    "removedWorldM3": 0,
+    "materials": [
+      {
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "beforeKnownM3": 0.028000000000000004,
+        "afterKnownM3": 0.028000000000000004,
+        "beforeUnknownParts": 0,
+        "afterUnknownParts": 0
+      },
+      {
+        "materialRef": {
+          "id": "material:lab-amber",
+          "revision": 1
+        },
+        "beforeKnownM3": 0.03351032163829113,
+        "afterKnownM3": 0.03351032163829113,
+        "beforeUnknownParts": 0,
+        "afterUnknownParts": 0
+      }
+    ],
+    "occupiedM3": null,
+    "physicalMassKg": null
+  },
+  "physicalEvaluation": "not-performed"
+}

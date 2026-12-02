@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "operationId": "op:1",
+  "sourceId": "stock:0",
+  "sourceRevision": 1,
+  "ownerId": "lab:owner",
+  "design": {
+    "schemaVersion": 1,
+    "designId": "design:lab-27",
+    "revision": 1,
+    "status": "candidate",
+    "nodes": [
+      {
+        "id": "root",
+        "kind": "group",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "plate",
+        "kind": "box",
+        "sizeM": [
+          1,
+          0.1,
+          0.5
+        ],
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "parentId": "root",
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        }
+      }
+    ],
+    "joints": [],
+    "sockets": [],
+    "rootNodeId": "root"
+  },
+  "operations": [
+    {
+      "kind": "cut",
+      "nodeId": "plate",
+      "axis": "x",
+      "atM": 0,
+      "kerfM": 0.02
+    }
+  ],
+  "energyBudgetMilliJ": 2000
+}

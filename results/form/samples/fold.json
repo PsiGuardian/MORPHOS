@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "compiler": "0.4.0",
+  "design": {
+    "designId": "design:lab-27",
+    "joints": [],
+    "nodes": [
+      {
+        "id": "plate",
+        "kind": "group",
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "parentId": "root",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "contourM": [
+          [
+            -0.5,
+            -0.4
+          ],
+          [
+            0,
+            -0.4
+          ],
+          [
+            0,
+            0.4
+          ],
+          [
+            -0.5,
+            0.4
+          ]
+        ],
+        "id": "plate:fixed",
+        "kind": "sheet",
+        "parentId": "plate",
+        "thicknessM": 0.035,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "contourM": [
+          [
+            0,
+            -0.4
+          ],
+          [
+            0.5,
+            -0.4
+          ],
+          [
+            0.5,
+            0.4
+          ],
+          [
+            0,
+            0.4
+          ]
+        ],
+        "id": "plate:folded",
+        "kind": "sheet",
+        "parentId": "plate",
+        "thicknessM": 0.035,
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0.573576436351046,
+            0.8191520442889918
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "root",
+        "kind": "group",
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "revision": 2,
+    "rootNodeId": "root",
+    "schemaVersion": 1,
+    "sockets": [],
+    "status": "candidate"
+  },
+  "operation": {
+    "kind": "fold",
+    "nodeId": "plate",
+    "atM": 0,
+    "angleDeg": 70
+  },
+  "beforeHash": "d9569318174536e1",
+  "afterHash": "d723b6260b5dac1c",
+  "details": {
+    "kind": "fold",
+    "affected": [
+      "plate"
+    ],
+    "outputs": [
+      "plate:fixed",
+      "plate:folded"
+    ],
+    "removedLocalM3": 0,
+    "note": "Rigid panel hinge along local Z; finite-thickness intersection, bend radius and strain not evaluated."
+  },
+  "balance": {
+    "kind": "analytic-part-sum-not-union",
+    "removedWorldM3": 0,
+    "materials": [
+      {
+        "materialRef": {
+          "id": "material:lab-27",
+          "revision": 1
+        },
+        "beforeKnownM3": 0.028000000000000004,
+        "afterKnownM3": 0.028000000000000004,
+        "beforeUnknownParts": 0,
+        "afterUnknownParts": 0
+      }
+    ],
+    "occupiedM3": null,
+    "physicalMassKg": null
+  },
+  "physicalEvaluation": "not-performed"
+}

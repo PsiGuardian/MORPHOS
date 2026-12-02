@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: real HYDROS materials registry and FORM cut, exact mass and energy, synthetic stays candidate
+ok 1 - real HYDROS materials registry and FORM cut, exact mass and energy, synthetic stays candidate
+  ---
+  duration_ms: 41.371078
+  type: 'test'
+  ...
+# Subtest: drill independent polygon volume agrees with FORM on 24 off-centre holes
+ok 2 - drill independent polygon volume agrees with FORM on 24 off-centre holes
+  ---
+  duration_ms: 1090.123284
+  type: 'test'
+  ...
+# Subtest: 64 generated cut transactions and exact replay
+ok 3 - 64 generated cut transactions and exact replay
+  ---
+  duration_ms: 2142.692516
+  type: 'test'
+  ...
+# Subtest: no calibration does not approve and releases reservations
+ok 4 - no calibration does not approve and releases reservations
+  ---
+  duration_ms: 5.605388
+  type: 'test'
+  ...
+# Subtest: production scope refuses estimated density and synthetic process
+ok 5 - production scope refuses estimated density and synthetic process
+  ---
+  duration_ms: 7.235084
+  type: 'test'
+  ...
+# Subtest: production interface contract with declared calibrated TEST records only
+ok 6 - production interface contract with declared calibrated TEST records only
+  ---
+  duration_ms: 9.511423
+  type: 'test'
+  ...
+# Subtest: reservation and budget conflicts, cancellation releases locks
+ok 7 - reservation and budget conflicts, cancellation releases locks
+  ---
+  duration_ms: 15.872952
+  type: 'test'
+  ...
+# Subtest: outside declared envelope and insufficient energy do not debit
+ok 8 - outside declared envelope and insufficient energy do not debit
+  ---
+  duration_ms: 14.839931
+  type: 'test'
+  ...
+# Subtest: unsupported transform never creates stock
+ok 9 - unsupported transform never creates stock
+  ---
+  duration_ms: 4.625583
+  type: 'test'
+  ...
+# Subtest: forged FORM geometry rejected without mutation
+ok 10 - forged FORM geometry rejected without mutation
+  ---
+  duration_ms: 4.485513
+  type: 'test'
+  ...
+# Subtest: double commit, ID conflict and lost response recovery
+ok 11 - double commit, ID conflict and lost response recovery
+  ---
+  duration_ms: 28.228672
+  type: 'test'
+  ...
+# Subtest: successive cuts consume prior stock; normalize display confirmation status
+ok 12 - successive cuts consume prior stock; normalize display confirmation status
+  ---
+  duration_ms: 11.47127
+  type: 'test'
+  ...
+# Subtest: pinned registry and detached rendering cannot mutate inventory
+ok 13 - pinned registry and detached rendering cannot mutate inventory
+  ---
+  duration_ms: 13.668273
+  type: 'test'
+  ...
+# Subtest: snapshot tampering rejected and persistence error fail stops domain
+ok 14 - snapshot tampering rejected and persistence error fail stops domain
+  ---
+  duration_ms: 26.432073
+  type: 'test'
+  ...
+# Subtest: durable file: exclusive writer, reopen after commit, repeat without debit
+ok 15 - durable file: exclusive writer, reopen after commit, repeat without debit
+  ---
+  duration_ms: 26.204206
+  type: 'test'
+  ...
+# Subtest: incorrect stock mass, physical revision, owner and source geometry rejected
+ok 16 - incorrect stock mass, physical revision, owner and source geometry rejected
+  ---
+  duration_ms: 7.25044
+  type: 'test'
+  ...
+# Subtest: independent HYDROS volume computation refuses inconsistent geometry evidence
+ok 17 - independent HYDROS volume computation refuses inconsistent geometry evidence
+  ---
+  duration_ms: 7.023385
+  type: 'test'
+  ...
+# Subtest: measured density with non-point uncertainty is not silently collapsed
+ok 18 - measured density with non-point uncertainty is not silently collapsed
+  ---
+  duration_ms: 2.316069
+  type: 'test'
+  ...
+# Subtest: durable reservation survives close and reopen and can be cancelled
+ok 19 - durable reservation survives close and reopen and can be cancelled
+  ---
+  duration_ms: 18.590331
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3677.370259

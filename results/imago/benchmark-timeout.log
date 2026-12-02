@@ -1,0 +1,4 @@
+
+> @arkhe/morphos@0.3.0 benchmark:imago
+> node examples/imago/benchmark.js
+
