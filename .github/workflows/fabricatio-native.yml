@@ -1,0 +1,31 @@
+name: FABRICATIO native inventory candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 366e9520ba862db1d4c94b06583601a16db6242d
+          path: hydros-fab
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 1cd6b74a5fe7f5598cc466dcab57b8a0204eb752
+          path: hydros-obs
+          persist-credentials: false
+      - run: node --test tests/native-fabricatio.test.js
+        env:
+          REQUIRE_FAB: '1'
+          FAB_HYDROS_ROOT: ${{ github.workspace }}/hydros-fab
+          FAB_OBS_ROOT: ${{ github.workspace }}/hydros-obs

@@ -1,3 +1,7 @@
+## 1.2.0-alpha.20 — FABRICATIO (candidat expérimental)
+
+Conversion des hypothèses cuboïdes INVENTIO en objectifs dimensionnels, correspondance de stocks natifs distincts, graphe de découpes et regroupement, surfaces candidates, séquences gestuelles indépendantes, expérimentation TRANSFORMATION sur inventaire isolé avec conservation des chutes et reçus de refus. Aucun assemblage spatial ou financement réel présumé.
+
 ## 1.2.0-alpha.19 — INVENTIO (candidat expérimental)
 
 Relations géométriques et forêt de composition, correspondance automatique bornée des graphes de même taille, transposition gestuelle avec conventions explicites, assemblage de composants observés par points homologués géométriquement et exploration de combinaisons. Hypothèses de procédés sans admission, financement ou fonction présumée.
