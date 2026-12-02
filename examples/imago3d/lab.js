@@ -1,5 +1,6 @@
 import {humanIdentityProfile,projectPhysiognomia,humanActionPose,human3DInstances,humanUnitMesh,transform,matrix,mm} from '../../src/index.js';
 const $=id=>document.getElementById(id),canvas=$('scene'),status=$('status'),gl=canvas.getContext('webgl2',{antialias:true});
+const smoke=new URLSearchParams(location.search).has('smoke');
 if(!gl)status.textContent='WebGL2 indisponible sur ce navigateur.';
 else{
  const vs=`#version 300 es
@@ -44,7 +45,13 @@ else{
   });
   for(const [key,rows] of groups){const g=gpu(key);gl.bindVertexArray(g.vao);gl.bindBuffer(gl.ARRAY_BUFFER,g.instance);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rows),gl.DYNAMIC_DRAW);gl.drawElementsInstanced(gl.TRIANGLES,g.count,gl.UNSIGNED_SHORT,0,rows.length/19);}
   status.textContent=total+' instances · '+groups.size+' maillages partagés · '+groups.size+' appels de dessin · LOD '+lod;
-  requestAnimationFrame(render);
+  if(smoke){
+   const pixels=new Uint8Array(canvas.width*canvas.height*4);gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+   const counts=[0,0,0,0];for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){const i=4*(y*canvas.width+x);if(pixels[i]>60)counts[Math.min(3,Math.floor(x*4/canvas.width))]++;}
+   const error=gl.getError(),fits=document.documentElement.scrollWidth<=innerWidth+1;
+   status.dataset.smoke=error===gl.NO_ERROR&&counts.every(n=>n>100)&&fits?'pass':'fail';
+   status.dataset.pixels=counts.join(',');status.dataset.error=String(error);status.dataset.viewport=String(innerWidth);status.dataset.fits=String(fits);
+  }else requestAnimationFrame(render);
  }
- requestAnimationFrame(render);
+ if(smoke){const params=new URLSearchParams(location.search);if(['near','mid','far'].includes(params.get('lod')))$('lod').value=params.get('lod');render(0);}else requestAnimationFrame(render);
 }

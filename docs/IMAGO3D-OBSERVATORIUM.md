@@ -9,3 +9,6 @@ Human3DPopulation.sync(entries) takes a complete roster (max 10,000). Entry: {id
 
 ## Event delta and CONVERGENCE
 applyDelta({upsert,remove}) accepts explicit full observations only for changed agents, avoiding full-roster traversal. Atomic validation of all changed entries; removed unknown IDs are idempotent no-ops; overlapping upsert/remove rejected. The host must provide correct complete change events. createHumanProjection(snapshot) is a versioned autonomous composition of IDENTITAS, PHYSIOGNOMIA, KINESIS, ANATOMIA, IMAGO3D and OBSERVATORIUM. Snapshot requires explicit visualAlgorithm; no inventory or authoritative physiology stored in MORPHOS. Output observation/anatomy are organism-local, render frame uses optional world transform. Deterministic reconstruction checked on synthetic inputs. No production integration or 2.0 release claim.
+
+## Browser smoke test
+The native Node suite includes a Chromium/Chrome headless WebGL2 test when the executable is present (REQUIRE_BROWSER=1 forbids skipping). It renders the lab with near and far 3D LOD, requests desktop and narrow window sizes, reads actual framebuffer pixels for four figures, checks WebGL errors and horizontal overflow, and logs measured viewport. This uses software rendering and does not establish physical-device/mobile GPU performance or artistic acceptance.
