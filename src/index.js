@@ -61,3 +61,5 @@ export * from './projection/mechanical-anatomy.js';
 export * from './anatomy/ontogenesis.js';
 
 export * from './anatomy/compartimenta.js';
+
+export * from './anatomy/interiora.js';
