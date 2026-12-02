@@ -48,3 +48,4 @@ export * from './anatomy/spatial-ik.js';
 export * from './anatomy/manus.js';
 export * from './anatomy/coordinated-pose.js';
 export * from './anatomy/visual-atlas.js';
+export * from './anatomy/vestis-triangles.js';
