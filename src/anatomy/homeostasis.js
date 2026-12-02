@@ -13,7 +13,7 @@ function cycles(n){
  if(!n.pump)return null;
  const {contractSamples,relaxSamples,sampleS}=n.pump,s=n.ledger?.samples,period=contractSamples+relaxSamples;
  check(nat(s)&&nat(contractSamples)&&contractSamples>0&&nat(relaxSamples)&&relaxSamples>0&&nat(period)&&Number.isFinite(sampleS)&&sampleS>0,'cycle witness');
- return {samples:s,completedCycles:Math.floor(s/period),sampleInCycle:s%period,phase:n.phase,cyclePeriodS:period*sampleS};
+ return {samples:s,completedCycles:Math.floor(s/period),sampleInCycle:s%period,...(n.effectivePhaseIndex!==undefined?{effectiveSampleInCycle:n.effectivePhaseIndex,phaseDelaySamples:n.phaseDelaySamples}:{}),phase:n.phase,cyclePeriodS:period*sampleS};
 }
 export function projectHomeostasis(input){
  const p=projectRegeneratio(input);

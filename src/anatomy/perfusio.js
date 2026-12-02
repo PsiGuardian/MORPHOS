@@ -22,7 +22,10 @@ export function projectPerfusio(input){
   check(unallocated===null||unallocated===p.actorUnallocatedUJ,'inconsistent unallocated reserve');unallocated=p.actorUnallocatedUJ;
   const pump=raw.pump,ledger=raw.ledger;
   check(pump&&nat(pump.contractSamples)&&pump.contractSamples>0&&nat(pump.relaxSamples)&&pump.relaxSamples>0&&Number.isFinite(pump.sampleS)&&pump.sampleS>0&&nat(ledger?.samples)&&nat(ledger?.pumpWorkUJ),'pump witness');
-  const period=pump.sampleS*(pump.contractSamples+pump.relaxSamples),phase=ledger.samples%(pump.contractSamples+pump.relaxSamples)<pump.contractSamples?'contraction':'relaxation';
+  const count=pump.contractSamples+pump.relaxSamples,period=pump.sampleS*count,delay=raw.perturbation?.phaseDelaySamples??0;
+  check(nat(count)&&nat(delay)&&delay<=64,'native phase delay');
+  const phaseIndex=((ledger.samples-delay)%count+count)%count,phase=phaseIndex<pump.contractSamples?'contraction':'relaxation';
+  if(raw.perturbation)check(raw.perturbation.effectivePhaseIndex===phaseIndex,'effective phase witness');
   check(raw.phase===phase&&Number.isFinite(period),'native phase');
   const edge=n.connections.find(e=>e.nativeEdgeId===pump.edgeId);check(edge,'pump edge');
   const pm=mapped(p.regions,n),rm=r==null?null:mapped(r.regions,n);
@@ -47,7 +50,7 @@ export function projectPerfusio(input){
   const rows=p.regions;
   check(sum(rows.map(x=>x.remainingUJ))===BigInt(p.regionalRemainingUJ)&&sum(rows.map(x=>x.receivedUJ))===sum(rows.map(x=>x.exportedUJ))&&sum(rows.map(x=>x.pumpSpentUJ))===BigInt(ledger.pumpWorkUJ),'network conservation');
   allocated+=BigInt(p.regionalRemainingUJ);
-  return {...n,regionalResources,regionalRemainingUJ:p.regionalRemainingUJ,pumpRegionId:edge.from,phase,cyclePeriodS:period,phaseMeaning:'network sample phase; not observed tissue strain',repairModel:r?.model??null};
+  return {...n,regionalResources,regionalRemainingUJ:p.regionalRemainingUJ,pumpRegionId:edge.from,phase,...(raw.perturbation?{effectivePhaseIndex:phaseIndex,phaseDelaySamples:delay}:{}),cyclePeriodS:period,phaseMeaning:'network sample phase; not observed tissue strain',repairModel:r?.model??null};
  });
  check(allocated<=BigInt(a.workRemainingUJ)&&(unallocated===null||allocated+BigInt(unallocated)===BigInt(a.workRemainingUJ)),'aggregate actor allocation');
  return {...anatomy,contract:'PRF-C05',physicalTimeS:time,networks,actorRemainingUJ:a.workRemainingUJ,regionalRemainingUJ:unallocated===null?null:Number(allocated),actorUnallocatedUJ:unallocated,status:'read-only-projection'};

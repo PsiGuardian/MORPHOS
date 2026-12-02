@@ -1,3 +1,7 @@
+## 1.2.0-alpha.7 — PLASTICITAS (candidat expérimental)
+
+Projection PERTURBATIO, phases effectives et capacités, historique des expositions et migrations d’ancrages natives attestées. Reconfiguration logique en absence d’exposition, continuité matérielle et reconstruction par rejeu. Aucun champ de contrainte tissulaire, adaptation autonome ni mutation physique créée par MORPHOS. Workspace stable non promu.
+
 ## 1.2.0-alpha.6 — CONTINUITAS (candidat expérimental)
 
 Registre anatomique et filiation des incarnations d’interfaces vasculaires, reconfiguration logique native à matière et compteurs conservés, projection des capacités AETERNITAS, restauration par rejeu. Division/fusion physiques et migrations d’attaches non admises. Workspace stable non promu.

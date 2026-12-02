@@ -1,0 +1,24 @@
+name: PLASTICITAS native candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: abb671503f4b363e609f6222320d842c7b6dfcf2
+          path: hydros-pla
+          persist-credentials: false
+      - run: node --test tests/interiora.test.js tests/vascularia.test.js tests/angiogenesis.test.js tests/perfusio.test.js tests/regeneratio.test.js tests/homeostasis.test.js tests/renovatio.test.js tests/continuitas.test.js tests/plasticitas.test.js tests/native-plasticitas.test.js
+        env:
+          REQUIRE_PLA: '1'
+          PLA_HYDROS_ROOT: ${{ github.workspace }}/hydros-pla

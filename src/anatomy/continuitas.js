@@ -49,7 +49,8 @@ function verifyRewire(before,after,receipt,actorId){
  check(r?.contractVersion===1&&r.actorId===actorId&&r.physicalTimeDeltaS===0&&r.mechanicalEnergyChangeJ===0&&before.physicalTimeS===after.physicalTimeS,'rewire scope');
  check(['bodies','slots','links','assemblies','joints','grips','balances'].every(k=>eq(before[k],after[k])),'rewire changed physical matter or constraints');
  const a=rawNetworks(before,actorId),b=rawNetworks(after,actorId),x=a.find(n=>n.networkId===r.networkId),y=b.find(n=>n.networkId===r.networkId);
- check(x&&y&&!x.perturbation&&!y.perturbation&&a.length===b.length,'supported unperturbed network');
+ const quiet=n=>!n.perturbation||(n.perturbation.phaseDelaySamples===0&&n.perturbation.regions.every(r=>r.exposurePPM===0));
+ check(x&&y&&quiet(x)&&quiet(y)&&a.length===b.length,'supported unperturbed network');
  const old=x.topologyRevision??0;
  check(nat(old)&&nat(y.topologyRevision)&&y.topologyRevision===old+1&&r.topologyRevision===y.topologyRevision,'topology revision');
  check(eq(declarations(x),r.edgesBefore)&&eq(declarations(y),r.edgesAfter)&&r.edgesBefore.length===r.edgesAfter.length,'edge receipt');

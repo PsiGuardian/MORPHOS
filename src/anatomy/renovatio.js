@@ -1,5 +1,6 @@
 // RENOVATIO C08: incremental observation of native material turnover.
 import {projectHomeostasis,summarizeHomeostasis} from './homeostasis.js';
+import {verifyAnchorContinuity} from './anchor-continuity.js';
 import {canonical,id,ref} from '../core/validation.js';
 const check=(x,m)=>{if(!x)throw Error('MORPHOS RENOVATIO: '+m);};
 const eq=(a,b)=>canonical(a)===canonical(b),copy=structuredClone;
@@ -54,12 +55,11 @@ export function initialRenovatio(input){
  const current=projectHomeostasis(input);
  return {version:1,contract:'REN-C08',startRevision:current.physicalRevision,startTimeS:current.physicalTimeS,transitions:0,verifiedTransfers:0,current,regions:frame(input,current).map(r=>({...r,stocks:r.stocks.map(s=>({...s,initialG:s.grams,observedInG:0,observedOutG:0,verifiedInG:0,verifiedOutG:0})),peakDamage:current.regions.find(x=>x.id===r.id).damage})),capacityRestoration:'not-inferred'};
 }
-function attachmentFrame(o){return o.joints.map(j=>[j.id,j.a,j.b,j.ownerBody,j.kind,j.anchorALocalM,j.anchorBLocalM]);}
 export function advanceRenovatio(checkpoint,beforeInput,result){
  check(checkpoint?.version===1&&checkpoint.contract==='REN-C08'&&nat(checkpoint.transitions)&&nat(checkpoint.verifiedTransfers),'checkpoint contract');
  const before=projectHomeostasis(beforeInput);
  check(eq(checkpoint.current,before),'checkpoint/native head mismatch');
- check(eq(attachmentFrame(beforeInput.observation),attachmentFrame(result.observation)),'explicit native attachment migration required');
+ verifyAnchorContinuity(beforeInput.observation,result.observation,result.receipt,before.actorId);
  const w=summarizeHomeostasis(beforeInput,[result]),after=w.current;
  const nextInput={...beforeInput,observation:result.observation,expectedRevision:result.observation.revision};
  const t=verifiedTransfer(beforeInput.observation,result.observation,result.receipt,before.actorId);

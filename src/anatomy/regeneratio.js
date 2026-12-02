@@ -1,5 +1,6 @@
 // REGENERATIO C06 — observed repair, not a tissue solver or physical writer.
 import {projectPerfusio,comparePerfusio} from './perfusio.js';
+import {verifyAnchorContinuity} from './anchor-continuity.js';
 import {projectPhysicalWorld,projectPhysicalTransition} from '../projection/physical-observation.js';
 import {canonical,id,ref} from '../core/validation.js';
 const check=(x,m)=>{if(!x)throw Error('MORPHOS REGENERATIO: '+m);};
@@ -72,8 +73,7 @@ export function observeRepair({beforeInput,result}={}){
   const b=bodiesBefore.get(c.bodyId),a=bodiesAfter.get(c.bodyId);
   check(b&&a&&b.materialSlotId===c.bodyId&&a.materialSlotId===c.bodyId&&c.massBeforeKg===b.massKg&&c.massAfterKg===a.massKg&&close(c.volumeBeforeM3,shapeVolume(b.shape))&&close(c.volumeAfterM3,shapeVolume(a.shape))&&close(a.massKg-b.massKg,(c.bodyId===t.to?t.grams:-t.grams)/1000),'native remesh witness');
  }
- const jkey=j=>[j.id,j.a,j.b,j.ownerBody,j.kind,j.anchorALocalM,j.anchorBLocalM];
- check(eq(bo.joints.map(jkey),ao.joints.map(jkey)),'native joint attachment continuity');
+ verifyAnchorContinuity(bo,ao,receipt,before.actorId);
  return {version:1,contract:'REG-C06-repair',worldId:before.worldId,organismId:before.organismId,actorId:before.actorId,transactionId:receipt.id,fromRevision:before.physicalRevision,toRevision:after.physicalRevision,regionId:target.id,receipt:copy(receipt),before,after,continuity,mechanicalCapacityRestored:false,status:'observed-native-repair'};
 }
 export function checkpointRegeneratio(input){return {version:1,contract:'REG-C06-checkpoint',projection:projectRegeneratio(input)};}
