@@ -1,3 +1,7 @@
+## 1.2.0-alpha.14 — SPECIATIO (candidat expérimental)
+
+Recensement des anatomies exprimées sur une observation physique commune, distances de descripteurs dimensionnels et articulaires, couverture explicite des populations, filiation biologique ZC-01 et observations de naissances. Aucun taxon, compatibilité reproductive ou avantage écologique inféré. Historique vérifiable par rejeu. Workspace stable non promu.
+
 ## 1.2.0-alpha.13 — DIVERGENTIA (candidat expérimental)
 
 Mutations symboliques et filiation HEREDITAS, distance d’édition des recettes normalisées, groupes dynamiques à seuil explicite, comparaison native contextuelle des variantes et rejeu intégral. Aucune espèce, fréquence de population, filiation biologique ou sélection automatique inférée.

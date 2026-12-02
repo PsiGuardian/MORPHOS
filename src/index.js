@@ -91,3 +91,5 @@ export * from './anatomy/selectio.js';
 export * from './anatomy/hereditas.js';
 
 export * from './anatomy/divergentia.js';
+
+export * from './anatomy/speciatio.js';

@@ -1,0 +1,31 @@
+name: SPECIATIO native population candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 1cd6b74a5fe7f5598cc466dcab57b8a0204eb752
+          path: hydros-spc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 13b261f3ec25af8721890724115ef84141d47a38
+          path: zeta-spc
+          persist-credentials: false
+      - run: node --test tests/native-speciatio.test.js
+        env:
+          REQUIRE_SPC: '1'
+          SPC_HYDROS_ROOT: ${{ github.workspace }}/hydros-spc
+          SPC_ZETA_ROOT: ${{ github.workspace }}/zeta-spc
