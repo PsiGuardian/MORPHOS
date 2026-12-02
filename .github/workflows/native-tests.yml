@@ -103,7 +103,14 @@ jobs:
           ref: 4c79358b0dafbc273d954539cce35e0dd012c6c6
           path: arkhe-native
           persist-credentials: false
-      - run: node --test tests/native-animal-assets.test.js
+      - run: node --test --test-concurrency=1 tests/native-animal-assets.test.js tests/imago3d-mobile-cdp.test.js
         env:
           REQUIRE_ARKHE: '1'
+          REQUIRE_BROWSER: '1'
           ARKHE_ROOT: ${{ github.workspace }}/arkhe-native
+          MORPHOS_SCREENSHOTS: screenshots-natura
+      - uses: actions/upload-artifact@v4
+        with:
+          name: morphos-natura-visual-smoke
+          path: screenshots-natura/
+          if-no-files-found: error

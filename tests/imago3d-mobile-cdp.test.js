@@ -21,8 +21,10 @@ function connect(url){
 }
 test('IMAGO3D real browser desktop and emulated mobile screenshots',{timeout:150000},async t=>{
  if(!browser){if(process.env.REQUIRE_BROWSER==='1')throw Error('Required browser unavailable');t.skip('Chromium/Chrome unavailable');return;}
- const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css'};
- const server=createServer(async(req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname;assert.match(p,/^\/(src|examples)\/[A-Za-z0-9_./-]+$/);const file=resolve(root,'.'+p);assert.ok(file.startsWith(root));const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream'});res.end(data);}catch{res.writeHead(404);res.end();}});
+ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.glb':'model/gltf-binary'};
+ const server=createServer(async(req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname;let file;
+ if(p.startsWith('/arkhe/')&&process.env.ARKHE_ROOT){assert.match(p,/^\/arkhe\/(vendor\/three|assets\/models)\/[A-Za-z0-9_./-]+$/);const base=resolve(process.env.ARKHE_ROOT,'web');file=resolve(base,p.slice(7));assert.ok(file.startsWith(base+'/'));}
+ else{assert.match(p,/^\/(src|examples)\/[A-Za-z0-9_./-]+$/);file=resolve(root,'.'+p);assert.ok(file.startsWith(root));}const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream'});res.end(data);}catch{res.writeHead(404);res.end();}});
  await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
  const dir=await mkdtemp(join(tmpdir(),'morphos-cdp-'));let child,cdp,stderr='',spawnError=null;
  try{
@@ -39,6 +41,16 @@ test('IMAGO3D real browser desktop and emulated mobile screenshots',{timeout:150
    const marker=await eventually(async()=>await evalJs("location.search.includes('lod="+lod+"')&&document.querySelector('#status')?.dataset.lod==='"+lod+"'&&document.querySelector('#status')?.dataset.viewport==='"+width+"'&&document.querySelector('#status')?.dataset.smoke?({...document.querySelector('#status').dataset}):null"),'render '+name);
    t.diagnostic(JSON.stringify({name,width,height,mobile,lod,marker}));assert.equal(marker.smoke,'pass');assert.equal(marker.lod,lod);assert.equal(Number(marker.viewport),width);assert.equal(marker.error,'0');assert.equal(marker.fits,'true');
    if(process.env.MORPHOS_SCREENSHOTS){await mkdir(process.env.MORPHOS_SCREENSHOTS,{recursive:true});const shot=await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(join(process.env.MORPHOS_SCREENSHOTS,name+'.png'),Buffer.from(shot.data,'base64'));}
+  }
+  if(process.env.ARKHE_ROOT){
+   for(const [name,width,height,mobile,pose] of [['animals-desktop',1280,800,false,'active'],['animals-mobile',390,844,true,'rest']]){
+    await cdp.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile,screenWidth:width,screenHeight:height});
+    await cdp.call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/examples/natura3d/index.html?pose='+pose});
+    const marker=await eventually(async()=>await evalJs("location.pathname.includes('natura3d')&&document.querySelector('#status')?.dataset.pose==='"+pose+"'&&document.querySelector('#status')?.dataset.smoke?({...document.querySelector('#status').dataset}):null"),'render '+name);
+    t.diagnostic(JSON.stringify({name,width,height,marker}));assert.equal(marker.smoke,'pass',JSON.stringify(marker));assert.equal(Number(marker.viewport),width);assert.equal(marker.error,'0');assert.equal(marker.fits,'true');
+    const metrics=JSON.parse(marker.metrics);assert.equal(metrics.length,4);assert.ok(metrics.every(m=>m.foreground>500));assert.ok(metrics[0].brown>200);
+    if(process.env.MORPHOS_SCREENSHOTS){const shot=await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(join(process.env.MORPHOS_SCREENSHOTS,name+'.png'),Buffer.from(shot.data,'base64'));}
+   }
   }
  }catch(e){t.diagnostic('Chromium exit='+child?.exitCode+' spawnError='+String(spawnError)+' stderr='+stderr);throw e;}finally{cdp?.close();if(child&&child.exitCode===null){child.kill('SIGTERM');await Promise.race([new Promise(ok=>child.once('exit',ok)),delay(2000)]);if(child.exitCode===null)child.kill('SIGKILL');}server.closeAllConnections();await new Promise(ok=>server.close(ok));await rm(dir,{recursive:true,force:true,maxRetries:3});}
 });
