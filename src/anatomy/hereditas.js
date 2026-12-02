@@ -36,6 +36,23 @@ export function recombineMorphologicalRecipes(first,second){
  const tail=b.operations.map(op=>({...op,body:rename(op.body),child:rename(op.child),seam:'b-'+op.seam}));
  return normalizeMorphologicalRecipe({...a,operations:[...a.operations,...tail]});
 }
+// Symbolic mutation only; native trial is required for every resulting hypothesis.
+export function mutateMorphologicalRecipe(recipe,mutation){
+ const r=normalizeMorphologicalRecipe(recipe),ops=r.operations;
+ check(mutation&&typeof mutation.kind==='string','mutation kind');
+ if(mutation.kind==='axis'){
+  fields(mutation,['kind','index','axis']);
+  const i=mutation.index;check(Number.isSafeInteger(i)&&i>=0&&i<ops.length&&ops[i].kind==='split'&&[0,1,2].includes(mutation.axis)&&ops[i].axis!==mutation.axis,'axis mutation');
+  ops[i].axis=mutation.axis;
+ }else if(mutation.kind==='append-split'){
+  fields(mutation,['kind','body','axis']);id(mutation.body);
+  check(ops.length<3&&[0,1,2].includes(mutation.axis),'append budget');
+  ops.push({kind:'split',body:mutation.body,child:'new-'+ops.length,seam:'seam-'+ops.length,axis:mutation.axis});
+ }else if(mutation.kind==='truncate'){
+  fields(mutation,['kind']);check(ops.length>1,'nonempty recipe');ops.pop();
+ }else throw Error('MORPHOS HEREDITAS: unsupported mutation');
+ return normalizeMorphologicalRecipe(r);
+}
 export function initialMorphologicalHeritage(worldId){
  id(worldId);return {version:1,contract:'HER-C15',worldId,sequence:0,variants:[],origins:[],trials:[],eventIds:[]};
 }
@@ -64,6 +81,11 @@ export function advanceMorphologicalHeritage(provider,head,event){
   const [a,b]=event.parents.map(p=>variant(s,p)),recipe=recombineMorphologicalRecipes(a.recipe,b.recipe);
   const v=register(s,recipe,event.parents,'symbolic-recombination');
   s.origins.push({eventId:event.id,variantId:v.id,kind:event.kind,parents:cp(event.parents),status:'not-yet-native-qualified'});
+  }else if(event.kind==='mutate'){
+  fields(event,['id','kind','parent','mutation']);const parent=variant(s,event.parent);
+  const recipe=mutateMorphologicalRecipe(parent.recipe,event.mutation);
+  const v=register(s,recipe,[parent.id],'symbolic-mutation');
+  s.origins.push({eventId:event.id,variantId:v.id,kind:event.kind,parents:[parent.id],mutation:cp(event.mutation),status:'not-yet-native-qualified'});
  }else if(event.kind==='local-trial'){
   fields(event,['id','kind','variantId','input','baseline','roleBindings','protocol','namespace'],['sourceTrialId']);context(s,event);
   const v=variant(s,event.variantId);

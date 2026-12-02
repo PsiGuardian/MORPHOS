@@ -1,3 +1,7 @@
+## 1.2.0-alpha.13 — DIVERGENTIA (candidat expérimental)
+
+Mutations symboliques et filiation HEREDITAS, distance d’édition des recettes normalisées, groupes dynamiques à seuil explicite, comparaison native contextuelle des variantes et rejeu intégral. Aucune espèce, fréquence de population, filiation biologique ou sélection automatique inférée.
+
 ## 1.2.0-alpha.12 — HEREDITAS (candidat expérimental)
 
 Registre de variantes symboliques normalisées, filiation des recombinaisons, réévaluation native locale, liens entre essais et propositions de transmission sans consentement ni hérédité biologique inférés. Restauration par rejeu complet. Workspace stable non promu.

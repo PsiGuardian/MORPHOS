@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mutateMorphologicalRecipe,enumerateMorphologicalMutations,morphologicalRecipeDistance,classifyMorphologicalLineages,normalizeMorphologicalRecipe} from '../src/index.js';
+const root={version:1,contract:'MPG-C12-recipe',initialRoles:[{role:'a',sourceRegionId:'arm'},{role:'b',sourceRegionId:'leg'}],operations:[{kind:'split',body:'a',child:'child',seam:'join',axis:0}],status:'hypothesis-requires-local-evaluation'};
+test('DIV: valid deterministic mutations, distance symmetry and dynamic connected components',()=>{
+ const r=normalizeMorphologicalRecipe(root),before=structuredClone(r),p=enumerateMorphologicalMutations(r);
+ assert.ok(p.length>2);assert.deepEqual(p,enumerateMorphologicalMutations(r));assert.deepEqual(r,before);
+ assert.equal(new Set(p.map(x=>JSON.stringify(x.recipe))).size,p.length);
+ assert.ok(p.every(x=>x.distance===1&&morphologicalRecipeDistance(x.recipe,r)===1));
+ const b=mutateMorphologicalRecipe(r,{kind:'axis',index:0,axis:1});
+ const c=mutateMorphologicalRecipe(b,{kind:'append-split',body:'r1',axis:2});
+ assert.equal(morphologicalRecipeDistance(r,c),2);
+ const rows=[{id:'a',recipe:r},{id:'b',recipe:b},{id:'c',recipe:c}];
+ assert.equal(classifyMorphologicalLineages(rows,{threshold:0}).groups.length,3);
+ assert.deepEqual(classifyMorphologicalLineages(rows,{threshold:1}).groups,[{members:['a','b','c']}]);
+ const other=structuredClone(root);other.initialRoles[1].sourceRegionId='tail';
+ assert.equal(morphologicalRecipeDistance(r,other),null);
+ assert.throws(()=>mutateMorphologicalRecipe(r,{kind:'append-split',body:'missing',axis:0}),/active body role/);
+ assert.equal(classifyMorphologicalLineages(rows).species,null);
+});
