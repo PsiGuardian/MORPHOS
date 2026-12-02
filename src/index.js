@@ -107,3 +107,5 @@ export * from './anatomy/mimesis.js';
 export * from './anatomy/inventio.js';
 
 export * from './form/fabricatio.js';
+
+export * from './anatomy/instrumentum.js';

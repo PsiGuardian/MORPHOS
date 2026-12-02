@@ -1,3 +1,7 @@
+## 1.2.0-alpha.21 — INSTRUMENTUM (candidat expérimental)
+
+Interfaces de contact et de préhension natives, enveloppe constitutive ARTIFEX, représentation générique organisme–instrument–matière, hypothèses gestuelles, comparaison isolée d’une partition avec et sans prise admise et export de preuves. Aucune efficacité manuelle comparative, fonction autonome ou admission active inférée.
+
 ## 1.2.0-alpha.20 — FABRICATIO (candidat expérimental)
 
 Conversion des hypothèses cuboïdes INVENTIO en objectifs dimensionnels, correspondance de stocks natifs distincts, graphe de découpes et regroupement, surfaces candidates, séquences gestuelles indépendantes, expérimentation TRANSFORMATION sur inventaire isolé avec conservation des chutes et reçus de refus. Aucun assemblage spatial ou financement réel présumé.

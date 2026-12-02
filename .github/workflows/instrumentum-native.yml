@@ -1,0 +1,24 @@
+name: INSTRUMENTUM native tool candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 98acdc6bae5bc34026fb39d9bbc672100f8b87ca
+          path: hydros-ins
+          persist-credentials: false
+      - run: node --test tests/native-instrumentum.test.js
+        env:
+          REQUIRE_INS: '1'
+          INS_HYDROS_ROOT: ${{ github.workspace }}/hydros-ins
