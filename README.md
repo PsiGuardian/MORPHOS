@@ -1,3 +1,7 @@
+## 1.2.0-alpha.25 — HABITABILITAS (candidat expérimental)
+
+Correspondance anatomique conservatrice avec les passages tridimensionnels, chemins géométriques bornés, espaces intérieurs discrets, projection des capacités de stocks natives, expériences isolées d’écoulement et de changement de phase, bilan thermique natif et export de preuves. Aucune habitabilité, navigation ou thermodynamique de pièce inférée.
+
 ## 1.2.0-alpha.24 — ARCHITECTURA (candidat expérimental)
 
 Description d’assemblages natifs, hiérarchie et relations mécaniques, volumes libres sur grille bornée, interfaces spatiales, extensions mécaniques financées sur checkpoint isolé, projections ATTRITIO/RESTITUTIO et export de provenance. Aucune fonction architecturale, stabilité ou navigabilité présumée.
