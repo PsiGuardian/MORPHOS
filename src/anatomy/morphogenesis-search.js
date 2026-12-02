@@ -39,31 +39,34 @@ function metrics(node){
 function report(node){
  return {version:1,contract:'MPG-C12-evidence',worldId:node.input.worldId,organismId:node.input.organismId,actorId:node.input.actorId,finalRevision:node.input.expectedRevision,commands:cp(node.commands),metrics:metrics(node),lineage:cp(node.m.regions),transformations:cp(node.m.transformations),status:'native-sandbox-feasible-not-admitted'};
 }
-function* candidates(node,namespace,ordinal){
+function* candidates(node,namespace,ordinal,constraints=null){
  const o=node.input.observation,a=o.actors.find(x=>x.id===node.input.actorId);
  const common={actor:a.id,expectedRevision:o.revision};
  // Prefer inverse fusions first so shallow search can explore reversible paths.
  for(const p of node.m.partitions.filter(p=>p.mergedRevision===null).sort((a,b)=>order(a.seamJointId,b.seamJointId))){
   yield {...common,id:namespace+'-tx-'+ordinal(),kind:'merge-anatomical-bodies',bodyId:p.bodyId,otherBodyId:p.childBodyId,seamJointId:p.seamJointId};
  }
+ if(constraints&&a.segmentBodyIds.length+1>=constraints.maxBodies)return;
  for(const bodyId of [...a.segmentBodyIds].sort(order)){
   if(!node.input.bindings.some(b=>b.slotId===bodyId))continue;
   // No invented vascular policy: only nonvascular split enumeration in C12.
   if((a.metabolism?.vascularNetworks??[]).some(n=>n.compartments.some(c=>c.bodyId===bodyId)))continue;
-  for(const axis of [0,1,2]){
+  if(constraints){const body=o.bodies.find(b=>b.id===bodyId);if(!body||body.massKg/2<constraints.minChildMassKg)continue;}
+  for(const axis of constraints?.axes??[0,1,2]){
    const tag=namespace+'-'+ordinal();
    yield {...common,id:tag+'-tx',kind:'split-anatomical-body',bodyId,newBodyId:tag+'-body',axis,seamJointId:tag+'-seam'};
   }
  }
 }
-export function exploreMorphologies(provider,input,baseline,{namespace,maxDepth=2,maxAttempts=32}={}){
+export function exploreMorphologies(provider,input,baseline,{namespace,maxDepth=2,maxAttempts=32,constraints=null}={}){
  id(namespace);check(namespace.length<=40&&bounded(maxDepth,1,3)&&bounded(maxAttempts,1,64),'search budget');
+ if(constraints!==null){fields(constraints,['maxBodies','minChildMassKg','axes']);check(bounded(constraints.maxBodies,1,128)&&Number.isFinite(constraints.minChildMassKg)&&constraints.minChildMassKg>0&&Array.isArray(constraints.axes)&&constraints.axes.length>=1&&constraints.axes.length<=3&&new Set(constraints.axes).size===constraints.axes.length&&constraints.axes.every(a=>[0,1,2].includes(a)),'exploration constraints');}
  const root=begin(provider,input,baseline),queue=[root],accepted=[],rejected=[];
  let attempts=0,serial=0;
  while(queue.length&&attempts<maxAttempts){
   const node=queue.shift();
   if(node.commands.length>=maxDepth)continue;
-  for(const command of candidates(node,namespace,()=>++serial)){
+  for(const command of candidates(node,namespace,()=>++serial,constraints)){
    if(attempts>=maxAttempts)break;attempts++;
    // Invalid proposals and explicit native refusals are distinguishable from observer bugs.
    try{proposeMetamorphosis(node.input,command);}catch(e){rejected.push({path:[...node.commands,cp(command)],stage:'proposal-refused',reason:String(e.message)});continue;}
@@ -77,7 +80,7 @@ export function exploreMorphologies(provider,input,baseline,{namespace,maxDepth=
    accepted.push(report(child));if(child.commands.length<maxDepth)queue.push(child);
   }
  }
- return {version:1,contract:'MPG-C12-search',baselineRevision:input.expectedRevision,namespace,maxDepth,maxAttempts,attempts,accepted,rejected,budgetReached:attempts===maxAttempts,selection:null,status:'isolated-exploration'};
+ return {version:1,contract:'MPG-C12-search',baselineRevision:input.expectedRevision,namespace,maxDepth,maxAttempts,...(constraints?{constraints:cp(constraints)}:{}),attempts,accepted,rejected,budgetReached:attempts===maxAttempts,selection:null,status:'isolated-exploration'};
 }
 export function replayMorphologyCandidate(provider,input,baseline,commands){
  check(Array.isArray(commands)&&commands.length>=1&&commands.length<=3,'path budget');

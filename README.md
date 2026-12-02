@@ -1,3 +1,7 @@
+## 1.2.0-alpha.10 — ADAPTATIO (candidat expérimental)
+
+Exploration morphologique sous contraintes explicites, regroupement des instantanés natifs exactement égaux, protocoles comparatifs sur états isolés, déplacements et travail natifs, indicateurs homéostatiques avec disponibilité explicite, réévaluation locale des recettes et export de résultats expérimentaux non personnels. Aucun score de fitness, sélection biologique ou admission automatique.
+
 ## 1.2.0-alpha.9 — MORPHOGENESIS (candidat expérimental)
 
 Exploration bornée et déterministe de compositions de transformations natives sur checkpoints HYDROS isolés, rapports de faisabilité sans score biologique, rejeu des candidats et recettes symboliques réévaluables localement. Pas de mutation du monde actif ni d’hérédité automatique. Module historique de rendu conservé.

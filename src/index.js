@@ -83,3 +83,5 @@ export * from './anatomy/plasticitas.js';
 export * from './anatomy/metamorphosis.js';
 
 export * from './anatomy/morphogenesis-search.js';
+
+export * from './anatomy/adaptatio.js';
