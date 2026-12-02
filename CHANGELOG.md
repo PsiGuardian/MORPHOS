@@ -1,3 +1,7 @@
+## 1.2.0-alpha.16 — SYMBIOSIS (candidat expérimental)
+
+Registre d’échanges matériels interindividuels attestés, bilan de travail natif par payeur, graphe orienté de flux et observations des variations anatomiques conjointes. Aucun consentement, bénéfice, dépendance causale ou mutualisme inféré. Workspace stable non promu.
+
 ## 1.2.0-alpha.15 — RADIATIO (candidat expérimental)
 
 Recensement mixte VITA/FAUNA optionnel, cartographie spatiale des anatomies exprimées, stocks environnementaux natifs et proximité de prélèvement, voisinages, trajectoires observées, variations morphologiques et corrélations descriptives. Aucune accessibilité, niche, migration ou spéciation causale inférée. Workspace stable non promu.
