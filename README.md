@@ -1,3 +1,7 @@
+## 1.2.0-alpha.8 — METAMORPHOSIS (candidat expérimental)
+
+Grammaire de division/fusion égales, filiation des incarnations régionales, vérification des reçus TRANSFIGURATIO, migration des articulations et partition vasculaire passive. Conservation des historiques PLASTICITAS par époques distinctes. Aucun nouveau corps ni matière créé par MORPHOS. Workspace stable non promu.
+
 ## 1.2.0-alpha.7 — PLASTICITAS (candidat expérimental)
 
 Projection PERTURBATIO, phases effectives et capacités, historique des expositions et migrations d’ancrages natives attestées. Reconfiguration logique en absence d’exposition, continuité matérielle et reconstruction par rejeu. Aucun champ de contrainte tissulaire, adaptation autonome ni mutation physique créée par MORPHOS. Workspace stable non promu.
