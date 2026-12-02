@@ -14,6 +14,7 @@ jobs:
         env:
           REQUIRE_BROWSER: '1'
           MORPHOS_SCREENSHOTS: screenshots-cycle2
+      - run: node examples/imago3d/packed-benchmark.js
       - uses: actions/upload-artifact@v4
         with:
           name: morphos-visual-smoke
