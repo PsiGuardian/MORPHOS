@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
-import {projectPhysicalWorld,projectPhysicalTransition,StructureScene} from '../src/index.js';
+import {projectPhysicalWorld,projectPhysicalTransition,StructureScene,projectConvergenceFrame} from '../src/index.js';
 test('native observations v3 v4 v5: grip lifecycle, joints, differential updates and checkpoint',async t=>{
  const root=process.env.CONVERGENCE_HYDROS_ROOT;if(!root){if(process.env.REQUIRE_CONVERGENCE==='1')throw Error('native root required');t.skip('native root absent');return;}
  const h=await import(pathToFileURL(resolve(root,'index.js')).href),reg=new h.HydrosMaterials();reg.registerSubstance({id:'rock',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
@@ -17,4 +17,22 @@ test('native observations v3 v4 v5: grip lifecycle, joints, differential updates
   const e=step(release);if(v<5)assert.ok(e.p.projection.grips.every(g=>g.status==='released'&&g.segmentM===null));else assert.equal(e.frame.changes.joints.remove.length,1);
   assert.deepEqual(new StructureScene('w',o.world(port.restore(port.checkpoint(s)))).snapshot(),scene.snapshot());
  }
+});
+
+test('native CINEMATICA two manipulators target one solid, explicit biological binding and stale revision rejection',async t=>{
+ const root=process.env.CONVERGENCE_HYDROS_ROOT;if(!root){if(process.env.REQUIRE_CONVERGENCE==='1')throw Error('native root required');t.skip('native root absent');return;}
+ const h=await import(pathToFileURL(resolve(root,'index.js')).href),reg=new h.HydrosMaterials();reg.registerSubstance({id:'rock',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const z=[0,0,0],slots=[['a',z],['b',[.1,0,0]],['c',[.1,.1,0]],['d',[0,.1,0]]].map(([id,positionM])=>({id,kind:'bulk',positionM,grams:[[2000,0,0]],porosity:0,areaM2:1,capacityM3:1}));
+ const cfg={matter:{registry:reg.snapshot(),materials:[{ref:{id:'rock',revision:1},latentUJPerG:null}],slots,actors:[{id:'agent',positionM:z,reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:slots.map(({id})=>({id,velocityMps:z,angularMomentum:z,orientation:[1,0,0,0],shape:{kind:'box',halfM:[.05,.05,.05]},friction:.5,restitution:0})),supports:[],actorBindings:[{actorId:'agent',bodyId:'a'}],actorSegments:[{actorId:'agent',bodyId:'b'},{actorId:'agent',bodyId:'d'}]};
+ const port=h.cinematicaPhysicalWorldPort,p=h.physicalObservationPortV5;let s=port.create(cfg);
+ for(const [jointId,a,b] of [['ab','a','b'],['ad','a','d']])s=p.stepWorld(s,{id:jointId,kind:'attach-joint',expectedRevision:s.revision,actor:'agent',a,b,jointId,jointKind:'ball',contactIndex:0,maxGapM:.01,maxForceN:100,maxTorqueNm:10}).state;
+ for(const [group,manipulatorBody] of [['bc','b'],['dc','d']])s=p.stepWorld(s,{id:group,kind:'constrain',expectedRevision:s.revision,actor:'agent',manipulatorBody,body:'c',group,constraintKind:'grip',contactIndices:[0,1,2,3],preloadN:100,maxForceN:100,maxTorqueNm:10,releaseDistanceM:.02}).state;
+ const row={id:'w:human:1',kind:'human',nativeId:1,species:'human',sex:'female',stage:'adult',growth:1,ageTicks:30,bornTick:0,parents:[],gestation:{active:false},physiology:{},inheritedMorphology:null,body:{position:null,positionFrame:null,action:'rest',activity:null,posture:null,manipulation:null,objectRefs:null,targetPosition:null,executionStatus:'unknown'}};
+ const view={schema:1,worldId:'w',tick:5,organisms:[row]},options={visualAlgorithm:2,lod:'far'},binding={worldId:'w',tick:5,physicalRevision:s.revision,organismId:row.id,actorId:'agent',regions:[{regionId:'torso',attachmentId:'body',bodyId:'a'},{regionId:'palmL',attachmentId:'handL',bodyId:'b'},{regionId:'palmR',attachmentId:'handR',bodyId:'d'}]};
+ const read=()=>({view,physical:{worldId:'w',tick:5,observation:p.world(s)}});
+ const f=projectConvergenceFrame(read(),{...options,mechanicsBindings:[binding]}),m=f.mechanics[0];assert.equal(m.grips.length,8);assert.deepEqual(m.targets[0].manipulatorRegionIds,['palmL','palmR']);assert.equal(m.targets[0].bodyId,'c');assert.equal(m.targets[0].carriedBodyId,null);assert.equal(m.joints.length,2);assert.equal(m.renderRigTransform,null);assert.equal(m.regions.find(r=>r.id==='head').physicalGeometry,null);assert.equal(f.coordinateFrames.crossFrameTransform,null);
+ assert.throws(()=>projectConvergenceFrame(read(),{...options,mechanicsBindings:[{...binding,physicalRevision:0}]}),/revision mismatch/);
+ assert.throws(()=>projectConvergenceFrame(read(),{...options,mechanicsBindings:[{...binding,regions:[{regionId:'palmL',attachmentId:'handL',bodyId:'c'}]}]}),/region binding/);
+ s=p.stepWorld(s,{id:'release-hand',kind:'release-constraint',expectedRevision:s.revision,actor:'agent',group:'bc'}).state;
+ const next=projectConvergenceFrame(read(),{...options,mechanicsBindings:[{...binding,physicalRevision:s.revision}]});assert.equal(next.mechanics[0].grips.length,4);assert.deepEqual(next.mechanics[0].targets[0].manipulatorRegionIds,['palmR']);
 });
