@@ -7,7 +7,7 @@ import {norm} from '../core/math.js';
 const supplemental=p=>{
  if(p.parent==='head')return 'head';
  if(p.id==='corpus-abdomen'||p.id==='physiognomia-gestation')return 'waist';
- if(/^corpus-chest[LR]$/.test(p.id))return 'torso';
+ if(/^corpus-chest-?1$/.test(p.id))return 'torso';
  const digit=p.id.match(/^digit-([LR])-(thumb|index|middle|ring|little)-[012]$/);if(digit)return 'palm'+digit[1];
  return null;
 };
