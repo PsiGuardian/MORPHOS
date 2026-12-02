@@ -1,0 +1,31 @@
+name: CONSORTIUM native composition candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 1cd6b74a5fe7f5598cc466dcab57b8a0204eb752
+          path: hydros-cns
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: da5cf93d165b68b207fb596e52936b27ed111617
+          path: zeta-cns
+          persist-credentials: false
+      - run: node --test tests/consortium.test.js tests/native-consortium.test.js
+        env:
+          REQUIRE_CNS: '1'
+          CNS_HYDROS_ROOT: ${{ github.workspace }}/hydros-cns
+          CNS_ZETA_ROOT: ${{ github.workspace }}/zeta-cns

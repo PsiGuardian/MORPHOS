@@ -97,3 +97,7 @@ export * from './anatomy/speciatio.js';
 export * from './anatomy/radiatio.js';
 
 export * from './anatomy/symbiosis.js';
+
+export * from './form/compositio.js';
+export * from './anatomy/gestus.js';
+export * from './anatomy/consortium.js';

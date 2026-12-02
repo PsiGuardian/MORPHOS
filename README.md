@@ -1,3 +1,7 @@
+## 1.2.0-alpha.17 — CONSORTIUM / COMPOSITIO (candidat expérimental)
+
+Descripteurs géométriques génériques observés, comparaison par rôles, hypothèses FORM compilables, composition de gestes scalaires et cibles spatiales sans catalogue de gestes. Analyse des réseaux d’échanges récurrents, retrait structurel simulé et comparaison native des répartitions de coûts sur checkpoints isolés. Aucune autorité physique ou cognitive ajoutée.
+
 ## 1.2.0-alpha.16 — SYMBIOSIS (candidat expérimental)
 
 Registre d’échanges matériels interindividuels attestés, bilan de travail natif par payeur, graphe orienté de flux et observations des variations anatomiques conjointes. Aucun consentement, bénéfice, dépendance causale ou mutualisme inféré. Workspace stable non promu.
