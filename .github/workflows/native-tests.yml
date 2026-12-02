@@ -40,7 +40,7 @@ jobs:
           REQUIRE_HYDROS: '1'
           HYDROS_ROOT: ${{ github.workspace }}/hydros-native
   candidate-archive:
-    needs: [test, hydros-cross, coupling-cross, animal-assets-cross, physical-observation-cross, structura-cross]
+    needs: [test, hydros-cross, coupling-cross, animal-assets-cross, physical-observation-cross, structura-cross, natura-representation-cross]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -158,3 +158,28 @@ jobs:
           REQUIRE_STRUCTURA: '1'
           STRUCTURA_HYDROS_ROOT: ${{ github.workspace }}/hydros-structura
           STRUCTURA_COUPLING_ROOT: ${{ github.workspace }}/coupling-structura
+
+  natura-representation-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 621ccb912ba87e17b759c340e9822f8040d3f56e
+          path: zeta-natura
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/COUPLING
+          ref: 2d829e06961b48c651f4c580b3bffbe2bfa5ca37
+          path: coupling-natura
+          persist-credentials: false
+      - run: node --test tests/native-natura-representation.test.js
+        env:
+          REQUIRE_NATURA: '1'
+          NATURA_ZETA_ROOT: ${{ github.workspace }}/zeta-natura
+          NATURA_COUPLING_ROOT: ${{ github.workspace }}/coupling-natura

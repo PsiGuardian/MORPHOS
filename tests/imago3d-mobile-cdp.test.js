@@ -43,12 +43,12 @@ test('IMAGO3D real browser desktop and emulated mobile screenshots',{timeout:150
    if(process.env.MORPHOS_SCREENSHOTS){await mkdir(process.env.MORPHOS_SCREENSHOTS,{recursive:true});const shot=await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(join(process.env.MORPHOS_SCREENSHOTS,name+'.png'),Buffer.from(shot.data,'base64'));}
   }
   if(process.env.ARKHE_ROOT){
-   for(const [name,width,height,mobile,pose] of [['animals-desktop',1280,800,false,'active'],['animals-mobile',390,844,true,'rest']]){
+   for(const [name,width,height,mobile,pose,morphology] of [['animals-desktop',1280,800,false,'active'],['animals-mobile',390,844,true,'rest'],['animals-morphology-desktop',1280,800,false,'active',true],['animals-morphology-mobile',390,844,true,'rest',true]]){
     await cdp.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile,screenWidth:width,screenHeight:height});
-    await cdp.call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/examples/natura3d/index.html?pose='+pose});
-    const marker=await eventually(async()=>await evalJs("location.pathname.includes('natura3d')&&document.querySelector('#status')?.dataset.pose==='"+pose+"'&&document.querySelector('#status')?.dataset.smoke?({...document.querySelector('#status').dataset}):null"),'render '+name);
+    await cdp.call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/examples/natura3d/index.html?pose='+pose+(morphology?'&morphology=2':'')});
+    const marker=await eventually(async()=>await evalJs("location.pathname.includes('natura3d')&&location.search.includes('morphology=2')==="+Boolean(morphology)+"&&document.querySelector('#status')?.dataset.pose==='"+pose+"'&&document.querySelector('#status')?.dataset.smoke?({...document.querySelector('#status').dataset}):null"),'render '+name);
     t.diagnostic(JSON.stringify({name,width,height,marker}));assert.equal(marker.smoke,'pass',JSON.stringify(marker));assert.equal(Number(marker.viewport),width);assert.equal(marker.error,'0');assert.equal(marker.fits,'true');
-    const metrics=JSON.parse(marker.metrics);assert.equal(metrics.length,4);assert.ok(metrics.every(m=>m.foreground>500));assert.ok(metrics[0].brown>200);
+    const metrics=JSON.parse(marker.metrics);assert.equal(metrics.length,4);assert.ok(metrics.every(m=>m.foreground>500));assert.ok(metrics[0].brown>200);assert.equal(marker.morphology,morphology?'2':'1');if(morphology){assert.ok(metrics.every(m=>m.changedVertices>0&&m.bodyMeshes>0));assert.equal(metrics[0].gestationModel,'stylized-mammal-envelope');assert.equal(metrics[2].gestationModel,'metadata-only');assert.ok(metrics[1].rootScale<.7);}
     if(process.env.MORPHOS_SCREENSHOTS){const shot=await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(join(process.env.MORPHOS_SCREENSHOTS,name+'.png'),Buffer.from(shot.data,'base64'));}
    }
   }
