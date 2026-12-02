@@ -1,3 +1,7 @@
+## 1.2.0-alpha.6 — CONTINUITAS (candidat expérimental)
+
+Registre anatomique et filiation des incarnations d’interfaces vasculaires, reconfiguration logique native à matière et compteurs conservés, projection des capacités AETERNITAS, restauration par rejeu. Division/fusion physiques et migrations d’attaches non admises. Workspace stable non promu.
+
 ## 1.2.0-alpha.5 — RENOVATIO (candidat expérimental)
 
 Suivi incrémental du renouvellement par région, constituant et phase. Séparation des variations observées et des transferts attestés, conservation des identités, audit du checkpoint par rejeu. Aucun déplacement de matière, rétablissement mécanique ou reconfiguration topologique créé par MORPHOS. Qualification en attente ; workspace stable non promu.
