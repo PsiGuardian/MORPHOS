@@ -72,3 +72,34 @@ SDK V1 et Workers livrés, contrats géométriques conservés. W10 fournit les a
 
 ## KINESIS — 1.1.4
 HumanoidPose : gestes rythmiques stationnaires et cycle inversé, descripteurs sans dépendance de rendu. À poursuivre : contacts dynamiques, imitation apprise et animation de corps entier selon les responsabilités du moteur.
+
+## Cycle II — IDENTITAS et morphogenèse matérielle (direction du 2 décembre 2026)
+
+Ce calendrier autonome supplante les cibles préliminaires de docs/CYCLE-II-AUDIT.md. Baseline 1.1.7 ; numéros indicatifs, jamais imposés par une version ARKHÉ. IDENTITAS (#2) prioritaire, ANATOMIA et AETAS (#1) préservés en parallèle. Publication progressive sur main, sans branche ni force push, conformément à la décision du responsable.
+
+| Cible proposée | Lot | Critère de passage |
+|---|---|---|
+| 1.2.0 | IDENTITAS | Profils humains 3D différenciés indépendamment des couleurs, visage, chevelure, pilosité, taille, corpulence, stades, identité stable ; contrat versionné et recette visuelle |
+| 1.3.0 | ANATOMIA / TEXTURA / AETAS | Régions et tissus persistants, grossesse, lésions et dégradation/réparation issues d'états natifs ; préserver circulation et cycles |
+| 1.4.0 | KINESIS | Marche/course, accroupissement, agenouillement, assise, préhension, gestes unilatéraux/bilatéraux, transport, excavation, assemblage, outils, démonstration ; attaches et contraintes externes |
+| 1.5.0 | FORM II | Découpe, déformation, fragmentation, assemblage, perforation, empilement, extrusion, compression, recouvrement, attaches, mélanges, surfaces ; aucune recette obligatoire |
+| 1.6.0 | STRUCTURA | Géométrie des pierres, terre, boue, joints, branches, ossatures, abris, parois, toitures, récipients, canaux et assemblages complexes à partir de résultats HYDROS confirmés |
+| 1.7.0 | VESTIS | Fibres, cordes, tissus, peaux, sacs, chaussures, protections, outils portés et objets tenus ; acquisition confirmée, suivi du rig, intersections mesurées |
+| 1.8.0 | NATURA | Anatomie animale, proportions historiques, pelage, variations, croissance, locomotion, repos et alimentation ; mammouth brun historique préservé |
+| 1.9.0 | IMAGO 3D | Géométries partagées, instances, cache borné, variations, LOD humains exclusivement 3D dans ARKHÉ, mises à jour locales, mesures allocations et temps |
+| 2.0.0 | CONVERGENCE | Contrats publics versionnés, persistance, observatoire anatomique, tests croisés, performance et recette graphique |
+
+### Invariants transversaux
+- ZETA fournit sexe et états natifs via COUPLING ; HYDROS confirme matière, contraintes, transport et résultats physiques ; MORPHOS décrit la géométrie ; ARKHÉ instancie. Aucune hérédité inventée, aucun lien arbitraire morphologie/cognition/social.
+- Les variations esthétiques sont déclarées non biologiques, déterministes à partir d'une identité stable et d'une version d'algorithme persistée. Pas de registre concurrent. Les champs natifs absents restent inconnus.
+- Aucun vêtement nouveau sans acquisition/fabrication confirmée ; préserver compatibilité historique explicitement, sans présenter ses surfaces intégrées comme équipement acquis.
+- Aucun sprite humain dans ARKHÉ, même distant ; conserver les APIs génériques de sprites pour d'autres clients. Aucun GLB humain réaliste imposé. Contrats indépendants de Three.js.
+- Aucun geste ne certifie une action physique ; aucun état d'âge seul n'impose dégradation ou décès.
+- Chaque lot : tests historiques et nouveaux, exemples, version de contrat, limites et migration ; benchmarks sur populations représentatives et recette visuelle réelle avant validation client. Pas de clôture d'issue avant preuve.
+
+### IDENTITAS : ordre d'exécution
+1. Inventorier champs natifs et adaptateur effectif COUPLING avec D3 ; spécifier entrée/sortie, provenance et reprise.
+2. Profil géométrique V2 opt-in conservant V1 ; variation stable du visage, cheveux, pilosité et proportions, sexe/stade indépendants, silhouette monochrome vérifiable.
+3. États dynamiques natifs et attaches compatibles ; grossesse et lésions via ANATOMIA/AETAS sans inventer état biologique.
+4. Fixtures, tests déterminisme/reprise, géométrie, poses, compatibilité, absence de vêtement inventé ; exemples 3D et benchmark.
+5. Recette COUPLING/ARKHÉ avec D3 ; vérifier absence de reconstruction anatomique et de sprite humain distant ; clôturer #2 seulement après validation.
