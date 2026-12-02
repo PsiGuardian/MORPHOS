@@ -11,3 +11,22 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+  hydros-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 7e17eec664560d75045160b7edc7bacbc9aba1e3
+          path: hydros-native
+          persist-credentials: false
+      - run: node --test tests/native-hydros-cross.test.js
+        env:
+          REQUIRE_HYDROS: '1'
+          HYDROS_ROOT: ${{ github.workspace }}/hydros-native
