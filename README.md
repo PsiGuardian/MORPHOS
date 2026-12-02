@@ -1,3 +1,7 @@
+## 1.2.0-alpha.22 — TECHNE (candidat expérimental)
+
+Abstraction de transformations instrumentées INS-C24 vérifiées par rejeu, chaînes conditionnelles HYDROS COMPOSITIO/PRAXIS, alternatives de contact, comparaisons multi-contextes et export de techniques non admises. Aucun catalogue d’objets, choix autonome ou rendement biologique inféré.
+
 ## 1.2.0-alpha.21 — INSTRUMENTUM (candidat expérimental)
 
 Interfaces de contact et de préhension natives, enveloppe constitutive ARTIFEX, représentation générique organisme–instrument–matière, hypothèses gestuelles, comparaison isolée d’une partition avec et sans prise admise et export de preuves. Aucune efficacité manuelle comparative, fonction autonome ou admission active inférée.

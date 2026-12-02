@@ -109,3 +109,5 @@ export * from './anatomy/inventio.js';
 export * from './form/fabricatio.js';
 
 export * from './anatomy/instrumentum.js';
+
+export * from './anatomy/techne.js';

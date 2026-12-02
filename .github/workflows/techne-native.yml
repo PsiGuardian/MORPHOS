@@ -1,0 +1,24 @@
+name: TECHNE native technique candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 2a0e62c22251e638ac921c5ad661e2ca2f895533
+          path: hydros-tec
+          persist-credentials: false
+      - run: node --test tests/native-techne.test.js
+        env:
+          REQUIRE_TEC: '1'
+          TEC_HYDROS_ROOT: ${{ github.workspace }}/hydros-tec
