@@ -1,0 +1,24 @@
+name: INVENTIO native constructive candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 1cd6b74a5fe7f5598cc466dcab57b8a0204eb752
+          path: hydros-inv
+          persist-credentials: false
+      - run: node --test tests/convex-cells.test.js tests/native-inventio.test.js
+        env:
+          REQUIRE_INV: '1'
+          INV_HYDROS_ROOT: ${{ github.workspace }}/hydros-inv

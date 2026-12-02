@@ -1,3 +1,7 @@
+## 1.2.0-alpha.19 — INVENTIO (candidat expérimental)
+
+Relations géométriques et forêt de composition, correspondance automatique bornée des graphes de même taille, transposition gestuelle avec conventions explicites, assemblage de composants observés par points homologués géométriquement et exploration de combinaisons. Hypothèses de procédés sans admission, financement ou fonction présumée.
+
 ## 1.2.0-alpha.18 — MIMESIS (candidat expérimental)
 
 Reconstruction des formes observées par primitives et cellules convexes, décomposition selon plans explicites, hypothèses de fabrication géométriques, correspondances anatomiques explicites, extraction de gestes multi-articulaires à partir de reçus natifs et transposition des coordonnées normalisées. Aucun financement matériel, contrôle moteur, homologie ou apprentissage automatique inféré.

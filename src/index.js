@@ -103,3 +103,5 @@ export * from './anatomy/gestus.js';
 export * from './anatomy/consortium.js';
 
 export * from './anatomy/mimesis.js';
+
+export * from './anatomy/inventio.js';
