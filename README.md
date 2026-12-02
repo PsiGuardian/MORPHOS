@@ -1,3 +1,7 @@
+## 1.2.0-alpha.24 — ARCHITECTURA (candidat expérimental)
+
+Description d’assemblages natifs, hiérarchie et relations mécaniques, volumes libres sur grille bornée, interfaces spatiales, extensions mécaniques financées sur checkpoint isolé, projections ATTRITIO/RESTITUTIO et export de provenance. Aucune fonction architecturale, stabilité ou navigabilité présumée.
+
 ## 1.2.0-alpha.23 — OFFICINA (candidat expérimental)
 
 Registre de postes constructifs observés, inventaire natif et traçabilité des fragments réutilisés, comparaison de chaînes sur checkpoint commun, coûts par acteur et observations de fatigue des connecteurs. Persistance par rejeu des décisions explicites dans un monde isolé ; aucune admission active ou propriété inférée.
