@@ -1,0 +1,24 @@
+name: REGENERATIO native candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: f5263d1c17e82f8f15403a3d192dbabf92006db9
+          path: hydros-reg
+          persist-credentials: false
+      - run: node --test tests/interiora.test.js tests/vascularia.test.js tests/angiogenesis.test.js tests/perfusio.test.js tests/regeneratio.test.js tests/native-regeneratio.test.js
+        env:
+          REQUIRE_REG: '1'
+          REG_HYDROS_ROOT: ${{ github.workspace }}/hydros-reg

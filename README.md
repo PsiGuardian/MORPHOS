@@ -1,3 +1,7 @@
+## 1.2.0-alpha.3 — REGENERATIO (candidat expérimental)
+
+Cartographie anatomique de l’intégrité native, vérification des reçus de réparation HYDROS, transferts solides et bilans de travail, continuité des attaches, géométries natives et restauration par reprojection. Aucun soin, remeshing ou rétablissement mécanique créé par MORPHOS. Qualification en attente ; workspace stable non promu.
+
 ## 1.2.0-alpha.2 — PERFUSIO (candidat expérimental)
 
 Projection des réserves de travail régionales HYDROS en microjoules, déficits liquides et énergétiques, phase de pompage et observations optionnelles REGENERATIO. Bilans entiers, continuité et restauration par reprojection des observations natives. Aucun nouveau stock, soin ou débit créé par MORPHOS. Qualification en attente ; workspace stable non promu.
