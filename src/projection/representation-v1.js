@@ -2,9 +2,10 @@
 import {jsonData,id,canonical,requireThat as check} from '../core/validation.js';
 import {createHumanProjection} from './convergence.js';
 import {animalAssetProjection} from '../anatomy/natura.js';
+import {animalMorphologyProjection} from '../anatomy/natura-morphology.js';
 const nat=n=>Number.isSafeInteger(n)&&n>=0,eq=(a,b)=>canonical(a)===canonical(b),copy=structuredClone;
 function freeze(v){if(v&&typeof v==='object'&&!Object.isFrozen(v)){for(const x of Object.values(v))freeze(x);Object.freeze(v);}return v;}
-function options(o){check([1,2].includes(o.visualAlgorithm)&&['near','mid','far'].includes(o.lod),'REPRESENTATION explicit visual algorithm/LOD');}
+function options(o){check([1,2].includes(o.visualAlgorithm)&&[1,2].includes(o.animalVisualAlgorithm)&&['near','mid','far'].includes(o.lod),'REPRESENTATION explicit visual algorithm/LOD');}
 function pregnancy(g,t){
  if(g===null||g===undefined)return null;
  check(typeof g.active==='boolean','REPRESENTATION gestation status');
@@ -34,20 +35,20 @@ function input(r,progress,o){
   const physiology={version:1,gestationProgress:progress,...Object.fromEntries(['health','hydration','rest','satiety','energy'].map(k=>[k,r.physiology[k]??null]))};
   return {version:1,identity,physiology,action:{action:'idle'},lod:o.lod};
  }
- return {species:r.species,agentId:r.nativeId,growth:r.growth,pose:{action:'rest',localized:true,airborne:false}};
+ return {species:r.species,agentId:r.nativeId,growth:r.growth,pose:{action:'rest',localized:true,airborne:false},...(o.animalVisualAlgorithm===2?{sex:r.sex,gestationProgress:progress}:{})};
 }
 function project(world,t,r,o,old){
  const progress=row(world,t,r),request=input(r,progress,o),key=canonical(request);
  let geometry=old?.geometry,keyOld=old?.geometryKey;
- if(keyOld!==key)geometry=r.kind==='human'?createHumanProjection(request):['mammoth','wolf','bird','fish'].includes(r.species)?animalAssetProjection(request):null;
+ if(keyOld!==key)geometry=r.kind==='human'?createHumanProjection(request):['mammoth','wolf','bird','fish'].includes(r.species)?(o.animalVisualAlgorithm===2?animalMorphologyProjection(request):animalAssetProjection(request)):null;
  const p=r.body.position;
  return freeze({version:1,id:r.id,worldId:world,kind:r.kind,native:copy(r),gestationProgress:progress,geometryKey:key,geometry,geometryStatus:geometry===null?'unsupported-species':'available',geometryFrame:'organism-local',positionObservation:copy(p),positionFrame:r.body.positionFrame,placement:p!==null&&Object.hasOwn(p,'y')?{position:[p.x,p.y,p.z],orientation:null}:null,poseStatus:'neutral-visual-reference-not-execution',physicalEvaluation:'not-performed'});
 }
 // Explicit single-world consumer. Full roster validates the delta, only changed rows are projected.
 export class RepresentationPopulation{
  #world;#options;#records=new Map();#tick=null;#limit;
- constructor({worldId,visualAlgorithm,lod='near',maxOrganisms=10000}={}){
-  id(worldId);options({visualAlgorithm,lod});check(nat(maxOrganisms)&&maxOrganisms>=1&&maxOrganisms<=10000,'REPRESENTATION population budget');this.#world=worldId;this.#options={visualAlgorithm,lod};this.#limit=maxOrganisms;
+ constructor({worldId,visualAlgorithm,animalVisualAlgorithm=1,lod='near',maxOrganisms=10000}={}){
+  id(worldId);options({visualAlgorithm,animalVisualAlgorithm,lod});check(nat(maxOrganisms)&&maxOrganisms>=1&&maxOrganisms<=10000,'REPRESENTATION population budget');this.#world=worldId;this.#options={visualAlgorithm,lod,animalVisualAlgorithm};this.#limit=maxOrganisms;
  }
  get(id){return this.#records.get(id)??null;}
  visualCheckpoint(){return {version:1,worldId:this.#world,...this.#options};}
