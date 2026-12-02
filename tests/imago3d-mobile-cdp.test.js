@@ -36,7 +36,7 @@ test('IMAGO3D real browser desktop and emulated mobile screenshots',{timeout:900
    await cdp.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile,screenWidth:width,screenHeight:height});
    const url='http://127.0.0.1:'+server.address().port+'/examples/imago3d/index.html?smoke=1&lod='+lod;
    await cdp.call('Page.navigate',{url});
-   const marker=await eventually(async()=>await evalJs("location.search.includes('lod="+lod+"')&&document.querySelector('#status')?.dataset.smoke?({...document.querySelector('#status').dataset}):null"),'render '+name);
+   const marker=await eventually(async()=>await evalJs("location.search.includes('lod="+lod+"')&&document.querySelector('#status')?.dataset.lod==='"+lod+"'&&document.querySelector('#status')?.dataset.viewport==='"+width+"'&&document.querySelector('#status')?.dataset.smoke?({...document.querySelector('#status').dataset}):null"),'render '+name);
    t.diagnostic(JSON.stringify({name,width,height,mobile,lod,marker}));assert.equal(marker.smoke,'pass');assert.equal(marker.lod,lod);assert.equal(Number(marker.viewport),width);assert.equal(marker.error,'0');assert.equal(marker.fits,'true');
    if(process.env.MORPHOS_SCREENSHOTS){await mkdir(process.env.MORPHOS_SCREENSHOTS,{recursive:true});const shot=await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(join(process.env.MORPHOS_SCREENSHOTS,name+'.png'),Buffer.from(shot.data,'base64'));}
   }

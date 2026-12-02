@@ -19,6 +19,6 @@ test('IMAGO3D browser WebGL2 desktop and narrow viewport smoke',{timeout:90000},
  try{for(const [size,lod] of [['1280,800','near'],['390,844','far']]){
   const url='http://127.0.0.1:'+server.address().port+'/examples/imago3d/index.html?smoke=1&lod='+lod;
   const {stdout}=await run(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--no-default-browser-check','--user-data-dir='+join(dir,lod),'--window-size='+size,'--virtual-time-budget=3000','--dump-dom',url],{timeout:40000,maxBuffer:2*1024*1024});
-  const marker=stdout.match(/<p id="status"[^>]*>/)?.[0]??'';t.diagnostic(JSON.stringify({requestedWindow:size,lod,marker}));assert.match(marker,/data-smoke="pass"/);
+  const marker=stdout.match(/<p id="status"[^>]*>/)?.[0]??'';t.diagnostic(JSON.stringify({requestedWindow:size,lod,marker}));assert.match(marker,/data-smoke="pass"/);assert.ok(marker.includes('data-lod="'+lod+'"'),marker);
  }}finally{await new Promise(ok=>server.close(ok));await rm(dir,{recursive:true,force:true});}
 });

@@ -1,6 +1,6 @@
 import {humanIdentityProfile,projectPhysiognomia,humanActionPose,human3DInstances,humanUnitMesh,transform,matrix,mm} from '../../src/index.js';
 const $=id=>document.getElementById(id),canvas=$('scene'),status=$('status'),gl=canvas.getContext('webgl2',{antialias:true});
-const smoke=new URLSearchParams(location.search).has('smoke');
+const smoke=new URLSearchParams(window.location.search).has('smoke');
 if(!gl)status.textContent='WebGL2 indisponible sur ce navigateur.';
 else{
  const vs=`#version 300 es
@@ -19,7 +19,7 @@ else{
  const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.clearColor(.09,.12,.13,1);
- const location=gl.getUniformLocation(program,'uViewProjection'),cache=new Map();
+ const viewProjectionLocation=gl.getUniformLocation(program,'uViewProjection'),cache=new Map();
  const column=m=>Array.from({length:16},(_,i)=>m[(i%4)*4+Math.floor(i/4)]);
  function gpu(key){
   if(cache.has(key))return cache.get(key);
@@ -37,7 +37,7 @@ else{
   const angle=Number($('orbit').value)*Math.PI/180,q=[0,Math.sin(angle/2),0,Math.cos(angle/2)],lod=$('lod').value,action=$('action').value;
   const aspect=canvas.width/canvas.height,half=1.65;
   const projection=[1/(half*aspect),0,0,0,0,1/half,0,0,0,0,-.1,0,0,0,0,1];
-  gl.uniformMatrix4fv(location,false,new Float32Array(column(mm(projection,matrix(transform([0,-.86,0]))))));
+  gl.uniformMatrix4fv(viewProjectionLocation,false,new Float32Array(column(mm(projection,matrix(transform([0,-.86,0]))))));
   gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const groups=new Map();let total=0;
   profiles.forEach((p,i)=>{const pose=humanActionPose(p,{action,distance:$('animate').checked?t*.001:0,phase:$('animate').checked?(t*.001)%1:0}),world=matrix(transform([(i-1.5)*1.12,0,0],q));
@@ -53,5 +53,5 @@ else{
    status.dataset.lod=lod;status.dataset.pixels=counts.join(',');status.dataset.error=String(error);status.dataset.viewport=String(innerWidth);status.dataset.fits=String(fits);
   }else requestAnimationFrame(render);
  }
- if(smoke){const params=new URLSearchParams(location.search);if(['near','mid','far'].includes(params.get('lod')))$('lod').value=params.get('lod');render(0);}else requestAnimationFrame(render);
+ if(smoke){const params=new URLSearchParams(window.location.search);if(['near','mid','far'].includes(params.get('lod')))$('lod').value=params.get('lod');render(0);}else requestAnimationFrame(render);
 }
