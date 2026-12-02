@@ -39,7 +39,7 @@ jobs:
           REQUIRE_HYDROS: '1'
           HYDROS_ROOT: ${{ github.workspace }}/hydros-native
   candidate-archive:
-    needs: [test, hydros-cross, coupling-cross, animal-assets-cross]
+    needs: [test, hydros-cross, coupling-cross, animal-assets-cross, physical-observation-cross]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -114,3 +114,21 @@ jobs:
           name: morphos-natura-visual-smoke
           path: screenshots-natura/
           if-no-files-found: error
+
+  physical-observation-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 28cf77a11179399c8c6833efb55d1843abe2cef7
+          path: hydros-observation
+          persist-credentials: false
+      - run: node --test tests/native-physical-observation.test.js
+        env:
+          REQUIRE_HYDROS_OBSERVATION: '1'
+          HYDROS_OBSERVATION_ROOT: ${{ github.workspace }}/hydros-observation

@@ -41,3 +41,4 @@ export * from './projection/convergence.js';
 export * from './materials/composite.js';
 export * from './anatomy/vestis-clearance.js';
 export * from './form/native-structure.js';
+export * from './projection/physical-observation.js';
