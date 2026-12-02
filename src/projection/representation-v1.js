@@ -63,7 +63,7 @@ export class RepresentationPopulation{
   const staged=new Map(),upsert=[];let geometryBuilds=0,reusedGeometry=0;
   for(const r of [...created,...updated]){const old=this.#records.get(r.id),value=project(this.#world,view.tick,r,this.#options,old);if(old&&old.geometry===value.geometry)reusedGeometry++;else geometryBuilds++;staged.set(r.id,value);upsert.push(value);}
   // All validation and geometry construction completed before publishing any change.
-  for(const k of removed)this.#records.delete(k);for(const [k,v] of staged)this.#records.set(k,v);
+  this.#records=new Map([...nextRows.keys()].map(k=>[k,staged.get(k)??this.#records.get(k)]));
   const fromTick=this.#tick;this.#tick=view.tick;
   return {version:1,worldId:this.#world,fromTick,tick:view.tick,upsert,remove:removed,stats:{organisms:this.#records.size,geometryBuilds,reusedGeometry,unchanged:this.#records.size-upsert.length}};
  }
