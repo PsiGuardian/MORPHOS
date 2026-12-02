@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {MaterialRegistry,describeCompositeAppearance} from '../src/index.js';
+const ref=id=>({id,revision:1}),registry=new MaterialRegistry();
+for(const [id,color] of [['a',[1,0,0]],['b',[0,0,1]]])registry.register({schemaVersion:1,id:'v:'+id,revision:1,physicalRef:ref(id),provenance:{kind:'fixture',source:'test'},visual:{baseColor:color,roughness:.5,metalness:0,opacity:1,structure:{kind:'uniform'},seed:0}});
+const req={physicalRef:ref('mix'),visualRef:ref('v:mix'),components:['a','b'].map(id=>({physicalRef:ref(id),visualRef:ref('v:'+id)}))};
+const port=fractions=>async q=>({id:q.id,version:1,ok:true,value:q.command==='get'?{...ref('mix'),kind:'composite',parts:[{ref:ref('a'),massPpm:250000},{ref:ref('b'),massPpm:750000}],arrangement:{kind:'laminate',axis:1}}:{physicalRef:ref('mix'),kind:'composite',volumeFractions:fractions}});
+test('composite appearance uses authoritative volume rather than mass fractions',async()=>{const p=await describeCompositeAppearance(req,port([.5,.5]),registry);assert.equal(p.appearance,'estimated-visual');assert.ok(Math.abs(p.material.visual.baseColor[0]-p.material.visual.baseColor[2])<1e-12);assert.deepEqual(p.material.visual.structure.direction,[0,1,0]);assert.equal(p.inventoryCommitted,false);assert.equal(registry.snapshot().length,2);});
+test('unknown composite density stays unknown and invalid mapping fails',async()=>{const p=await describeCompositeAppearance(req,port(null),registry);assert.equal(p.appearance,'unknown');assert.equal(p.material.visual,undefined);await assert.rejects(describeCompositeAppearance(req,port([.5,.6]),registry),/volume fractions/);await assert.rejects(describeCompositeAppearance({...req,components:[req.components[0],{physicalRef:ref('b'),visualRef:ref('v:a')}]},port([.5,.5]),registry),/component reference/);});
