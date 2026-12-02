@@ -1,3 +1,4 @@
+import {validateAnatomicalGraph} from './graph-validation.js';
 // ANATOMIA v1: anatomical attachments, independent of renderer and transport.
 import {humanMorphology,humanoidPose} from './morphogenesis.js';
 import {animalPose} from './animal-poses.js';
@@ -11,10 +12,10 @@ for(const side of ['L','R'])Object.assign(parentParts,{['upper-arm'+side]:'torso
 // Fixed identity/weights across growth and poses. Geometry is derived on every sample.
 const humanWeights=[22,3,12,9,5,4,2,7,5,4,5,4,2,7,5,4];
 const animalWeights={mammoth:[40,13,7,8,8,8,8,8],wolf:[40,15,9,9,9,9,9],bird:[50,20,15,15],fish:[65,20,15]};
-function humanRegions(o){const profile=humanMorphology(o.appearance),pose=humanoidPose(profile,o.pose),joints=new Map(profile.joints.map(j=>[j.id,j]));
+function humanRegions(o){const profile=o.profile??humanMorphology(o.appearance),pose=o.resolvedPose??humanoidPose(profile,o.pose),joints=new Map(profile.joints.map(j=>[j.id,j]));
  const angles=id=>[id==='head'?pose.headPitch:pose.angles[id]??0,0,id.startsWith('shoulder')?pose.shoulderSpread[id.at(-1)]:0];
  const place=(id,p)=>{const j=joints.get(id),v=add(rotate(p,angles(id)),j.position);return j.parent?place(j.parent,v):v;};
- return humanParts.map((id,i)=>{const p=profile.parts.find(x=>x.id===id);return {id,parent:parentParts[id],attachment:p.parent,position:place(p.parent,p.position),size:p.size,weight:humanWeights[i]};});}
+ return humanParts.map((id,i)=>{const p=profile.parts.find(x=>x.id===id);return {id,parent:parentParts[id],attachment:p.parent,position:add(place(p.parent,p.position),pose.bodyOffsetM??[0,0,0]),size:[...p.size],weight:humanWeights[i]};});}
 function animalRegions(species,o){const data=ANIMAL_ANATOMY[species],pose=animalPose({species,id:0,...o.pose}),map=new Map(data.regions.map(r=>[r.id,r]));
  const angles=id=>id.startsWith('leg')?[pose.legs[Number(id.at(-1))],0,0]:id.startsWith('wing')?[0,0,pose.wing*(id==='wing0'?-1:1)]:id==='head'&&(species==='wolf'||species==='mammoth')?[pose.head,0,0]:id==='trunk'?[pose.trunk,0,0]:id==='tail'?(species==='fish'?[0,pose.tailY,0]:[0,0,pose.tailZ]):[0,0,0];
  const place=(id,p)=>{const r=map.get(id),v=add(rotate(p,angles(id)),r.origin);return r.parent?place(r.parent,v):v;};
@@ -25,3 +26,10 @@ export function anatomicalCirculation(species,o={}){const scale=o.scale??1;if(!N
  return {version:1,anatomia:1,species,source:regions[0].id,regions,edges};}
 // Coarse views are exact sums of the fine state, never an independent inventory.
 export function aggregateAnatomicalStocks(graph,stocks,groups){if(stocks.length!==graph.regions.length||stocks.some(n=>!Number.isSafeInteger(n)||n<0)||!Number.isSafeInteger(stocks.reduce((a,b)=>a+b,0)))throw Error('ANATOMIA stocks');const ids=Object.values(groups).flat();if(ids.length!==stocks.length||new Set(ids).size!==ids.length||ids.some(id=>!graph.regions.some(r=>r.id===id)))throw Error('ANATOMIA partition');return Object.fromEntries(Object.entries(groups).map(([k,rs])=>[k,rs.reduce((n,id)=>n+stocks[graph.regions.findIndex(r=>r.id===id)],0)]));}
+
+// Explicit opt-in; identity geometry has already been scaled by growth.
+export function anatomicalIdentityGraph(profile, resolvedPose){
+ if(profile?.identity?.version!==2||profile.version!==1)throw Error('ANATOMIA identity profile');
+ const g=anatomicalCirculation('human',{profile,resolvedPose});
+ return validateAnatomicalGraph(g);
+}

@@ -29,3 +29,4 @@ export * from './anatomy/graph-validation.js';
 export * from './anatomy/identitas.js';
 export * from './anatomy/textura.js';
 export * from './anatomy/physiognomia.js';
+export * from './anatomy/kinesis.js';
