@@ -34,3 +34,5 @@ export * from './form/material-form.js';
 export * from './form/structure.js';
 export * from './anatomy/vestis.js';
 export * from './anatomy/natura.js';
+export * from './projection/imago3d.js';
+export * from './projection/observatorium.js';
