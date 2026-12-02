@@ -101,3 +101,5 @@ export * from './anatomy/symbiosis.js';
 export * from './form/compositio.js';
 export * from './anatomy/gestus.js';
 export * from './anatomy/consortium.js';
+
+export * from './anatomy/mimesis.js';

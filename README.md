@@ -1,3 +1,7 @@
+## 1.2.0-alpha.18 — MIMESIS (candidat expérimental)
+
+Reconstruction des formes observées par primitives et cellules convexes, décomposition selon plans explicites, hypothèses de fabrication géométriques, correspondances anatomiques explicites, extraction de gestes multi-articulaires à partir de reçus natifs et transposition des coordonnées normalisées. Aucun financement matériel, contrôle moteur, homologie ou apprentissage automatique inféré.
+
 ## 1.2.0-alpha.17 — CONSORTIUM / COMPOSITIO (candidat expérimental)
 
 Descripteurs géométriques génériques observés, comparaison par rôles, hypothèses FORM compilables, composition de gestes scalaires et cibles spatiales sans catalogue de gestes. Analyse des réseaux d’échanges récurrents, retrait structurel simulé et comparaison native des répartitions de coûts sur checkpoints isolés. Aucune autorité physique ou cognitive ajoutée.
