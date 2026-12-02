@@ -1,3 +1,7 @@
+## 1.2.0-alpha.1 — ANGIOGENESIS (candidat expérimental)
+
+ONTOGENESIS, COMPARTIMENTA, INTERIORA, VASCULARIA et ANGIOGENESIS : propositions anatomiques, partitions et projections natives, hiérarchie régionale et conduits sous budget volumétrique dédié. Aucune admission, circulation ou déformation créée par MORPHOS. Qualification native en attente ; workspace stable non promu. Voir `docs/ANGIOGENESIS.md`.
+
 ## 1.1.6 — ANATOMIA : nouvelles APIs de géométrie circulatoire liée au rig et d’agrégation exacte. Aucun retrait de morphologie. Descripteurs GLB compilés, limites dans `docs/ANATOMIA.md`.
 
 # 0.6.0 — EMERGENCE
