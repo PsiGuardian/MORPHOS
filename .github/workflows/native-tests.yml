@@ -76,6 +76,12 @@ jobs:
           ref: 58e0daf27678e7c6c33126b6a7c65872c5ee5e22
           path: coupling-native
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 7e17eec664560d75045160b7edc7bacbc9aba1e3
+          path: HYDROS
+          persist-credentials: false
       - run: node --test tests/native-coupling-cross.test.js
         env:
           REQUIRE_COUPLING: '1'
