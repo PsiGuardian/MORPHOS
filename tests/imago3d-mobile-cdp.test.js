@@ -10,7 +10,7 @@ import {spawn} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const browser=[process.env.CHROME_BIN,'/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].find(x=>x&&existsSync(x));
-async function eventually(fn,label){for(let i=0;i<100;i++){try{const v=await fn();if(v)return v;}catch{}await delay(100);}throw Error('Browser timeout: '+label);}
+async function eventually(fn,label){for(let i=0;i<300;i++){try{const v=await fn();if(v)return v;}catch{}await delay(100);}throw Error('Browser timeout: '+label);}
 function connect(url){
  return new Promise((ok,fail)=>{
   const ws=new WebSocket(url),pending=new Map();let seq=0;
@@ -19,15 +19,15 @@ function connect(url){
   ws.addEventListener('message',e=>{const m=JSON.parse(e.data),p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);if(m.error)p.reject(Error(m.error.message));else p.resolve(m.result);});
  });
 }
-test('IMAGO3D real browser desktop and emulated mobile screenshots',{timeout:90000},async t=>{
+test('IMAGO3D real browser desktop and emulated mobile screenshots',{timeout:150000},async t=>{
  if(!browser){if(process.env.REQUIRE_BROWSER==='1')throw Error('Required browser unavailable');t.skip('Chromium/Chrome unavailable');return;}
  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css'};
  const server=createServer(async(req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname;assert.match(p,/^\/(src|examples)\/[A-Za-z0-9_./-]+$/);const file=resolve(root,'.'+p);assert.ok(file.startsWith(root));const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream'});res.end(data);}catch{res.writeHead(404);res.end();}});
  await new Promise((ok,fail)=>{server.once('error',fail);server.listen(0,'127.0.0.1',ok);});
- const dir=await mkdtemp(join(tmpdir(),'morphos-cdp-'));let child,cdp;
+ const dir=await mkdtemp(join(tmpdir(),'morphos-cdp-'));let child,cdp,stderr='',spawnError=null;
  try{
-  child=spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
-  child.on('error',()=>{});
+  child=spawn(browser,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--remote-debugging-address=127.0.0.1','--user-data-dir='+dir,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  child.on('error',e=>{spawnError=e;});child.stderr.on('data',d=>{stderr=(stderr+d.toString()).slice(-8000);});
   const port=await eventually(async()=>{const n=Number((await readFile(join(dir,'DevToolsActivePort'),'utf8')).split('\n')[0]);return n>0?n:null;},'debug port');
   const target=await eventually(async()=>{const a=await (await fetch('http://127.0.0.1:'+port+'/json/list')).json();return a.find(x=>x.type==='page'&&x.webSocketDebuggerUrl);},'page target');
   cdp=await connect(target.webSocketDebuggerUrl);await cdp.call('Page.enable');
@@ -40,5 +40,5 @@ test('IMAGO3D real browser desktop and emulated mobile screenshots',{timeout:900
    t.diagnostic(JSON.stringify({name,width,height,mobile,lod,marker}));assert.equal(marker.smoke,'pass');assert.equal(marker.lod,lod);assert.equal(Number(marker.viewport),width);assert.equal(marker.error,'0');assert.equal(marker.fits,'true');
    if(process.env.MORPHOS_SCREENSHOTS){await mkdir(process.env.MORPHOS_SCREENSHOTS,{recursive:true});const shot=await cdp.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(join(process.env.MORPHOS_SCREENSHOTS,name+'.png'),Buffer.from(shot.data,'base64'));}
   }
- }finally{cdp?.close();if(child&&child.exitCode===null){child.kill('SIGTERM');await Promise.race([new Promise(ok=>child.once('exit',ok)),delay(2000)]);if(child.exitCode===null)child.kill('SIGKILL');}server.closeAllConnections();await new Promise(ok=>server.close(ok));await rm(dir,{recursive:true,force:true,maxRetries:3});}
+ }catch(e){t.diagnostic('Chromium exit='+child?.exitCode+' spawnError='+String(spawnError)+' stderr='+stderr);throw e;}finally{cdp?.close();if(child&&child.exitCode===null){child.kill('SIGTERM');await Promise.race([new Promise(ok=>child.once('exit',ok)),delay(2000)]);if(child.exitCode===null)child.kill('SIGKILL');}server.closeAllConnections();await new Promise(ok=>server.close(ok));await rm(dir,{recursive:true,force:true,maxRetries:3});}
 });

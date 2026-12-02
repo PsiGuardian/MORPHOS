@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm test
+      - run: npm test -- --test-concurrency=1
         env:
           REQUIRE_BROWSER: '1'
           MORPHOS_SCREENSHOTS: screenshots-cycle2
