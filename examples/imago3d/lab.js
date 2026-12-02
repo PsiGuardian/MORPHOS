@@ -1,0 +1,50 @@
+import {humanIdentityProfile,projectPhysiognomia,humanActionPose,human3DInstances,humanUnitMesh,transform,matrix,mm} from '../../src/index.js';
+const $=id=>document.getElementById(id),canvas=$('scene'),status=$('status'),gl=canvas.getContext('webgl2',{antialias:true});
+if(!gl)status.textContent='WebGL2 indisponible sur ce navigateur.';
+else{
+ const vs=`#version 300 es
+ precision highp float;
+ layout(location=0) in vec3 aPosition;
+ layout(location=1) in vec3 aNormal;
+ layout(location=2) in mat4 aModel;
+ layout(location=6) in vec3 aColor;
+ uniform mat4 uViewProjection;
+ out vec3 vNormal; out vec3 vColor;
+ void main(){gl_Position=uViewProjection*aModel*vec4(aPosition,1.0);vNormal=normalize(transpose(inverse(mat3(aModel)))*aNormal);vColor=aColor;}`;
+ const fs=`#version 300 es
+ precision highp float;
+ in vec3 vNormal;in vec3 vColor;out vec4 outColor;
+ void main(){float l=.35+.65*max(dot(normalize(vNormal),normalize(vec3(.4,.8,.7))),0.0);outColor=vec4(vColor*l,1.0);}`;
+ const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
+ const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.clearColor(.09,.12,.13,1);
+ const location=gl.getUniformLocation(program,'uViewProjection'),cache=new Map();
+ const column=m=>Array.from({length:16},(_,i)=>m[(i%4)*4+Math.floor(i/4)]);
+ function gpu(key){
+  if(cache.has(key))return cache.get(key);
+  const [kind,lod]=key.split(':'),mesh=humanUnitMesh(kind,lod),vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  for(const [loc,values] of [[0,mesh.positions],[1,mesh.normals]]){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(values),gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);}
+  const index=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(mesh.indices),gl.STATIC_DRAW);
+  const instance=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instance);
+  for(let i=0;i<4;i++){gl.enableVertexAttribArray(2+i);gl.vertexAttribPointer(2+i,4,gl.FLOAT,false,76,i*16);gl.vertexAttribDivisor(2+i,1);}
+  gl.enableVertexAttribArray(6);gl.vertexAttribPointer(6,3,gl.FLOAT,false,76,64);gl.vertexAttribDivisor(6,1);
+  const item={vao,instance,count:mesh.indices.length};cache.set(key,item);return item;
+ }
+ const source=(agentId,sex,stage,growth)=>({agentId,sex,stage,growth,visualAlgorithm:2});
+ const profiles=[humanIdentityProfile(source(27,'male','adult',1)),humanIdentityProfile(source(27,'female','adult',1)),humanIdentityProfile(source(28,'female','juvenile',.6)),projectPhysiognomia(source(29,'female','adult',1),{version:1,gestationProgress:.8})];
+ function render(t){
+  const angle=Number($('orbit').value)*Math.PI/180,q=[0,Math.sin(angle/2),0,Math.cos(angle/2)],lod=$('lod').value,action=$('action').value;
+  const aspect=canvas.width/canvas.height,half=1.65;
+  const projection=[1/(half*aspect),0,0,0,0,1/half,0,0,0,0,-.1,0,0,0,0,1];
+  gl.uniformMatrix4fv(location,false,new Float32Array(column(mm(projection,matrix(transform([0,-.86,0]))))));
+  gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const groups=new Map();let total=0;
+  profiles.forEach((p,i)=>{const pose=humanActionPose(p,{action,distance:$('animate').checked?t*.001:0,phase:$('animate').checked?(t*.001)%1:0}),world=matrix(transform([(i-1.5)*1.12,0,0],q));
+   for(const a of human3DInstances(p,pose,{lod,world}).instances){const row=groups.get(a.meshKey)??[];const color=$('mono').checked?[.68,.73,.70]:[(a.color>>16&255)/255,(a.color>>8&255)/255,(a.color&255)/255];row.push(...column(a.matrix),...color);groups.set(a.meshKey,row);total++;}
+  });
+  for(const [key,rows] of groups){const g=gpu(key);gl.bindVertexArray(g.vao);gl.bindBuffer(gl.ARRAY_BUFFER,g.instance);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(rows),gl.DYNAMIC_DRAW);gl.drawElementsInstanced(gl.TRIANGLES,g.count,gl.UNSIGNED_SHORT,0,rows.length/19);}
+  status.textContent=total+' instances · '+groups.size+' maillages partagés · '+groups.size+' appels de dessin · LOD '+lod;
+  requestAnimationFrame(render);
+ }
+ requestAnimationFrame(render);
+}
