@@ -32,3 +32,5 @@ export * from './anatomy/physiognomia.js';
 export * from './anatomy/kinesis.js';
 export * from './form/material-form.js';
 export * from './form/structure.js';
+export * from './anatomy/vestis.js';
+export * from './anatomy/natura.js';
