@@ -1,0 +1,24 @@
+name: OFFICINA native workshop candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 2a0e62c22251e638ac921c5ad661e2ca2f895533
+          path: hydros-off
+          persist-credentials: false
+      - run: node --test tests/native-officina.test.js
+        env:
+          REQUIRE_OFF: '1'
+          OFF_HYDROS_ROOT: ${{ github.workspace }}/hydros-off

@@ -1,3 +1,7 @@
+## 1.2.0-alpha.23 — OFFICINA (candidat expérimental)
+
+Registre de postes constructifs observés, inventaire natif et traçabilité des fragments réutilisés, comparaison de chaînes sur checkpoint commun, coûts par acteur et observations de fatigue des connecteurs. Persistance par rejeu des décisions explicites dans un monde isolé ; aucune admission active ou propriété inférée.
+
 ## 1.2.0-alpha.22 — TECHNE (candidat expérimental)
 
 Abstraction de transformations instrumentées INS-C24 vérifiées par rejeu, chaînes conditionnelles HYDROS COMPOSITIO/PRAXIS, alternatives de contact, comparaisons multi-contextes et export de techniques non admises. Aucun catalogue d’objets, choix autonome ou rendement biologique inféré.
