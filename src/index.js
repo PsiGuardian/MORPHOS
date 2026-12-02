@@ -67,3 +67,5 @@ export * from './anatomy/interiora.js';
 export * from './anatomy/vascularia.js';
 
 export * from './anatomy/angiogenesis.js';
+
+export * from './anatomy/perfusio.js';

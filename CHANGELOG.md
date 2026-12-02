@@ -1,3 +1,7 @@
+## 1.2.0-alpha.2 — PERFUSIO (candidat expérimental)
+
+Projection des réserves de travail régionales HYDROS en microjoules, déficits liquides et énergétiques, phase de pompage et observations optionnelles REGENERATIO. Bilans entiers, continuité et restauration par reprojection des observations natives. Aucun nouveau stock, soin ou débit créé par MORPHOS. Qualification en attente ; workspace stable non promu.
+
 ## 1.2.0-alpha.1 — ANGIOGENESIS (candidat expérimental)
 
 ONTOGENESIS, COMPARTIMENTA, INTERIORA, VASCULARIA et ANGIOGENESIS : propositions anatomiques, partitions et projections natives, hiérarchie régionale et conduits sous budget volumétrique dédié. Aucune admission, circulation ou déformation créée par MORPHOS. Qualification native en attente ; workspace stable non promu. Voir `docs/ANGIOGENESIS.md`.

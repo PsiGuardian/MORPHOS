@@ -18,7 +18,7 @@ function funded(revision=0){
 }
 test('ANG: dedicated native stock yields exact annulus and nested regional totals',()=>{
  const a=funded(),before=structuredClone(a),p=proposeAngiogenesis(a),c=p.conduits[0],g=c.geometry;
- assert.deepEqual(a,before);assert.equal(RELEASE_VERSION,'1.2.0-alpha.1');
+ assert.deepEqual(a,before);assert.match(RELEASE_VERSION,/^1\.2\.0-alpha\.\d+$/);
  assert.ok(Math.abs(Math.PI*g.lengthM*g.innerRadiusM**2-c.lumenVolumeM3)<1e-12);
  assert.ok(Math.abs(Math.PI*g.lengthM*(g.outerRadiusM**2-g.innerRadiusM**2)-c.wallVolumeM3)<1e-12);
  assert.equal(p.hierarchy.length,1);assert.equal(p.hierarchy[0].children[0].regionId,'b');

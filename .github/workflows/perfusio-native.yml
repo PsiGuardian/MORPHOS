@@ -1,0 +1,24 @@
+name: PERFUSIO native candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: c6c972c141f1d4cbd2f881525e8ec81c07ccbf42
+          path: hydros-prf
+          persist-credentials: false
+      - run: node --test tests/interiora.test.js tests/vascularia.test.js tests/angiogenesis.test.js tests/perfusio.test.js tests/native-perfusio.test.js
+        env:
+          REQUIRE_PRF: '1'
+          PRF_HYDROS_ROOT: ${{ github.workspace }}/hydros-prf
