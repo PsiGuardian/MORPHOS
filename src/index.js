@@ -87,3 +87,5 @@ export * from './anatomy/morphogenesis-search.js';
 export * from './anatomy/adaptatio.js';
 
 export * from './anatomy/selectio.js';
+
+export * from './anatomy/hereditas.js';

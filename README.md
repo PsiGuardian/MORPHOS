@@ -1,3 +1,7 @@
+## 1.2.0-alpha.12 — HEREDITAS (candidat expérimental)
+
+Registre de variantes symboliques normalisées, filiation des recombinaisons, réévaluation native locale, liens entre essais et propositions de transmission sans consentement ni hérédité biologique inférés. Restauration par rejeu complet. Workspace stable non promu.
+
 ## 1.2.0-alpha.11 — SELECTIO (candidat expérimental)
 
 Expérimentations contextuelles multitâches sur checkpoints natifs distincts, fronts de Pareto explicites avec témoin, exclusion des mesures indisponibles, rejeu et export des résultats contextuels. Aucune sélection, admission ni connaissance personnelle automatique. Suite générale alpha.10 : échec du smoke WebGL2 à investiguer, test conservé.
