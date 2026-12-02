@@ -75,25 +75,26 @@ function groups(rows,thresholds,population){
  }
  return {method:'threshold-connected-components',thresholds,groups:out,distances,species:null};
 }
-function biological(worldId,view,lifecycle){
+function biological(worldId,view,lifecycle,includeAnimals=false){
  check(lifecycle?.afterTick===-1&&lifecycle.capabilities?.humanLineage===true,'full native human lineage required');
+ check(!includeAnimals||lifecycle.capabilities.animalLineage===true,'full native animal lineage required');
  const p=new BiologicalEventProjection({worldId});p.apply({view,lifecycle});
- const origins=new Map(),deaths=new Map(),events=lifecycle.events.filter(e=>e.kind==='human');
+ const origins=new Map(),deaths=new Map(),events=lifecycle.events.filter(e=>e.kind==='human'||includeAnimals&&e.kind==='animal');
  for(const e of events){if(e.type==='death')deaths.set(e.organismId,e);else origins.set(e.organismId,e);}
  const genealogy=[];
  for(const e of [...origins.values()].sort((a,b)=>a.tick-b.tick||order(a.organismId,b.organismId))){
   const parents=e.parents.map(k=>genealogy.find(r=>r.organismId===k));
-  check(e.type==='founder'?e.tick===0&&parents.length===0:parents.length===2&&new Set(e.parents).size===2&&parents.every(r=>r&&r.bornTick<e.tick),'native parent chronology');
+  check(e.type==='founder'?e.tick===0&&parents.length===0:parents.length===2&&new Set(e.parents).size===2&&parents.every(r=>r&&r.bornTick<e.tick&&origins.get(r.organismId).kind===e.kind&&origins.get(r.organismId).species===e.species),'native parent chronology');
   const death=deaths.get(e.organismId);
   genealogy.push({organismId:e.organismId,bornTick:e.tick,deathTick:death?.tick??null,parents:cp(e.parents),generation:parents.length?1+Math.max(...parents.map(r=>r.generation)):0});
  }
- const live=view.organisms.filter(r=>r.kind==='human'),living=new Set(live.map(r=>r.id));
+ const live=view.organisms.filter(r=>r.kind==='human'||includeAnimals&&r.kind==='animal'),living=new Set(live.map(r=>r.id));
  check(living.size===live.length&&genealogy.filter(r=>r.deathTick===null).length===live.length&&genealogy.every(r=>living.has(r.organismId)===(r.deathTick===null)),'complete living human roster');
  for(const r of live){const e=origins.get(r.id);check(e&&eq(e.parents,r.parents)&&e.sex===r.sex,'native parent/sex observation');}
  return {genealogy,live,events};
 }
-export function initialSpeciatio(worldId){
- id(worldId);return {version:1,contract:'SPC-C17',worldId,frames:[],associations:[],genealogy:[],events:[],nativeHead:null,birthObservations:[]};
+export function initialSpeciatio(worldId,{includeAnimals=false}={}){
+ id(worldId);check(typeof includeAnimals==='boolean','animal mode');return {version:1,contract:'SPC-C17',worldId,...(includeAnimals?{includeAnimals:true}:{}),frames:[],associations:[],genealogy:[],events:[],nativeHead:null,birthObservations:[]};
 }
 export function advanceSpeciatio(head,frame){
  check(head?.version===1&&head.contract==='SPC-C17'&&Array.isArray(head.frames)&&head.frames.length<128,'census history budget');
@@ -105,7 +106,7 @@ export function advanceSpeciatio(head,frame){
   if(view.tick===previous.tick)check(eq(view,head.nativeHead.view)&&eq(lifecycle,head.nativeHead.lifecycle),'same-tick biology changed');
   if(observation.revision===previous.physicalRevision)check(eq(observation,head.nativeHead.observation),'same-revision physics changed');
  }
- const {genealogy,live,events}=biological(head.worldId,view,lifecycle);
+ const {genealogy,live,events}=biological(head.worldId,view,lifecycle,head.includeAnimals===true);
  const byEvent=index(events,'eventId');check(head.events.every(e=>eq(e,byEvent.get(e.eventId))),'native history rewritten');
  if(previous)check(events.filter(e=>!head.events.some(x=>x.eventId===e.eventId)).every(e=>e.tick>previous.tick),'backdated lifecycle event');
  const living=index(live),p=projectPhysicalWorld(head.worldId,observation);
@@ -139,10 +140,10 @@ export function advanceSpeciatio(head,frame){
  s.frames.push(census);s.genealogy=genealogy;s.events=events;s.nativeHead={view:cp(view),lifecycle:cp(lifecycle),observation:cp(observation)};
  return s;
 }
-export function replaySpeciatio(worldId,frames){
- check(Array.isArray(frames)&&frames.length<=128,'census history budget');let s=initialSpeciatio(worldId);
+export function replaySpeciatio(worldId,frames,options){
+ check(Array.isArray(frames)&&frames.length<=128,'census history budget');let s=initialSpeciatio(worldId,options);
  for(const frame of frames)s=advanceSpeciatio(s,frame);return s;
 }
-export function restoreSpeciatio(checkpoint,worldId,frames){
- const r=replaySpeciatio(worldId,frames);check(eq(r,checkpoint),'historical checkpoint mismatch');return r;
+export function restoreSpeciatio(checkpoint,worldId,frames,options){
+ const r=replaySpeciatio(worldId,frames,options);check(eq(r,checkpoint),'historical checkpoint mismatch');return r;
 }

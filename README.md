@@ -1,3 +1,7 @@
+## 1.2.0-alpha.15 — RADIATIO (candidat expérimental)
+
+Recensement mixte VITA/FAUNA optionnel, cartographie spatiale des anatomies exprimées, stocks environnementaux natifs et proximité de prélèvement, voisinages, trajectoires observées, variations morphologiques et corrélations descriptives. Aucune accessibilité, niche, migration ou spéciation causale inférée. Workspace stable non promu.
+
 ## 1.2.0-alpha.14 — SPECIATIO (candidat expérimental)
 
 Recensement des anatomies exprimées sur une observation physique commune, distances de descripteurs dimensionnels et articulaires, couverture explicite des populations, filiation biologique ZC-01 et observations de naissances. Aucun taxon, compatibilité reproductive ou avantage écologique inféré. Historique vérifiable par rejeu. Workspace stable non promu.
