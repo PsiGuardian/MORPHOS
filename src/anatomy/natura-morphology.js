@@ -1,7 +1,7 @@
 // NATURA visual algorithm 2. Source GLB, biological identity and physiological graph remain authoritative in their respective domains.
 import {ANIMAL_ANATOMY} from './animal-anatomy-data.js';
 import {animalAssetProjection} from './natura.js';
-import {animalNodeRotations} from './animal-poses.js';
+import {animalNodeRotations,animalRotationNodes,writeAnimalNodeRotations} from './animal-poses.js';
 import {id,number,vec,requireThat as check} from '../core/validation.js';
 const speciesOK=s=>Object.hasOwn(ANIMAL_ANATOMY,s);
 const clamp=x=>Math.max(0,Math.min(1,x));
@@ -40,11 +40,11 @@ export function createAnimalPoseBatch(entries){
  check(Array.isArray(entries)&&entries.length<=10000,'NATURA batch budget');
  const seen=new Set(),roster=[];let count=0;
  for(const e of entries){id(e.id);check(!seen.has(e.id)&&speciesOK(e.species)&&Number.isSafeInteger(e.agentId)&&e.agentId>=0,'NATURA batch identity');seen.add(e.id);
-  const nodes=Object.freeze(Object.keys(animalNodeRotations({species:e.species,id:e.agentId}))),offset=count;count+=3*nodes.length;roster.push(Object.freeze({id:e.id,species:e.species,agentId:e.agentId,nodes,offset}));}
+  const nodes=animalRotationNodes(e.species),offset=count;count+=3*nodes.length;roster.push(Object.freeze({id:e.id,species:e.species,agentId:e.agentId,nodes,offset}));}
  const descriptors=Object.freeze(roster),buffers=[new Float64Array(count),new Float64Array(count)];let active=0,sequence=0;
  return Object.freeze({version:1,descriptors,bufferBytes:2*count*8,write(samples){
   check(Array.isArray(samples)&&samples.length===roster.length,'NATURA sample coverage');const next=1-active,buffer=buffers[next];
-  for(let i=0;i<roster.length;i++){const d=roster[i],s=samples[i];check(s?.id===d.id&&s.pose&&typeof s.pose==='object','NATURA sample identity');const angles=animalNodeRotations({...s.pose,id:d.agentId,species:d.species});let k=d.offset;for(const n of d.nodes){const q=angles[n];check(q.every(Number.isFinite),'NATURA pose finite');buffer.set(q,k);k+=3;}}
+  for(let i=0;i<roster.length;i++){const d=roster[i],s=samples[i];check(s?.id===d.id&&s.pose&&typeof s.pose==='object','NATURA sample identity');writeAnimalNodeRotations({...s.pose,id:d.agentId,species:d.species},buffer,d.offset);}
   active=next;return {version:1,sequence:++sequence,descriptors,buffer,ownership:'borrowed-double-buffer',physicalEvaluation:'not-performed'};
  }});
 }
