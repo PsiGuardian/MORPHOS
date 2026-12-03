@@ -1,3 +1,7 @@
+## 1.2.0-alpha.36 — MEMORIA (candidat expérimental)
+
+Lecture de configurations mécaniques distinguables, impulsions d’effort natives, rétention sans charge externe, réécriture, mesures énergétiques et observation des ruptures. Aucun bit stocké dans le corps matériel, lecteur matériel ou capacité informationnelle garantie.
+
 ## 1.2.0-alpha.35 — AUTOMATIS (candidat expérimental)
 
 Observation des configurations d’équilibre candidates, transitions structurelles natives, ruptures et seuils de phase, comparaison des conditions initiales et séquences conditionnelles COMPOSITIO avec reçus et rejeu. Aucun automatisme matériel autonome ni preuve générale de multistabilité inférés.

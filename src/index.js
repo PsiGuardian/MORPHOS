@@ -137,3 +137,5 @@ export * from './form/transmissio.js';
 export * from './form/regulatio.js';
 
 export * from './form/automatis.js';
+
+export * from './form/memoria.js';
