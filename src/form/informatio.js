@@ -70,7 +70,7 @@ export function compareInformationCouplings(provider,baseline,config,plan,altern
  const rows=alternatives.map(a=>{
   fields(a,['id','removeBarIndices']);id(a.id);check(Array.isArray(a.removeBarIndices)&&a.removeBarIndices.length<=16&&unique(a.removeBarIndices),'ablation scope');
   for(const k of a.removeBarIndices){integer(k,0,s.config.bars.length-1,'bar index');const b=s.config.bars[k];check(nodes.has(b.a)&&nodes.has(b.b),'only direct intersite bars');}
-  const cfg={...cp(s.config),bars:s.config.bars.filter((_,i)=>!a.removeBarIndices.includes(i)).map(cp)};
+  const cfg={...cp(s.config),bars:s.config.bars.filter((_,i)=>!a.removeBarIndices.includes(i)).map(b=>cp(b))};
   const start=new provider.HydrosStructure(cfg).snapshot();
   check(eq(start.state.x,s.state.x)&&eq(start.state.v,s.state.v)&&eq(start.state.loads,s.state.loads),'matched initial positions, velocities and loads');
   return {id:a.id,removedBarIndices:cp(a.removeBarIndices),result:trialInformationPropagation(provider,start,c,plan)};

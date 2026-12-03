@@ -5,3 +5,5 @@ Reuse MEMORIA's native STRUCTURE pulse/retention trial, extracting a shared sens
 State of the art: Raney et al., Stable propagation of mechanical signals in soft media using stored elastic energy, PNAS (2016), https://pubmed.ncbi.nlm.nih.gov/27519797/ ; Signal propagation in reversible digital mechanics, Materials Horizons (2025), https://doi.org/10.1039/D5MH00509D . These are conceptual precedents, not a claim of replicating their devices.
 
 Qualification correction: native test first reported a refused partial sandbox (MEMORIA passed). Two-second pulse replaced by two adjacent one-second pulses of identical force to respect native 0.8 step safety factor and 2048-substep ceiling. No tolerance changed; failure assertions now report native refusal and final metrics.
+
+Second qualification correction: coupled propagation assertions passed after pulse subdivision, but the ablation comparison raised a JavaScript TypeError because Array.map supplied an index as structuredClone's options parameter. Use explicit unary cloning in the comparison. No assertion removed.
