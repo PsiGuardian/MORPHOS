@@ -1,3 +1,7 @@
+## 1.2.0-alpha.30 — MACHINA (candidat expérimental)
+
+Graphe cinématique natif, degrés de liberté locaux, interfaces motrices, mesures articulaires et spatiales, contractions antagonistes financées, comparaison de programmes, décomposition des débits de travail, observation des dégradations et export rejouable. Aucune fonction de machine ou efficacité mécanique présumée.
+
 ## 1.2.0-alpha.29 — VEHICULUM (candidat expérimental)
 
 Configurations mobiles composées de supports et de charges solides natifs, articulations passives financées, interfaces de préhension et contacts aux limites fixes, suivi des rotations et déplacements, comparaison de programmes sur checkpoint commun et export rejouable. Aucune catégorie de véhicule, fonction de roulement ou efficacité présumée.
