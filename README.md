@@ -1,3 +1,7 @@
+## 1.2.0-alpha.35 — AUTOMATIS (candidat expérimental)
+
+Observation des configurations d’équilibre candidates, transitions structurelles natives, ruptures et seuils de phase, comparaison des conditions initiales et séquences conditionnelles COMPOSITIO avec reçus et rejeu. Aucun automatisme matériel autonome ni preuve générale de multistabilité inférés.
+
 ## 1.2.0-alpha.34 — REGULATIO (candidat expérimental)
 
 Régulation thermique passive et rétroactions expérimentales échantillonnées sur THERMOS, capteurs régionaux, commandes proportionnelles et hystérétiques bornées, comptes externes finis, perturbations communes, indicateurs transitoires et rejeu. Aucun régulateur matériel autonome ni stabilité asymptotique présumés.
