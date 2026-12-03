@@ -1,3 +1,7 @@
+## 1.2.0-alpha.31 — ENERGIA (candidat expérimental)
+
+Observation des lots de potentiel énergétique fini, interfaces source–acteur, conversion matérielle native, dépenses de manutention, activation mécanique et besoins vitaux, comparaison sur checkpoint commun et export rejouable. Aucun rendement thermodynamique, captage ambiant ou travail utile présumé.
+
 ## 1.2.0-alpha.30 — MACHINA (candidat expérimental)
 
 Graphe cinématique natif, degrés de liberté locaux, interfaces motrices, mesures articulaires et spatiales, contractions antagonistes financées, comparaison de programmes, décomposition des débits de travail, observation des dégradations et export rejouable. Aucune fonction de machine ou efficacité mécanique présumée.

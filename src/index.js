@@ -127,3 +127,5 @@ export * from './form/logistica.js';
 export * from './form/vehiculum.js';
 
 export * from './form/machina.js';
+
+export * from './form/energia.js';
