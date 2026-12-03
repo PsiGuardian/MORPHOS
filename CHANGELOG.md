@@ -1,3 +1,7 @@
+## 1.2.0-alpha.34 — REGULATIO (candidat expérimental)
+
+Régulation thermique passive et rétroactions expérimentales échantillonnées sur THERMOS, capteurs régionaux, commandes proportionnelles et hystérétiques bornées, comptes externes finis, perturbations communes, indicateurs transitoires et rejeu. Aucun régulateur matériel autonome ni stabilité asymptotique présumés.
+
 ## 1.2.0-alpha.33 — TRANSMISSIO (candidat expérimental)
 
 Réseaux conductifs natifs THERMOS, interfaces et gradients par face, réservoirs régionaux, bilans de transmission en domaine fermé, topologies alternatives et rejeu. Aucun flux intégré par face, attribution de provenance énergétique ou rendement utile inventé.

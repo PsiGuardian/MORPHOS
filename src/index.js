@@ -133,3 +133,5 @@ export * from './form/energia.js';
 export * from './form/conversio.js';
 
 export * from './form/transmissio.js';
+
+export * from './form/regulatio.js';

@@ -1,0 +1,24 @@
+name: REGULATIO native feedback candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 24c7daf2c91587b42968b9039d68f02aa7540aa4
+          path: hydros-reg
+          persist-credentials: false
+      - run: node --test tests/native-regulatio.test.js
+        env:
+          REQUIRE_REG: '1'
+          REG_HYDROS_ROOT: ${{ github.workspace }}/hydros-reg
