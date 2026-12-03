@@ -1,0 +1,27 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import {resolve} from 'node:path';
+import {describeConversionNetwork,runConversionExperiment,compareConversionNetworks,verifyConversionExperiment,exportConversionEvidence,RELEASE_VERSION} from '../src/index.js';
+test('CON native: actor-independent drag/heat exchange, phase storage and thermoelastic cycles',{skip:!process.env.CON_HYDROS_ROOT&&!process.env.REQUIRE_CON},async()=>{
+ assert.ok(process.env.CON_HYDROS_ROOT,'native provider path required');
+ const p=await import(pathToFileURL(resolve(process.env.CON_HYDROS_ROOT,'index.js')).href);
+ const {scenario}=await import(pathToFileURL(resolve(process.env.CON_HYDROS_ROOT,'examples/multiphysics-scenarios.js')).href);
+ const baseline=scenario({drag:2,conductance:1}),saved=structuredClone(baseline),stages=[{durationS:.2,options:{maxWindow:.05}},{durationS:.3,options:{maxWindow:.05}}];
+ const e={kind:'multiphysics',baseline,stages,residualToleranceJ:1e-7};
+ const desc=describeConversionNetwork(p,baseline);assert.equal(desc.observation.interfaces[0].gradientK,20);
+ const r=runConversionExperiment(p,e);
+ assert.equal(r.status,'completed-native-experiment');assert.equal(r.journal.length,2);assert.ok(r.metrics.dragHeatJ>0);assert.ok(r.metrics.solidToFluidHeatJ>0);assert.ok(r.final.interfaces[0].solidTemperatureK<320);
+ assert.ok(r.metrics.withinDeclaredTolerance);assert.equal(r.metrics.externalWorkAndHeatJ,0);assert.equal(r.metrics.usefulWorkJ,null);assert.deepEqual(r.initial.mass,r.final.mass);
+ assert.deepEqual(baseline,saved);assert.deepEqual(verifyConversionExperiment(p,e,r),r);
+ const bad=structuredClone(r);bad.metrics.dragHeatJ++;assert.throws(()=>verifyConversionExperiment(p,e,bad),/evidence mismatch/);
+ const base={fluid:baseline.fluid,thermal:baseline.thermal,structure:baseline.structure,links:baseline.links,viscosity:baseline.viscosity};
+ const comp=compareConversionNetworks(p,base,[{id:'coupled',coefficients:[{node:0,drag:2,conductance:1}]},{id:'isolated',coefficients:[{node:0,drag:0,conductance:0}]}],stages,1e-7);
+ assert.deepEqual(comp.rows[0].result,r);assert.equal(comp.rows[1].result.metrics.dragHeatJ,0);assert.equal(comp.rows[1].result.metrics.solidToFluidHeatJ,0);assert.equal(comp.selection,null);
+ const material={meltingK:200,boilingK:400,cpSolidJKgK:1000,cpLiquidJKgK:2000,cpVapourJKgK:1500,fusionJkg:100000,vaporizationJkg:500000};
+ const phase={kind:'phase-storage',initial:{massG:1000,enthalpyJ:200000,material},heatStepsJ:[50000,250000,450000,-750000],residualToleranceJ:1e-8};
+ const a=runConversionExperiment(p,phase);assert.equal(a.metrics.chargedJ,750000);assert.equal(a.metrics.dischargedJ,750000);assert.equal(a.metrics.netStoredJ,0);assert.equal(a.metrics.stateRestored,true);assert.equal(a.metrics.residualJ,0);assert.deepEqual(a.samples[1].fractions,[.5,.5,0]);assert.deepEqual(a.samples[3].fractions,[0,.5,.5]);
+ const refused=runConversionExperiment(p,{...phase,heatStepsJ:[50000,-1e6]});assert.equal(refused.status,'native-refused-partial-sandbox');assert.equal(refused.journal.length,1);assert.equal(refused.final.enthalpyJ,250000);
+ const initial={stiffness:100,expansion:.001,heatCapacity:10,referenceTemperature:300,extension:0,temperature:300};
+ const cycle={kind:'thermoelastic',initial,stages:[{heat:100},{extension:.005},{heat:-100*Math.exp(-.00005)},{extension:0}],residualToleranceJ:1e-8};
+ const b=runConversionExperiment(p,cycle);assert.equal(b.status,'completed-native-experiment');assert.equal(b.metrics.stateRestored,true);assert.ok(b.metrics.netPrescribedWorkOutputJ>0);assert.ok(b.metrics.withinDeclaredTolerance);assert.equal(b.metrics.usefulLoadWorkJ,null);assert.equal(b.metrics.efficiency,null);
+ assert.deepEqual(verifyConversionExperiment(p,cycle,b),b);assert.equal(exportConversionEvidence(p,cycle,b).commonWorldBinding,null);
+ assert.match(RELEASE_VERSION,/^1\.2\.0-alpha\.\d+$/);
+});

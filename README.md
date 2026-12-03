@@ -1,3 +1,7 @@
+## 1.2.0-alpha.32 — CONVERSIO (candidat expérimental)
+
+Expériences matérielles natives indépendantes des acteurs : gradients et échanges solide–fluide, dissipation mécanique thermalisee, stockage par changement de phase et cycles thermoélastiques prescrits. Bilans séparés, comparaison de coefficients sur snapshots communs et rejeu, aucune liaison énergétique implicite au monde commun.
+
 ## 1.2.0-alpha.31 — ENERGIA (candidat expérimental)
 
 Observation des lots de potentiel énergétique fini, interfaces source–acteur, conversion matérielle native, dépenses de manutention, activation mécanique et besoins vitaux, comparaison sur checkpoint commun et export rejouable. Aucun rendement thermodynamique, captage ambiant ou travail utile présumé.
