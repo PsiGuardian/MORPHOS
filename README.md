@@ -1,3 +1,7 @@
+## 1.2.0-alpha.29 — VEHICULUM (candidat expérimental)
+
+Configurations mobiles composées de supports et de charges solides natifs, articulations passives financées, interfaces de préhension et contacts aux limites fixes, suivi des rotations et déplacements, comparaison de programmes sur checkpoint commun et export rejouable. Aucune catégorie de véhicule, fonction de roulement ou efficacité présumée.
+
 ## 1.2.0-alpha.28 — LOGISTICA (candidat expérimental)
 
 Observation des charges solides natives, préhension multipoints financée, déplacement mécanique échantillonné, libération, suivi spatial des stocks corporels, coûts individuels, comparaison de programmes et chaînes isolées rejouables. Aucun véhicule, contenu de contenant, trajet continu ou décision autonome inféré.
