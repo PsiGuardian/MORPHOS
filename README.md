@@ -1,3 +1,7 @@
+## 1.2.0-alpha.33 — TRANSMISSIO (candidat expérimental)
+
+Réseaux conductifs natifs THERMOS, interfaces et gradients par face, réservoirs régionaux, bilans de transmission en domaine fermé, topologies alternatives et rejeu. Aucun flux intégré par face, attribution de provenance énergétique ou rendement utile inventé.
+
 ## 1.2.0-alpha.32 — CONVERSIO (candidat expérimental)
 
 Expériences matérielles natives indépendantes des acteurs : gradients et échanges solide–fluide, dissipation mécanique thermalisee, stockage par changement de phase et cycles thermoélastiques prescrits. Bilans séparés, comparaison de coefficients sur snapshots communs et rejeu, aucune liaison énergétique implicite au monde commun.

@@ -1,0 +1,32 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {pathToFileURL} from 'node:url';import {resolve} from 'node:path';
+import {describeTransmissionNetwork,trialTransmission,compareTransmissionTopologies,verifyTransmission,exportTransmissionEvidence,RELEASE_VERSION} from '../src/index.js';
+test('TRN native: closed conductive source-relay-load, blocked and bypass topologies, exact replay',{skip:!process.env.TRN_HYDROS_ROOT&&!process.env.REQUIRE_TRN},async()=>{
+ assert.ok(process.env.TRN_HYDROS_ROOT,'native provider path required');
+ const p=await import(pathToFileURL(resolve(process.env.TRN_HYDROS_ROOT,'index.js')).href);
+ const cells=Array.from({length:12},(_,i)=>i),conductivity=cells.map(()=>1),temperature=cells.map(i=>i%6<2?320:280);
+ const w=new p.HydrosThermos({nx:6,ny:2,lengthX:6,lengthY:2,depth:1,density:1,heatCapacity:10,conductivity,temperature,boundary:'insulated'});
+ const baseline=w.snapshot(),saved=structuredClone(baseline);
+ const config={regions:[{id:'source',cells:[0,1,6,7]},{id:'relay',cells:[2,3,8,9]},{id:'load',cells:[4,5,10,11]}],sourceRegionIds:['source'],loadRegionIds:['load']};
+ const plan={id:'forward',stages:[{durationS:1,maxDt:.05,maxSubsteps:128},{durationS:1,maxDt:.05,maxSubsteps:128}],goal:{minLoadGainJ:1e-6},residualToleranceJ:1e-7};
+ const d=describeTransmissionNetwork(p,baseline,config).observation;
+ assert.equal(d.graph.edges.length,16);assert.equal(d.graph.components.length,1);assert.equal(d.graph.reachability[0].connected,true);
+ assert.equal(d.regions[0].capacityJK,40);assert.equal(d.regions[0].netInstantaneousInflowW,-80);assert.equal(d.regions[2].netInstantaneousInflowW,0);
+ const r=trialTransmission(p,baseline,config,plan);assert.equal(r.status,'goal-met-in-sandbox');assert.ok(r.metrics.sourceNetReleaseJ>0);assert.ok(r.metrics.intermediateNetGainJ>0);assert.ok(r.metrics.loadNetGainJ>1e-6);
+ assert.ok(Math.abs(r.metrics.sourceNetReleaseJ-r.metrics.intermediateNetGainJ-r.metrics.loadNetGainJ)<1e-7);assert.ok(r.metrics.withinDeclaredTolerance);assert.ok(r.metrics.entropyChangeJK>0);assert.equal(r.metrics.transmissionEfficiency,null);
+ assert.equal(r.final.energy.sourceHeat,0);assert.equal(r.final.energy.recoveredHeat,0);assert.equal(r.final.massKg,12);
+ const cut=conductivity.map((k,i)=>i%6===3?0:k),bypass=conductivity.map((k,i)=>i===3?0:k);
+ const comp=compareTransmissionTopologies(p,baseline,config,plan,[{id:'full',conductivity},{id:'cut',conductivity:cut},{id:'bypass',conductivity:bypass}]);
+ assert.deepEqual(comp.rows[0].result,r);assert.equal(comp.rows[1].result.status,'goal-unmet');assert.equal(comp.rows[1].result.metrics.loadNetGainJ,0);assert.equal(comp.rows[1].result.initial.graph.reachability[0].connected,false);
+ assert.equal(comp.rows[2].result.status,'goal-met-in-sandbox');assert.equal(comp.rows[2].result.initial.graph.reachability[0].connected,true);assert.ok(comp.rows[2].result.metrics.loadNetGainJ<r.metrics.loadNetGainJ);assert.equal(comp.selection,null);
+ // A region label shared by disconnected cells cannot create artificial graph reachability.
+ const disconnected=describeTransmissionNetwork(p,new p.HydrosThermos({...baseline.config,conductivity:cut}).snapshot(),config).observation;
+ assert.equal(disconnected.graph.reachability[0].connected,false);
+ const fail=trialTransmission(p,baseline,config,{...plan,stages:[plan.stages[0],{durationS:1,maxDt:.01,maxSubsteps:1}]});
+ assert.equal(fail.status,'native-refused-partial-sandbox');assert.equal(fail.journal.length,1);assert.equal(fail.final.timeS,1);
+ assert.deepEqual(verifyTransmission(p,baseline,config,plan,r),r);
+ const bad=structuredClone(r);bad.metrics.loadNetGainJ++;assert.throws(()=>verifyTransmission(p,baseline,config,plan,bad),/evidence mismatch/);
+ const overlapping=structuredClone(config);overlapping.regions[1].cells.push(0);assert.throws(()=>describeTransmissionNetwork(p,baseline,overlapping),/disjoint partition/);
+ const powered=new p.HydrosThermos({...baseline.config,power:1});assert.throws(()=>describeTransmissionNetwork(p,powered.snapshot(),config),/closed stationary/);
+ assert.equal(exportTransmissionEvidence(p,baseline,config,plan,r).commonWorldBinding,null);
+ assert.deepEqual(baseline,saved);assert.deepEqual(w.snapshot(),saved);assert.match(RELEASE_VERSION,/^1\.2\.0-alpha\.\d+$/);
+});
