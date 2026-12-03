@@ -1,3 +1,7 @@
+## 1.2.0-alpha.27 — INFRASTRUCTURA (candidat expérimental)
+
+Interfaces distributives génériques, dépendances structurelles explicites, réseaux orientés par constituant et phase, objectifs locaux de stock, comparaison de programmes de transferts natifs et historique des interruptions et rétablissements. Aucun débit physique, conduit, fonction ou demande biologique inféré.
+
 ## 1.2.0-alpha.26 — TERRITORIUM (candidat expérimental)
 
 Registre de zones spatiales disjointes dans un monde commun, réseaux de circulation anatomiques candidats et connexions natives distinctes, distribution des stocks et postes explicitement associés, suivi des extensions, détachements et transferts matériels, comparaison et rejeu des états territoriaux isolés. Aucune propriété territoriale, population maximale ou fonction prédéfinie.

@@ -1,0 +1,24 @@
+name: INFRASTRUCTURA native service candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: da7a0cf6837838c837144d2816601307be9c53fb
+          path: hydros-inf
+          persist-credentials: false
+      - run: node --test tests/native-infrastructura.test.js
+        env:
+          REQUIRE_INF: '1'
+          INF_HYDROS_ROOT: ${{ github.workspace }}/hydros-inf
