@@ -1,3 +1,7 @@
+## 1.2.0-alpha.26 — TERRITORIUM (candidat expérimental)
+
+Registre de zones spatiales disjointes dans un monde commun, réseaux de circulation anatomiques candidats et connexions natives distinctes, distribution des stocks et postes explicitement associés, suivi des extensions, détachements et transferts matériels, comparaison et rejeu des états territoriaux isolés. Aucune propriété territoriale, population maximale ou fonction prédéfinie.
+
 ## 1.2.0-alpha.25 — HABITABILITAS (candidat expérimental)
 
 Correspondance anatomique conservatrice avec les passages tridimensionnels, chemins géométriques bornés, espaces intérieurs discrets, projection des capacités de stocks natives, expériences isolées d’écoulement et de changement de phase, bilan thermique natif et export de preuves. Aucune habitabilité, navigation ou thermodynamique de pièce inférée.

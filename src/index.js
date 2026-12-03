@@ -117,3 +117,5 @@ export * from './anatomy/officina.js';
 export * from './form/architectura.js';
 
 export * from './form/habitabilitas.js';
+
+export * from './form/territorium.js';
