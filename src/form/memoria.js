@@ -16,10 +16,19 @@ function restore(p,s){
  check(zero(s.config.gravity)&&s.state.loads.every(zero)&&s.config.nodes.every(n=>zero(n.load)),'unloaded zero-gravity reference required');
  return w;
 }
+// Shared projection for a validated sensor specification and a native memory sample.
+// Global free-node rest and intactness remain conservative requirements.
+export function projectMaterialMemorySample(sample,c){
+ const coordinateM=dot(sample.positionsM[c.nodeIndex],c.axisXYZ);
+ const regionId=c.regions.find(x=>coordinateM>=x.minM&&coordinateM<=x.maxM)?.id??null;
+ const nearRest=sample.maxFreeForceN<=c.forceToleranceN&&sample.maxFreeSpeedMps<=c.speedToleranceMps;
+ const readable=sample.unloaded&&sample.intact&&nearRest&&regionId!==null;
+ return {coordinateM,regionId,readSymbol:readable?regionId:null,readable,nearRest};
+}
 function observation(p,s,c){
  const d=describeAutomaticStructure(p,s,c),r=d.observation,unloaded=s.state.loads.every(zero),intact=r.bars.every(b=>!b.broken);
- const readable=unloaded&&intact&&r.nearRest&&r.regionId!==null;
- return {revision:r.steps,timeS:r.timeS,massKg:r.massKg,coordinateM:r.coordinateM,regionId:r.regionId,readSymbol:readable?r.regionId:null,readable,unloaded,intact,nearRest:r.nearRest,maxFreeForceN:r.maxFreeForceN,maxFreeSpeedMps:r.maxFreeSpeedMps,positionsM:r.positionsM,velocitiesMps:r.velocitiesMps,bars:r.bars,energy:r.energy,physicalReadoutDevice:null};
+ const sample={revision:r.steps,timeS:r.timeS,massKg:r.massKg,unloaded,intact,maxFreeForceN:r.maxFreeForceN,maxFreeSpeedMps:r.maxFreeSpeedMps,positionsM:r.positionsM,velocitiesMps:r.velocitiesMps,bars:r.bars,energy:r.energy,physicalReadoutDevice:null};
+ return {...sample,...projectMaterialMemorySample(sample,c)};
 }
 export function readMaterialMemory(provider,baseline,configuration){
  restore(provider,baseline);return {version:1,contract:'MEM-C39-read',observation:observation(provider,baseline,configuration),readoutWorkJ:null,commonWorldBinding:null};

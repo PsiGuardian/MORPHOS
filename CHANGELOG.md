@@ -1,3 +1,7 @@
+## 1.2.0-alpha.37 — INFORMATIO (candidat expérimental)
+
+Lecture multisite des configurations MEMORIA, propagation mécanique d’état, témoins découplés, rétention, délais échantillonnés et coûts natifs. Aucun bit transmis par logiciel, porte logique prédéfinie ou calcul universel présumé.
+
 ## 1.2.0-alpha.36 — MEMORIA (candidat expérimental)
 
 Lecture de configurations mécaniques distinguables, impulsions d’effort natives, rétention sans charge externe, réécriture, mesures énergétiques et observation des ruptures. Aucun bit stocké dans le corps matériel, lecteur matériel ou capacité informationnelle garantie.
