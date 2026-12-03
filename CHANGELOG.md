@@ -1,3 +1,7 @@
+## 1.2.0-alpha.28 — LOGISTICA (candidat expérimental)
+
+Observation des charges solides natives, préhension multipoints financée, déplacement mécanique échantillonné, libération, suivi spatial des stocks corporels, coûts individuels, comparaison de programmes et chaînes isolées rejouables. Aucun véhicule, contenu de contenant, trajet continu ou décision autonome inféré.
+
 ## 1.2.0-alpha.27 — INFRASTRUCTURA (candidat expérimental)
 
 Interfaces distributives génériques, dépendances structurelles explicites, réseaux orientés par constituant et phase, objectifs locaux de stock, comparaison de programmes de transferts natifs et historique des interruptions et rétablissements. Aucun débit physique, conduit, fonction ou demande biologique inféré.
