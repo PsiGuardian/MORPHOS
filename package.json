@@ -11,7 +11,8 @@
     "./worker/node": "./adapters/worker/node.js",
     "./worker/browser": "./adapters/worker/browser.js",
     "./worker/transport": "./adapters/worker/transport.js",
-    "./coupling": "./adapters/coupling/human-identity.js"
+    "./coupling": "./adapters/coupling/human-identity.js",
+    "./plugin": "./plugin.js"
   },
   "scripts": {
     "test": "node --test",
@@ -21,7 +22,8 @@
     "benchmark:imago": "node examples/imago/benchmark.js",
     "benchmark:form": "node examples/form/benchmark.js",
     "benchmark:fabrica": "node examples/fabrica/benchmark.js",
-    "benchmark:sdk": "node examples/sdk/benchmark.js"
+    "benchmark:sdk": "node examples/sdk/benchmark.js",
+    "test:plugin": "node --test tests/vendor-plugin.test.js"
   },
   "license": "MIT"
 }
