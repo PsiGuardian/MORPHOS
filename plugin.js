@@ -1,0 +1,316 @@
+// Selective vendor ABI v1. Metadata only until a capability is requested.
+// This entry point never starts a world, worker, scheduler or render loop.
+const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Object.values(value))deepFreeze(v);Object.freeze(value);}return value;};
+export const manifest=deepFreeze({
+  "abi": 1,
+  "framework": "MORPHOS",
+  "frameworkVersion": "1.2.0-alpha.37",
+  "sourceBase": "2c4a2d4f2501d99469e77e7ecea0d262f6f653a6",
+  "modules": [
+    "adapters/coupling/human-identity.js",
+    "adapters/worker/browser.js",
+    "adapters/worker/node.js",
+    "adapters/worker/transport.js",
+    "src/anatomy/adaptatio.js",
+    "src/anatomy/anatomia.js",
+    "src/anatomy/angiogenesis.js",
+    "src/anatomy/animal-poses.js",
+    "src/anatomy/attachment.js",
+    "src/anatomy/circulation.js",
+    "src/anatomy/compartimenta.js",
+    "src/anatomy/consortium.js",
+    "src/anatomy/continuitas.js",
+    "src/anatomy/contractile.js",
+    "src/anatomy/coordinated-pose.js",
+    "src/anatomy/corpus.js",
+    "src/anatomy/divergentia.js",
+    "src/anatomy/gestus.js",
+    "src/anatomy/graph-validation.js",
+    "src/anatomy/hereditas.js",
+    "src/anatomy/homeostasis.js",
+    "src/anatomy/identitas.js",
+    "src/anatomy/instrumentum.js",
+    "src/anatomy/interiora.js",
+    "src/anatomy/inventio.js",
+    "src/anatomy/kinesis.js",
+    "src/anatomy/manus.js",
+    "src/anatomy/metamorphosis.js",
+    "src/anatomy/mimesis.js",
+    "src/anatomy/morphogenesis-search.js",
+    "src/anatomy/morphogenesis.js",
+    "src/anatomy/natura-morphology.js",
+    "src/anatomy/natura.js",
+    "src/anatomy/officina.js",
+    "src/anatomy/ontogenesis.js",
+    "src/anatomy/perfusio.js",
+    "src/anatomy/physiognomia.js",
+    "src/anatomy/plasticitas.js",
+    "src/anatomy/radiatio.js",
+    "src/anatomy/regeneratio.js",
+    "src/anatomy/renovatio.js",
+    "src/anatomy/selectio.js",
+    "src/anatomy/spatial-ik.js",
+    "src/anatomy/speciatio.js",
+    "src/anatomy/symbiosis.js",
+    "src/anatomy/techne.js",
+    "src/anatomy/textura.js",
+    "src/anatomy/vascularia.js",
+    "src/anatomy/vestis-clearance.js",
+    "src/anatomy/vestis-correction.js",
+    "src/anatomy/vestis-native.js",
+    "src/anatomy/vestis-textile.js",
+    "src/anatomy/vestis-triangles.js",
+    "src/anatomy/vestis.js",
+    "src/anatomy/visual-atlas.js",
+    "src/core/math.js",
+    "src/core/validation.js",
+    "src/fabrica/client.js",
+    "src/form/architectura.js",
+    "src/form/automatis.js",
+    "src/form/compositio.js",
+    "src/form/conversio.js",
+    "src/form/convex-cells.js",
+    "src/form/energia.js",
+    "src/form/fabricatio.js",
+    "src/form/habitabilitas.js",
+    "src/form/informatio.js",
+    "src/form/infrastructura.js",
+    "src/form/logistica.js",
+    "src/form/machina.js",
+    "src/form/material-form.js",
+    "src/form/memoria.js",
+    "src/form/native-structure.js",
+    "src/form/operations.js",
+    "src/form/regulatio.js",
+    "src/form/structure-scene.js",
+    "src/form/structure.js",
+    "src/form/territorium.js",
+    "src/form/transmissio.js",
+    "src/form/vehiculum.js",
+    "src/geometry/compiler.js",
+    "src/materials/composite.js",
+    "src/materials/registry.js",
+    "src/projection/biological-events.js",
+    "src/projection/cache.js",
+    "src/projection/convergence-observation.js",
+    "src/projection/convergence.js",
+    "src/projection/human-population.js",
+    "src/projection/imago.js",
+    "src/projection/imago3d-packed.js",
+    "src/projection/imago3d.js",
+    "src/projection/mechanical-anatomy.js",
+    "src/projection/observatorium.js",
+    "src/projection/physical-observation.js",
+    "src/projection/raster.js",
+    "src/projection/representation-v1.js",
+    "src/projection/scheduler.js",
+    "src/projection/subjective-form.js",
+    "src/release.js",
+    "src/sdk/session.js"
+  ],
+  "vendorFiles": [
+    "LICENSE",
+    "plugin.js",
+    "src/anatomy/kinesis.js",
+    "src/anatomy/morphogenesis.js",
+    "src/anatomy/spatial-ik.js",
+    "src/core/math.js",
+    "src/core/validation.js"
+  ],
+  "capabilities": [
+    {
+      "id": "core.math.add",
+      "module": "src/core/math.js",
+      "symbol": "add",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.sub",
+      "module": "src/core/math.js",
+      "symbol": "sub",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.mul",
+      "module": "src/core/math.js",
+      "symbol": "mul",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.dot",
+      "module": "src/core/math.js",
+      "symbol": "dot",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.cross",
+      "module": "src/core/math.js",
+      "symbol": "cross",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.norm",
+      "module": "src/core/math.js",
+      "symbol": "norm",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.unit",
+      "module": "src/core/math.js",
+      "symbol": "unit",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.identity",
+      "module": "src/core/math.js",
+      "symbol": "identity",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.quaternion",
+      "module": "src/core/math.js",
+      "symbol": "quaternion",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.matrix",
+      "module": "src/core/math.js",
+      "symbol": "matrix",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.mm",
+      "module": "src/core/math.js",
+      "symbol": "mm",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.point",
+      "module": "src/core/math.js",
+      "symbol": "point",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.det",
+      "module": "src/core/math.js",
+      "symbol": "det",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.rigidInverse",
+      "module": "src/core/math.js",
+      "symbol": "rigidInverse",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "core.math.transform",
+      "module": "src/core/math.js",
+      "symbol": "transform",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "anatomy.spatial-ik.solveTwoBoneSpatial",
+      "module": "src/anatomy/spatial-ik.js",
+      "symbol": "solveTwoBoneSpatial",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/anatomy/kinesis.js",
+        "src/anatomy/morphogenesis.js"
+      ]
+    },
+    {
+      "id": "anatomy.spatial-ik.humanSpatialPose",
+      "module": "src/anatomy/spatial-ik.js",
+      "symbol": "humanSpatialPose",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/anatomy/kinesis.js",
+        "src/anatomy/morphogenesis.js"
+      ]
+    },
+    {
+      "id": "anatomy.morphogenesis.humanMorphology",
+      "module": "src/anatomy/morphogenesis.js",
+      "symbol": "humanMorphology",
+      "kind": "geometry",
+      "dependencies": []
+    },
+    {
+      "id": "anatomy.morphogenesis.humanoidPose",
+      "module": "src/anatomy/morphogenesis.js",
+      "symbol": "humanoidPose",
+      "kind": "geometry",
+      "dependencies": []
+    }
+  ]
+});
+const loaders=Object.freeze({
+  "src/core/math.js":()=>import("./src/core/math.js"),
+  "src/anatomy/spatial-ik.js":()=>import("./src/anatomy/spatial-ik.js"),
+  "src/anatomy/morphogenesis.js":()=>import("./src/anatomy/morphogenesis.js")
+});
+const modules=new Map();
+const capabilities=new Map(manifest.capabilities.map(row=>[row.id,row]));
+export function listCapabilities(){return manifest.capabilities;}
+export function listModules(){return manifest.modules;}
+export async function loadCapability(id){
+  const row=capabilities.get(id);
+  if(!row)throw new RangeError('Unqualified capability: '+id);
+  if(!modules.has(row.module)){
+    const pending=loaders[row.module]();
+    modules.set(row.module,pending);
+    pending.catch(()=>{if(modules.get(row.module)===pending)modules.delete(row.module);});
+  }
+  const value=(await modules.get(row.module))[row.symbol];
+  if(typeof value!=='function')throw new TypeError('Invalid callable export: '+id);
+  return value;
+}
