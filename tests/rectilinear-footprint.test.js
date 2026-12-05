@@ -20,3 +20,10 @@ test('split travel at arbitrary intermediate centers: per-cell integral additive
 test('translation with grid origin, bounded candidate work, selective capability',async()=>{
  const b={...base,startM:-.25,endM:3.75,lateralM:.12,lengthM:.31,widthM:.25,grid:{...base.grid,cellLengthM:.12,cellWidthM:.17}},a=project(b),shift=800000,r=project({...b,startM:b.startM+shift,endM:b.endM+shift,lateralM:b.lateralM-shift,grid:{...b.grid,originLongM:shift,originCrossM:-shift}});const other=map(r);for(const c of a.contacts)near(c.areaDistanceM3,other.get(`${c.i}:${c.j}`),1e-8);assert.equal(a.candidates,r.candidates);assert.throws(()=>project({...base,endM:10000}),/budget/);assert.throws(()=>project({...base,maxCells:1}),/budget/);assert.throws(()=>project({...base,endM:.5}),/positive travel/);assert.throws(()=>project({...base,widthM:NaN}),/dimensions/);assert.equal(await loadCapability('geometry.projectRectilinearFootprint'),project);
 });
+test('stationary footprint: exact boundary, negative grid and area conservation',async()=>{
+ const {sampleRectilinearFootprint:sample}=await import('../src/geometry/rectilinear-footprint.js');
+ const grid={originLongM:0,originCrossM:0,cellLengthM:1,cellWidthM:1};const a=sample({centerM:.5,lateralM:.5,lengthM:1,widthM:1,grid});assert.deepEqual(a.cells,[{i:0,j:0,areaM2:1}]);
+ const b=sample({centerM:0,lateralM:0,lengthM:1,widthM:1,grid});assert.equal(b.cells.length,4);for(const c of b.cells)near(c.areaM2,.25);near(b.areaResidualM2,0);
+ for(const centerM of [-3.35,-.18,.19,4.2]){const r=sample({centerM,lateralM:-.26,lengthM:.31,widthM:.2,grid:{...grid,cellLengthM:.17,cellWidthM:.19}});near(r.areaResidualM2,0);assert.ok(r.cells.length<=r.candidates);}
+ assert.throws(()=>sample({centerM:0,lateralM:0,lengthM:10,widthM:10,grid,maxCells:1}),/budget/);assert.equal(await loadCapability('geometry.sampleRectilinearFootprint'),sample);
+});

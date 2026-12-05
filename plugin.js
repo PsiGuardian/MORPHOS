@@ -125,6 +125,7 @@ export const manifest=deepFreeze({
   ],
   "capabilities": [
     {"id":"geometry.projectRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"projectRectilinearFootprint","kind":"query","dependencies":[]},
+    {"id":"geometry.sampleRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"sampleRectilinearFootprint","kind":"query","dependencies":[]},
     {"id": "geometry.designPlanarAlignment", "module": "src/geometry/planar-alignment.js", "symbol": "designPlanarAlignment", "kind": "query", "dependencies": ["src/core/math.js", "src/core/validation.js"]},
     {"id": "geometry.samplePlanarAlignment", "module": "src/geometry/planar-alignment.js", "symbol": "samplePlanarAlignment", "kind": "query", "dependencies": ["src/core/math.js", "src/core/validation.js"]},
     {
