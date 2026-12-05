@@ -88,6 +88,7 @@ export const manifest=deepFreeze({
     "src/form/transmissio.js",
     "src/form/vehiculum.js",
     "src/geometry/compiler.js",
+    "src/geometry/rectilinear-footprint.js",
     "src/geometry/planar-alignment.js",
     "src/geometry/terrain-strip.js",
     "src/materials/composite.js",
@@ -118,10 +119,12 @@ export const manifest=deepFreeze({
     "src/anatomy/spatial-ik.js",
     "src/core/math.js",
     "src/core/validation.js",
+    "src/geometry/rectilinear-footprint.js",
     "src/geometry/planar-alignment.js",
     "src/geometry/terrain-strip.js"
   ],
   "capabilities": [
+    {"id":"geometry.projectRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"projectRectilinearFootprint","kind":"query","dependencies":[]},
     {"id": "geometry.designPlanarAlignment", "module": "src/geometry/planar-alignment.js", "symbol": "designPlanarAlignment", "kind": "query", "dependencies": ["src/core/math.js", "src/core/validation.js"]},
     {"id": "geometry.samplePlanarAlignment", "module": "src/geometry/planar-alignment.js", "symbol": "samplePlanarAlignment", "kind": "query", "dependencies": ["src/core/math.js", "src/core/validation.js"]},
     {
@@ -307,6 +310,7 @@ export const manifest=deepFreeze({
   ]
 });
 const loaders=Object.freeze({
+  "src/geometry/rectilinear-footprint.js":()=>import("./src/geometry/rectilinear-footprint.js"),
   "src/geometry/planar-alignment.js":()=>import("./src/geometry/planar-alignment.js"),
   "src/geometry/terrain-strip.js":()=>import("./src/geometry/terrain-strip.js"),
   "src/core/math.js":()=>import("./src/core/math.js"),

@@ -141,3 +141,5 @@ export * from './form/automatis.js';
 export * from './form/memoria.js';
 
 export * from './form/informatio.js';
+
+export * from './geometry/rectilinear-footprint.js';
