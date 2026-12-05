@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {designTerrainStrip} from '../src/geometry/terrain-strip.js';
+import {designPlanarAlignment,samplePlanarAlignment} from '../src/geometry/planar-alignment.js';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+function fixture(radiusM=8,grade=1){const alignment=designPlanarAlignment({points:[[0,0],[20,0],[20,20]],radiusM}),frames=samplePlanarAlignment(alignment,.5),offsets=[-12,-2,2,12];return {frames,stations:frames.map(f=>f.stationM),offsets,terrain:frames.map(()=>offsets.map(()=>0)),grade:frames.map(()=>grade),leftEdgeIndex:1,rightEdgeIndex:2,cutSlope:1,fillSlope:.5};}
+test('straight and arc junction share rows; exact road edge and outward winding',()=>{const q=fixture(),r=designTerrainStrip(q);assert.ok(r.accepted);assert.equal(r.positions.length/3,4*q.frames.length);assert.equal(r.indices.length/3,6*(q.frames.length-1));for(let i=0;i<q.frames.length;i++){const f=q.frames[i],p=r.positions.slice(12*i+3,12*i+6);near(p[0],f.point[0]+2*f.tangent[1]);near(p[2],f.point[1]-2*f.tangent[0]);near(p[1],1);}for(let i=0;i<r.indices.length;i+=3){const [a,b,c]=r.indices.slice(i,i+3).map(k=>r.positions.slice(3*k,3*k+3));assert.ok((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])>0);}});
+test('an inner talus extending past the curvature centre refuses folded mesh',()=>{const r=designTerrainStrip(fixture(5,2));assert.equal(r.accepted,false);assert.equal(r.reason,'folded-section');assert.ok(r.foldedTriangles>0);assert.equal(r.positions,undefined);});
+test('incorrect frame station or tangent is rejected; flat edge weld preserved',()=>{const q=fixture(8,0);assert.throws(()=>designTerrainStrip({...q,frames:q.frames.map(f=>({...f,tangent:[0,0]}))}),/frames/);const r=designTerrainStrip(q);assert.ok(r.accepted);assert.equal(r.positions.length/3,2*q.frames.length);});
