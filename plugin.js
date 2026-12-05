@@ -88,6 +88,7 @@ export const manifest=deepFreeze({
     "src/form/transmissio.js",
     "src/form/vehiculum.js",
     "src/geometry/compiler.js",
+    "src/geometry/terrain-strip.js",
     "src/materials/composite.js",
     "src/materials/registry.js",
     "src/projection/biological-events.js",
@@ -115,9 +116,17 @@ export const manifest=deepFreeze({
     "src/anatomy/morphogenesis.js",
     "src/anatomy/spatial-ik.js",
     "src/core/math.js",
-    "src/core/validation.js"
+    "src/core/validation.js",
+    "src/geometry/terrain-strip.js"
   ],
   "capabilities": [
+    {
+      "id": "geometry.designTerrainStrip",
+      "module": "src/geometry/terrain-strip.js",
+      "symbol": "designTerrainStrip",
+      "kind": "query",
+      "dependencies": []
+    },
     {
       "id": "core.math.add",
       "module": "src/core/math.js",
@@ -294,6 +303,7 @@ export const manifest=deepFreeze({
   ]
 });
 const loaders=Object.freeze({
+  "src/geometry/terrain-strip.js":()=>import("./src/geometry/terrain-strip.js"),
   "src/core/math.js":()=>import("./src/core/math.js"),
   "src/anatomy/spatial-ik.js":()=>import("./src/anatomy/spatial-ik.js"),
   "src/anatomy/morphogenesis.js":()=>import("./src/anatomy/morphogenesis.js")
