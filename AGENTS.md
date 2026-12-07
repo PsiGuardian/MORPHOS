@@ -55,3 +55,30 @@ ZETA 1.17.0, HYDROS 1.0.13, MORPHOS 1.1.7, COUPLING 0.2.29, ARKHÉ 0.0.38. Profi
 
 ## Direction du 2 décembre 2026 — IDENTITAS
 Priorité #2 ; conserver ANATOMIA et AETAS #1. Voir ROADMAP.md, Cycle II. Les données natives ZETA/HYDROS transitent via COUPLING ; aucune hérédité ou acquisition inventée. Variations visuelles explicitement non biologiques. Aucun sprite humain dans ARKHÉ, même à distance ; les APIs génériques restent disponibles pour d'autres clients. Contrats renderer-neutral. Publication progressive directement sur main, sans nouvelle branche ni force push. Les anciennes indications de branche/PR sont supplantées par cette décision du responsable.
+
+## FUNDAMENTA — protocole permanent de recherche
+
+Les cinq maîtres mots sont **ANGLE — ÉNERGIE — SYMÉTRIE — PERTE — TEMPS**.
+Au début de chaque conversation, reprise de chantier ou tentative, relire ces
+fondements et les travaux précédents. Classer chaque concept, observation,
+grandeur, hypothèse, équation, algorithme, action, résultat et décision sous un
+ou plusieurs maîtres mots, en justifiant les liens pertinents. Appliquer la
+classification aussi aux expériences infructueuses et aux optimisations.
+- ANGLE : géométrie, direction, orientation, relations et configurations.
+- ÉNERGIE : ressources, travail, transformations et budgets explicitement définis.
+- SYMÉTRIE : invariants, équivalences, asymétries, ruptures et contraintes.
+- PERTE : dissipation, transfert hors du périmètre, information perdue, erreurs et coûts.
+- TEMPS : ordre causal, durée, évolution, fréquences et échéances.
+
+Cette grille est méthodologique, non une réduction démontrée de toutes les lois.
+Ne pas forcer une classification, confondre analogie et grandeur physique, ni
+assimiler coût informatique et dissipation physique. Signaler les inconnues.
+Pour chaque expérience, consigner dans le registre existant : identifiant stable,
+objectif, maîtres mots et justification, hypothèse, état initial et contraintes,
+action, prédiction, observation (ou absence de mesure), écart, explication
+démontrée ou hypothétique, connaissance acquise, décision et suite. Conserver les
+résultats négatifs, distinguer preuves, mesures et hypothèses, rechercher et
+réutiliser les mécanismes existants. Respecter l'autorité native du framework ;
+aucune nouvelle dépendance ou double autorité ne découle de FUNDAMENTA.
+
+Application MORPHOS : classer géométrie, topologie, anatomie, invariances, approximations de représentation et croissance. Les coûts physiques et leur validation restent sous l'autorité HYDROS ; une symétrie visuelle n'est pas une loi physique.
