@@ -121,14 +121,69 @@ export function buildExactBoundary(handles,previous=null,{reference=false}={}){
  boundaries.set(result,{handles:map,neighbors,fragments,records,revision,mesh});return result;
 }
 // Direct rational -> binary32, rounding ties to even, as in ORIGO TRANSMISSIO.
-function binary32(q){if(q.n===0n)return 0;const n=abs(q.n),d=q.d;let e=n.toString(2).length-d.toString(2).length;if((e>=0?n<d<<BigInt(e):n<<BigInt(-e)<d))e--;check(e<=127,'Float32 overflow');const step=Math.max(-149,e-23),a=step<0?n<<BigInt(-step):n,b=step>0?d<<BigInt(step):d;let m=a/b;const rem=a%b;if(2n*rem>b||2n*rem===b&&m%2n!==0n)m++;const x=Number(m)*2**step*(q.n<0n?-1:1);check(Number.isFinite(Math.fround(x)),'Float32 overflow');return Math.fround(x);}
+function binaryRound(q,bits){const label='Float'+bits,limit=bits===32?127:1023,fraction=bits===32?23:52,minimum=bits===32?-149:-1074;if(q.n===0n)return 0;const n=abs(q.n),d=q.d;let e=n.toString(2).length-d.toString(2).length;if((e>=0?n<d<<BigInt(e):n<<BigInt(-e)<d))e--;check(e<=limit,label+' overflow');const step=Math.max(minimum,e-fraction),a=step<0?n<<BigInt(-step):n,b=step>0?d<<BigInt(step):d;let m=a/b;const rem=a%b;if(2n*rem>b||2n*rem===b&&m%2n!==0n)m++;const x=Number(m)*2**step*(q.n<0n?-1:1);const rounded=bits===32?Math.fround(x):x;check(Number.isFinite(rounded),label+' overflow');return rounded;}
 function parseVertex(k){const q=k.split(',').map(BigInt);return {n:q.slice(0,3),d:q[3]};}
-export function projectExactBoundary(boundary,{origin=[0,0,0],maxErrorM}={}){
- const state=boundaries.get(boundary);check(state&&Array.isArray(origin)&&origin.length===3&&origin.every(Number.isFinite)&&Number.isFinite(maxErrorM)&&maxErrorM>=0,'boundary and projection budget required');
+function projectFaces(faces,{origin=[0,0,0],maxErrorM}={},bits=32){
+ const label='Float'+bits;check(Array.isArray(origin)&&origin.length===3&&origin.every(Number.isFinite)&&Number.isFinite(maxErrorM)&&maxErrorM>=0,'boundary and projection budget required');
  const o=origin.map(binary),limit=binary(maxErrorM),positions=[],indices=[],keys=[],lookup=new Map(),rounded=new Set(),exact=[],converted=[],triangleSources=[];let error=rational(0n);
- function put(k){if(lookup.has(k))return lookup.get(k);const v=parseVertex(k),qs=v.n.map((n,i)=>minus(rational(n,v.d),o[i])),xyz=qs.map(binary32);for(let i=0;i<3;i++){const q=minus(binary(xyz[i]),qs[i]),a=rational(abs(q.n),q.d);check(a.n*limit.d<=limit.n*a.d,'Float32 error budget exceeded');if(a.n*error.d>error.n*a.d)error=a;}
-  const tag=xyz.join(',');check(!rounded.has(tag),'Float32 vertex collision');rounded.add(tag);const i=keys.length;lookup.set(k,i);keys.push(k);positions.push(...xyz);exact.push(v);converted.push(pack(xyz.map(binary)));return i;}
- for(const f of state.mesh.faces){const ks=f.vertexKeys,vs=ks.map(parseVertex),nonzero=(a,b,c)=>cross(diff(b,a),diff(c,a)).some(x=>x!==0n),fan=vs.slice(1,-1).every((v,i)=>nonzero(vs[0],v,vs[i+2])),center=fan?null:key(sample(vs)),ts=fan?ks.slice(1,-1).map((k,i)=>[ks[0],k,ks[i+2]]):ks.map((k,i)=>[center,k,ks[(i+1)%ks.length]]);
-  for(const t of ts){check(triangleSources.length<100000,'projection triangle budget');const ix=t.map(put),normal=vs=>cross(diff(vs[ix[1]],vs[ix[0]]),diff(vs[ix[2]],vs[ix[0]]));check(dot(normal(exact),normal(converted))>0n,'Float32 triangle degenerate or inverted');indices.push(...ix);triangleSources.push(f.sources);}
- }return {origin:origin.slice(),positions:new Float32Array(positions),indices:new Uint32Array(indices),vertexKeys:keys,triangleSources:structuredClone(triangleSources),maxCoordinateErrorM:error};
+ function put(k){if(lookup.has(k))return lookup.get(k);const v=parseVertex(k),qs=v.n.map((n,i)=>minus(rational(n,v.d),o[i])),xyz=qs.map(q=>binaryRound(q,bits));for(let i=0;i<3;i++){const q=minus(binary(xyz[i]),qs[i]),a=rational(abs(q.n),q.d);check(a.n*limit.d<=limit.n*a.d,label+' error budget exceeded');if(a.n*error.d>error.n*a.d)error=a;}
+  const tag=xyz.join(',');check(!rounded.has(tag),label+' vertex collision');rounded.add(tag);const i=keys.length;lookup.set(k,i);keys.push(k);positions.push(...xyz);exact.push(v);converted.push(pack(xyz.map(binary)));return i;}
+ for(const f of faces){const ks=f.vertexKeys,vs=ks.map(parseVertex),nonzero=(a,b,c)=>cross(diff(b,a),diff(c,a)).some(x=>x!==0n),fan=vs.slice(1,-1).every((v,i)=>nonzero(vs[0],v,vs[i+2])),center=fan?null:key(sample(vs)),ts=fan?ks.slice(1,-1).map((k,i)=>[ks[0],k,ks[i+2]]):ks.map((k,i)=>[center,k,ks[(i+1)%ks.length]]);
+  for(const t of ts){check(triangleSources.length<100000,'projection triangle budget');const ix=t.map(put),normal=vs=>cross(diff(vs[ix[1]],vs[ix[0]]),diff(vs[ix[2]],vs[ix[0]]));check(dot(normal(exact),normal(converted))>0n,label+' triangle degenerate or inverted');indices.push(...ix);triangleSources.push(f.sources);}
+ }return {origin:origin.slice(),positions:bits===32?new Float32Array(positions):new Float64Array(positions),indices:new Uint32Array(indices),vertexKeys:keys,triangleSources:structuredClone(triangleSources),maxCoordinateErrorM:error};
+}
+
+export function projectExactBoundary(boundary,options={}){
+ const state=boundaries.get(boundary);check(state,'boundary and projection budget required');return projectFaces(state.mesh.faces,options,32);
+}
+// Convex-only projection for metric consumers. Rounded geometry must still pass strict admission.
+export function projectExactConvexCell(handle,options={}){
+ const c=admitted.get(handle);check(c,'admitted convex cell required');
+ const mesh=projectFaces(c.facets.map(f=>({vertexKeys:f.vertices.map(key),sources:[f.source]})),options,64);
+ const vertices=Array.from({length:mesh.positions.length/3},(_,i)=>Array.from(mesh.positions.slice(3*i,3*i+3))),triangles=Array.from({length:mesh.indices.length/3},(_,i)=>Array.from(mesh.indices.slice(3*i,3*i+3)));
+ const projected=admitExactConvexCell({version:1,id:handle.id,materialRef:handle.materialRef,vertices,faces:triangles});
+ return {cellId:handle.id,materialRef:{...handle.materialRef},origin:mesh.origin,vertices,triangles,vertexKeys:mesh.vertexKeys,triangleSources:mesh.triangleSources,exactVolumeM3:{...handle.exactVolumeM3},projectedVolumeM3:{...projected.exactVolumeM3},maxCoordinateErrorM:mesh.maxCoordinateErrorM,physicalEvaluation:'not-performed'};
+}
+
+// PORTUS: diagnose the realized FORM coordinates without moving any vertex.
+export function diagnoseExactConvexCell(cell){
+ check(cell?.version===1&&Array.isArray(cell.vertices)&&cell.vertices.length>=4&&cell.vertices.length<=64&&Array.isArray(cell.faces)&&cell.faces.length>=4&&cell.faces.length<=128,'exact diagnostic cell budget');
+ const vs=cell.vertices.map(p=>{check(Array.isArray(p)&&p.length===3,'invalid vertex');return pack(p.map(binary));});
+ let maxPlanaritySquaredM2=rational(0n),maxOutsideSquaredM2=rational(0n);const faces=[];
+ const maximum=(a,b)=>a.n*b.d>=b.n*a.d?a:b;
+ for(const [face,f] of cell.faces.entries()){
+  check(Array.isArray(f)&&f.length>=3&&f.length<=64&&new Set(f).size===f.length&&f.every(i=>Number.isSafeInteger(i)&&i>=0&&i<vs.length),'invalid diagnostic face');
+  const a=vs[f[0]];let n;for(let i=1;i+1<f.length;i++){n=cross(diff(vs[f[i]],a),diff(vs[f[i+1]],a));if(n.some(x=>x!==0n))break;}
+  if(!n||n.every(x=>x===0n)){faces.push({face,status:'degenerate'});continue;}
+  const h=plane(mul(n,a.d),dot(n,a.n)),norm2=dot(h.n,h.n),distance=v=>rational(evalPlane(h,v)**2n,v.d*v.d*norm2);
+  const planaritySquaredM2=f.reduce((m,i)=>maximum(m,distance(vs[i])),rational(0n)),outsideSquaredM2=vs.reduce((m,v)=>evalPlane(h,v)>0n?maximum(m,distance(v)):m,rational(0n));
+  maxPlanaritySquaredM2=maximum(maxPlanaritySquaredM2,planaritySquaredM2);maxOutsideSquaredM2=maximum(maxOutsideSquaredM2,outsideSquaredM2);
+  faces.push({face,status:planaritySquaredM2.n?'nonplanar':outsideSquaredM2.n?'support-violation':'planar-support',planaritySquaredM2,outsideSquaredM2});
+ }
+ let admission='admitted',reason=null;try{admitExactConvexCell(cell);}catch(e){admission='rejected';reason=e.message;}
+ return {admission,reason,faces,maxPlanaritySquaredM2,maxOutsideSquaredM2,physicalEvaluation:'not-performed'};
+}
+// Exact cutting is a distinct precision policy for FORM; reuse FINITIO clipping and admission.
+export function splitExactConvexCell(handle,cut){
+ const c=admitted.get(handle);check(c&&Array.isArray(cut?.normal)&&cut.normal.length===3,'admitted cell and cutting plane required');
+ const q=[...cut.normal,cut.offsetM].map(binary),p=pack(q),h=plane(p.n.slice(0,3),p.n[3]);
+ const signs=c.vertices.map(v=>evalPlane(h,v)),before=handle.exactVolumeM3;
+ const finish=(negative,positive,negativeFaces,positiveFaces)=>({negative,positive,negativeFaces,positiveFaces,beforeM3:before,afterM3:plus(negative?.exactVolumeM3??rational(0n),positive?.exactVolumeM3??rational(0n)),physicalEvaluation:'not-performed'});
+ const original=c.facets.map(f=>f.source.face);
+ if(signs.every(s=>s<=0n))return finish(handle,null,original,[]);
+ if(signs.every(s=>s>=0n))return finish(null,handle,[],original);
+ const pieces=[[],[]];for(const f of c.facets)for(const poly of cutPolygon(f.vertices,h)){
+  const s=evalPlane(h,sample(poly));check(s!==0n,'unexpected coplanar split facet');pieces[s<0n?0:1].push({vertices:poly,parentFace:f.source.face});
+ }
+ function child(parts,sign,suffix){
+  const cap=[...new Map(parts.flatMap(f=>f.vertices.filter(v=>evalPlane(h,v)===0n).map(v=>[key(v),v]))).values()];
+  const contour=hull(cap,cap.map((_,i)=>i),mul(h.n,sign)).map(i=>cap[i]);check(contour.length>=3,'degenerate exact split cap');
+  // Preserve all intermediate vertices introduced by triangulated source facets.
+  const raw={owner:c.id,sourceFace:-1,vertices:contour,sources:[]},stitched=stitchOwner([raw],parts)[0];
+  parts.push({vertices:stitched.vertexKeys.map(parseVertex),parentFace:null});
+  const vs=[],lookup=new Map(),fs=parts.map(f=>f.vertices.map(v=>{const k=key(v);if(!lookup.has(k)){lookup.set(k,vs.length);vs.push(v);}return lookup.get(k);}));
+  return admit(c.id+suffix,handle.materialRef,vs,fs,rational(0n));
+ }
+ const negative=child(pieces[0],1n,':n'),positive=child(pieces[1],-1n,':p'),out=finish(negative,positive,pieces[0].map(f=>f.parentFace),pieces[1].map(f=>f.parentFace));
+ check(out.afterM3.n*before.d===before.n*out.afterM3.d,'exact split volume mismatch');return out;
 }

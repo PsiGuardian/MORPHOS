@@ -292,7 +292,7 @@ compilateur et ABI historique conservés.
 | PRI-55 | 18 tests ciblés et benchmarks 64 cellules ; qualification intégrale ouverte |
 | PRI-55 | Contrat candidat HYDROS documenté, non intégré |
 
-Suite proposée : ADMISSIO III — PORTUS. Qualifier les sorties
+Suite publiée : [ADMISSIO III — PORTUS](PORTUS.md). Qualifier les sorties
 FORM obliques, la gestion explicite des erreurs d'admission
 et les géométries GLB convexes certifiables. Étendre l'index
 spatial et les audits différentiels, puis développer et
