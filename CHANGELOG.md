@@ -1,3 +1,7 @@
+## 1.2.0-alpha.38 — ADMISSIO (candidat expérimental)
+
+Admission rationnelle des boîtes affines compilées et des cellules convexes pleines, intersections et volumes d'union exacts bornés, références matérielles conservées et quatre capacités sélectives. Huit tests ciblés réussis ; ni frontière d'union générale ni intégration physique. Voir [docs/ADMISSIO.md](docs/ADMISSIO.md).
+
 ## 1.2.0-alpha.37 — INFORMATIO (candidat expérimental)
 
 Lecture multisite des configurations MEMORIA, propagation mécanique d’état, témoins découplés, rétention, délais échantillonnés et coûts natifs. Aucun bit transmis par logiciel, porte logique prédéfinie ou calcul universel présumé.

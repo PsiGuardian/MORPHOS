@@ -143,3 +143,5 @@ export * from './form/memoria.js';
 export * from './form/informatio.js';
 
 export * from './geometry/rectilinear-footprint.js';
+
+export * from './geometry/exact-convex.js';

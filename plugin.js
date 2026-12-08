@@ -4,7 +4,7 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.37",
+  "frameworkVersion": "1.2.0-alpha.38",
   "sourceBase": "2c4a2d4f2501d99469e77e7ecea0d262f6f653a6",
   "modules": [
     "adapters/coupling/human-identity.js",
@@ -88,6 +88,8 @@ export const manifest=deepFreeze({
     "src/form/transmissio.js",
     "src/form/vehiculum.js",
     "src/geometry/compiler.js",
+    "src/geometry/exact-convex.js",
+    "src/geometry/primitives.js",
     "src/geometry/rectilinear-footprint.js",
     "src/geometry/planar-alignment.js",
     "src/geometry/terrain-strip.js",
@@ -119,11 +121,17 @@ export const manifest=deepFreeze({
     "src/anatomy/spatial-ik.js",
     "src/core/math.js",
     "src/core/validation.js",
+    "src/geometry/exact-convex.js",
+    "src/geometry/primitives.js",
     "src/geometry/rectilinear-footprint.js",
     "src/geometry/planar-alignment.js",
     "src/geometry/terrain-strip.js"
   ],
   "capabilities": [
+    {"id":"geometry.admitCompiledBox","module":"src/geometry/exact-convex.js","symbol":"admitCompiledBox","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
+    {"id":"geometry.admitExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"admitExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
+    {"id":"geometry.intersectExactConvex","module":"src/geometry/exact-convex.js","symbol":"intersectExactConvex","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
+    {"id":"geometry.measureExactUnion","module":"src/geometry/exact-convex.js","symbol":"measureExactUnion","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.projectRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"projectRectilinearFootprint","kind":"query","dependencies":[]},
     {"id":"geometry.sampleRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"sampleRectilinearFootprint","kind":"query","dependencies":[]},
     {"id": "geometry.designPlanarAlignment", "module": "src/geometry/planar-alignment.js", "symbol": "designPlanarAlignment", "kind": "query", "dependencies": ["src/core/math.js", "src/core/validation.js"]},
@@ -311,6 +319,7 @@ export const manifest=deepFreeze({
   ]
 });
 const loaders=Object.freeze({
+  "src/geometry/exact-convex.js":()=>import("./src/geometry/exact-convex.js"),
   "src/geometry/rectilinear-footprint.js":()=>import("./src/geometry/rectilinear-footprint.js"),
   "src/geometry/planar-alignment.js":()=>import("./src/geometry/planar-alignment.js"),
   "src/geometry/terrain-strip.js":()=>import("./src/geometry/terrain-strip.js"),
