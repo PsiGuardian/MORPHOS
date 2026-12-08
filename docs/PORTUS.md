@@ -246,7 +246,7 @@ vendor ni de changement de version du compilateur historique.
 HYDROS, ZETA, COUPLING, Le-Cartel, ARKHÉ Origins et leurs
 vendors restent inchangés. Aucun changement de GLB.
 
-Suite proposée : PORTUS II — CAVITAS. Examiner les représentations
+Suite publiée : [PORTUS II — CAVITAS](CAVITAS.md). Examiner les représentations
 composées et concaves déjà présentes dans HYDROS ; établir un
 contrat de volumes libres et de surfaces de contact qui ne
 transforme pas une cavité en solide. Admettre les géométries

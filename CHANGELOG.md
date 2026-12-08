@@ -1,3 +1,7 @@
+## 1.2.0-alpha.41 — CAVITAS (candidat expérimental)
+
+Admission rationnelle des triangles décodés, intervalles occupés/libres, BVH persistant et deux capacités sélectives. 32 tests ciblés dont contacts natifs HYDROS par paires sur un pont ; pas de corps composé ni qualification GLB réelle. Voir [docs/CAVITAS.md](docs/CAVITAS.md).
+
 ## 1.2.0-alpha.40 — PORTUS (candidat expérimental)
 
 Diagnostic rationnel des sorties FORM, coupe convexe oblique exacte, projection métrique Float64 réadmise et trois capacités sélectives. 25 tests ciblés dont un essai du backend natif HYDROS ; collisions, GLB et transactions physiques non intégrés. Voir [docs/PORTUS.md](docs/PORTUS.md).

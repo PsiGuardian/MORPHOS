@@ -4,7 +4,7 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.40",
+  "frameworkVersion": "1.2.0-alpha.41",
   "sourceBase": "2c4a2d4f2501d99469e77e7ecea0d262f6f653a6",
   "modules": [
     "adapters/coupling/human-identity.js",
@@ -135,6 +135,8 @@ export const manifest=deepFreeze({
     {"id":"geometry.diagnoseExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"diagnoseExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.splitExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"splitExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.projectExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"projectExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
+    {"id":"geometry.admitDecodedConvexMesh","module":"src/geometry/exact-convex.js","symbol":"admitDecodedConvexMesh","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
+    {"id":"geometry.observeExactSegment","module":"src/geometry/exact-convex.js","symbol":"observeExactSegment","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.buildExactBoundary","module":"src/geometry/exact-convex.js","symbol":"buildExactBoundary","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.projectExactBoundary","module":"src/geometry/exact-convex.js","symbol":"projectExactBoundary","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.projectRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"projectRectilinearFootprint","kind":"query","dependencies":[]},

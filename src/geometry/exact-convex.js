@@ -74,10 +74,19 @@ function cutPolygon(poly,h){
 const sample=poly=>homogeneous(poly.reduce((n,v)=>add(n,v.n),[0n,0n,0n]),poly.reduce((d,v)=>d+v.d,0n));
 function edgePlanes(f){return f.vertices.map((a,i)=>{const b=f.vertices[(i+1)%f.vertices.length],n=cross(diff(b,a),f.plane.n);return plane(mul(n,a.d),dot(n,a.n));});}
 function bounds(c){return {lo:axes.map(k=>c.vertices.reduce((a,b)=>cmp(a,b,k)<=0?a:b)),hi:axes.map(k=>c.vertices.reduce((a,b)=>cmp(a,b,k)>=0?a:b))};}
-// Sweep on exact x intervals; inclusive comparisons retain boundary contacts.
-function neighborhood(cs){const boxes=cs.map(c=>({id:c.id,...bounds(c)})).sort((a,b)=>cmp(a.lo[0],b.lo[0],0)),neighbors=new Map(cs.map(c=>[c.id,new Set()]));let pairs=0,comparisons=0;
- for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];comparisons++;if(cmp(a.hi[0],b.lo[0],0)<0)break;if([1,2].every(k=>cmp(a.hi[k],b.lo[k],k)>=0&&cmp(b.hi[k],a.lo[k],k)>=0)){neighbors.get(a.id).add(b.id);neighbors.get(b.id).add(a.id);pairs++;}}
- return {neighbors,pairs,comparisons};
+// Persistent rational AABB tree, adapted from ORIGO LOCALITAS; no shared dyadic scale required.
+const overlapBox=(a,b)=>axes.every(k=>cmp(a.hi[k],b.lo[k],k)>=0&&cmp(b.hi[k],a.lo[k],k)>=0);
+function bvhBranch(left,right){return {left,right,lo:axes.map(k=>cmp(left.lo[k],right.lo[k],k)<=0?left.lo[k]:right.lo[k]),hi:axes.map(k=>cmp(left.hi[k],right.hi[k],k)>=0?left.hi[k]:right.hi[k])};}
+function queryBoxes(root,box){const ids=[],todo=[root];let visited=0;while(todo.length){const n=todo.pop();visited++;if(!overlapBox(n,box))continue;if(n.id!==undefined)ids.push(n.id);else todo.push(n.right,n.left);}return {ids,visited};}
+function neighborhood(cs,old,changed){
+ const byId=new Map(cs.map(c=>[c.id,c])),paths=old?.index.paths??new Map();let root=old?.index.root,rebuilt=0,comparisons=0;
+ function build(bs,path=''){rebuilt++;if(bs.length===1){paths.set(bs[0].id,path);return bs[0];}const axis=path.length%3;bs.sort((a,b)=>cmp(a.lo[axis],b.lo[axis],axis));const m=Math.floor(bs.length/2);return bvhBranch(build(bs.slice(0,m),path+'0'),build(bs.slice(m),path+'1'));}
+ function put(n,path,i,leaf){rebuilt++;if(i===path.length)return leaf;return path[i]==='0'?bvhBranch(put(n.left,path,i+1,leaf),n.right):bvhBranch(n.left,put(n.right,path,i+1,leaf));}
+ const boxes=new Map(changed.map(id=>[id,{id,...bounds(byId.get(id))}]));
+ if(!root)root=build([...boxes.values()]);else for(const [id,b] of boxes)root=put(root,paths.get(id),0,b);
+ const dirty=new Set(changed),neighbors=new Map(cs.map(c=>[c.id,new Set([...(old?.neighbors.get(c.id)??[])].filter(n=>!dirty.has(c.id)&&!dirty.has(n)))]));
+ for(const [id,b] of boxes){const q=queryBoxes(root,b);comparisons+=q.visited;for(const n of q.ids)if(n!==id){neighbors.get(id).add(n);neighbors.get(n).add(id);}}
+ return {neighbors,pairs:[...neighbors.values()].reduce((s,n)=>s+n.size,0)/2,comparisons,index:{root,paths},rebuilt};
 }
 function exposedFragments(c,neighbors){const out=[];for(const f of c.facets){const h=f.plane,k=planeKey(h),cuts=new Map(),coplanar=new Map();
   for(const b of neighbors){for(const p of b.planes)cuts.set(planeKey(p),p);const fs=b.facets.filter(g=>planeKey(g.plane)===k).map(g=>({source:g.source,edges:edgePlanes(g)}));coplanar.set(b.id,fs);for(const g of fs)for(const p of g.edges)cuts.set(planeKey(p),p);}
@@ -108,17 +117,17 @@ const boundaries=new WeakMap();
 // Immutable internal cache; the public observation is a detached copy.
 export function buildExactBoundary(handles,previous=null,{reference=false}={}){
  check(Array.isArray(handles)&&handles.length>=1&&handles.length<=64&&handles.every(h=>admitted.has(h))&&new Set(handles.map(h=>h.id)).size===handles.length,'one to 64 distinct admitted cells required');
- const old=previous===null?null:boundaries.get(previous);check(previous===null||old,'invalid previous boundary');const cs=handles.map(h=>admitted.get(h)),byId=new Map(cs.map(c=>[c.id,c])),{neighbors,pairs,comparisons}=neighborhood(cs),map=new Map(handles.map(h=>[h.id,h]));
+ const old=previous===null?null:boundaries.get(previous);check(previous===null||old,'invalid previous boundary');const cs=handles.map(h=>admitted.get(h)),byId=new Map(cs.map(c=>[c.id,c])),map=new Map(handles.map(h=>[h.id,h]));
  check(!old||map.size===old.handles.size&&[...map.keys()].every(id=>old.handles.has(id)),'boundary domain IDs changed');
- const changed=handles.filter(h=>old?.handles.get(h.id)!==h).map(h=>h.id),dirty=new Set(changed);for(const id of changed)for(const n of [...(old?.neighbors.get(id)??[]),...neighbors.get(id)])dirty.add(n);
+ const changed=handles.filter(h=>old?.handles.get(h.id)!==h).map(h=>h.id),{neighbors,pairs,comparisons,index,rebuilt}=neighborhood(cs,old,changed),dirty=new Set(changed);for(const id of changed)for(const n of [...(old?.neighbors.get(id)??[]),...neighbors.get(id)])dirty.add(n);
  const fragments=new Map(old?.fragments);for(const c of cs)if(dirty.has(c.id))fragments.set(c.id,exposedFragments(c,[...neighbors.get(c.id)].sort().map(id=>byId.get(id))));
  const recut=new Set(dirty);for(const id of dirty)for(const n of [...(old?.neighbors.get(id)??[]),...neighbors.get(id)])recut.add(n);
  const all=cs.flatMap(c=>fragments.get(c.id)),records=new Map(old?.records);let stitched=0;
  for(const c of cs)if(reference||recut.has(c.id)){records.set(c.id,stitchOwner(fragments.get(c.id),reference?all:[c.id,...neighbors.get(c.id)].flatMap(id=>fragments.get(id))));stitched++;}
  const mesh=boundaryAudit(all,cs.flatMap(c=>records.get(c.id))),revision=old?old.revision+1:0;check(Number.isSafeInteger(revision),'boundary revision overflow');
  const owners=[...records].filter(([id,fs])=>!old||JSON.stringify(fs)!==JSON.stringify(old.records.get(id))).map(([id,faces])=>({id,faces}));
- const result=structuredClone({...mesh,revision,delta:{baseRevision:old?.revision??null,revision,owners},work:{recomputed:dirty.size,stitched,candidatePairs:pairs,comparisons},physicalEvaluation:'not-performed'});
- boundaries.set(result,{handles:map,neighbors,fragments,records,revision,mesh});return result;
+ const result=structuredClone({...mesh,revision,delta:{baseRevision:old?.revision??null,revision,owners},work:{recomputed:dirty.size,stitched,candidatePairs:pairs,comparisons,bvhRebuilt:rebuilt},physicalEvaluation:'not-performed'});
+ boundaries.set(result,{handles:map,neighbors,fragments,records,revision,mesh,index});return result;
 }
 // Direct rational -> binary32, rounding ties to even, as in ORIGO TRANSMISSIO.
 function binaryRound(q,bits){const label='Float'+bits,limit=bits===32?127:1023,fraction=bits===32?23:52,minimum=bits===32?-149:-1074;if(q.n===0n)return 0;const n=abs(q.n),d=q.d;let e=n.toString(2).length-d.toString(2).length;if((e>=0?n<d<<BigInt(e):n<<BigInt(-e)<d))e--;check(e<=limit,label+' overflow');const step=Math.max(minimum,e-fraction),a=step<0?n<<BigInt(-step):n,b=step>0?d<<BigInt(step):d;let m=a/b;const rem=a%b;if(2n*rem>b||2n*rem===b&&m%2n!==0n)m++;const x=Number(m)*2**step*(q.n<0n?-1:1);const rounded=bits===32?Math.fround(x):x;check(Number.isFinite(rounded),label+' overflow');return rounded;}
@@ -186,4 +195,32 @@ export function splitExactConvexCell(handle,cut){
  }
  const negative=child(pieces[0],1n,':n'),positive=child(pieces[1],-1n,':p'),out=finish(negative,positive,pieces[0].map(f=>f.parentFace),pieces[1].map(f=>f.parentFace));
  check(out.afterM3.n*before.d===before.n*out.afterM3.d,'exact split volume mismatch');return out;
+}
+
+// CAVITAS: exact admission of decoded triangle meshes, never a convex-hull replacement.
+export function admitDecodedConvexMesh({id:cellId,materialRef,positions,indices}={}){
+ const array=x=>Array.isArray(x)||ArrayBuffer.isView(x)&&!(x instanceof DataView);
+ check(array(positions)&&positions.length>=12&&positions.length<=1152&&positions.length%3===0&&array(indices)&&indices.length>=12&&indices.length<=384&&indices.length%3===0,'decoded mesh budget');
+ const vertices=[],lookup=new Map(),remap=[];
+ for(let i=0;i<positions.length;i+=3){const v=pack([positions[i],positions[i+1],positions[i+2]].map(binary)),k=key(v);if(!lookup.has(k)){lookup.set(k,vertices.length);vertices.push(v);}remap.push(lookup.get(k));}
+ const faces=[];for(let i=0;i<indices.length;i+=3){const f=[indices[i],indices[i+1],indices[i+2]];check(f.every(j=>Number.isSafeInteger(j)&&j>=0&&j<remap.length),'invalid decoded index');faces.push(f.map(j=>remap[j]));}
+ return admit(cellId,materialRef,vertices,faces,rational(0n));
+}
+const compareRational=(a,b)=>{const d=a.n*b.d-b.n*a.d;return d<0n?-1:d>0n?1:0;};
+// Closed segment / closed convex cell clipping. Parameters are exact in [0,1].
+function segmentInterval(c,a,b){let lo=rational(0n),hi=rational(1n);for(const h of c.planes){const u=evalPlane(h,a)*b.d,v=evalPlane(h,b)*a.d;
+ if(u>0n&&v>0n)return null;if(u<=0n&&v<=0n)continue;const t=rational(u,u-v);if(u>0n){if(compareRational(t,lo)>0)lo=t;}else if(compareRational(t,hi)<0)hi=t;
+ if(compareRational(lo,hi)>0)return null;
+ }return {lo,hi};}
+// Occupation includes boundary contacts. The complement records open endpoints.
+export function observeExactSegment(boundary,startM,endM){
+ const state=boundaries.get(boundary);check(state,'admitted boundary required');const point=v=>{check(Array.isArray(v)&&v.length===3,'invalid segment endpoint');return pack(v.map(binary));},a=point(startM),b=point(endM);
+ const query=queryBoxes(state.index.root,{lo:axes.map(k=>cmp(a,b,k)<=0?a:b),hi:axes.map(k=>cmp(a,b,k)>=0?a:b)});
+ const candidates=new Set(query.ids),intervals=[];for(const [id,h] of state.handles){if(!candidates.has(id))continue;const c=admitted.get(h),range=segmentInterval(c,a,b);if(range)intervals.push({cellId:id,...range});}
+ intervals.sort((a,b)=>compareRational(a.lo,b.lo)||compareRational(a.hi,b.hi));const occupied=[];
+ for(const r of intervals){const last=occupied.at(-1);if(last&&compareRational(r.lo,last.hi)<=0){if(compareRational(r.hi,last.hi)>0)last.hi=r.hi;}else occupied.push({lo:r.lo,hi:r.hi});}
+ const zero=rational(0n),one=rational(1n),free=[];let cursor=zero,includeLo=true;
+ for(const r of occupied){if(compareRational(cursor,r.lo)<0)free.push({lo:cursor,hi:r.lo,includeLo,includeHi:false});cursor=r.hi;includeLo=false;}
+ if(compareRational(cursor,one)<0)free.push({lo:cursor,hi:one,includeLo,includeHi:true});
+ return {revision:state.revision,occupied,free,cellIntervals:intervals,work:{candidates:query.ids.length,bvhVisited:query.visited},physicalEvaluation:'not-performed'};
 }
