@@ -4,7 +4,7 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.38",
+  "frameworkVersion": "1.2.0-alpha.39",
   "sourceBase": "2c4a2d4f2501d99469e77e7ecea0d262f6f653a6",
   "modules": [
     "adapters/coupling/human-identity.js",
@@ -132,6 +132,8 @@ export const manifest=deepFreeze({
     {"id":"geometry.admitExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"admitExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.intersectExactConvex","module":"src/geometry/exact-convex.js","symbol":"intersectExactConvex","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.measureExactUnion","module":"src/geometry/exact-convex.js","symbol":"measureExactUnion","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
+    {"id":"geometry.buildExactBoundary","module":"src/geometry/exact-convex.js","symbol":"buildExactBoundary","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
+    {"id":"geometry.projectExactBoundary","module":"src/geometry/exact-convex.js","symbol":"projectExactBoundary","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js"]},
     {"id":"geometry.projectRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"projectRectilinearFootprint","kind":"query","dependencies":[]},
     {"id":"geometry.sampleRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"sampleRectilinearFootprint","kind":"query","dependencies":[]},
     {"id": "geometry.designPlanarAlignment", "module": "src/geometry/planar-alignment.js", "symbol": "designPlanarAlignment", "kind": "query", "dependencies": ["src/core/math.js", "src/core/validation.js"]},

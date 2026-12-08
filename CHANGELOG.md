@@ -1,3 +1,7 @@
+## 1.2.0-alpha.39 — FINITIO (candidat expérimental)
+
+Frontières rationnelles d'union des cellules convexes, provenances par fragment, raccordement local, projection Float32 contrôlée et deux capacités sélectives. 18 tests ciblés, benchmark jusqu'à 64 cellules, sorties FORM orthogonales qualifiées. Voir [docs/FINITIO.md](docs/FINITIO.md).
+
 ## 1.2.0-alpha.38 — ADMISSIO (candidat expérimental)
 
 Admission rationnelle des boîtes affines compilées et des cellules convexes pleines, intersections et volumes d'union exacts bornés, références matérielles conservées et quatre capacités sélectives. Huit tests ciblés réussis ; ni frontière d'union générale ni intégration physique. Voir [docs/ADMISSIO.md](docs/ADMISSIO.md).

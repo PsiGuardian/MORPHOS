@@ -32,14 +32,14 @@ function intersect(cells){const map=new Map();for(const c of cells)for(const h o
 // Admission handles are opaque and immutable; internal planes cannot be altered by callers.
 const admitted=new WeakMap();
 function admit(cellId,materialRef,v,faces,error){id(cellId);ref(materialRef);check(v.length>=4&&v.length<=64&&new Set(v.map(key)).size===v.length&&faces.length>=4&&faces.length<=128,'exact cell budget or duplicate vertex');
- const planes=new Map(),edges=new Map(),used=new Set();for(const [face,f] of faces.entries()){
+ const planes=new Map(),edges=new Map(),used=new Set(),facets=[];for(const [face,f] of faces.entries()){
   check(Array.isArray(f)&&f.length>=3&&f.length<=64&&new Set(f).size===f.length&&f.every(i=>Number.isSafeInteger(i)&&i>=0&&i<v.length),'invalid exact face');const a=v[f[0]],p=f.map(i=>v[i]);let n;for(let i=1;i+1<p.length;i++){n=cross(diff(p[i],a),diff(p[i+1],a));if(n.some(x=>x!==0n))break;}check(n&&n.some(x=>x!==0n),'degenerate exact face');const h=plane(mul(n,a.d),dot(n,a.n));
   check(p.every(w=>evalPlane(h,w)===0n)&&v.every(w=>evalPlane(h,w)<=0n)&&v.some(w=>evalPlane(h,w)<0n),'nonplanar, nonconvex or inward exact face');
   for(let i=0;i<f.length;i++){const u=f[i],w=f[(i+1)%f.length],k=u<w?u+':'+w:w+':'+u,r=edges.get(k)??{count:0,balance:0};r.count++;r.balance+=u<w?1:-1;edges.set(k,r);used.add(u);check(p.every(q=>dot(n,cross(diff(v[w],v[u]),diff(q,v[u])))>=0n),'nonconvex exact face contour');}
-  const k=planeKey(h);if(!planes.has(k))planes.set(k,{...h,sources:[]});planes.get(k).sources.push({cellId,face,materialRef:{...materialRef}});
+  const k=planeKey(h);if(!planes.has(k))planes.set(k,{...h,sources:[]});const source={cellId,face,materialRef:{...materialRef}};planes.get(k).sources.push(source);facets.push({plane:h,vertices:p,source});
  }
  check(used.size===v.length&&[...edges.values()].every(r=>r.count===2&&r.balance===0)&&v.length-edges.size+faces.length===2,'invalid closed exact cell');
- check(planes.size<=32,'exact cell plane budget');const cell={id:cellId,planes:[...planes.values()]},poly=intersect([cell]),volume=signedVolume(v,faces);
+ check(planes.size<=32,'exact cell plane budget');const cell={id:cellId,planes:[...planes.values()],facets,vertices:v},poly=intersect([cell]),volume=signedVolume(v,faces);
  check(poly.dimension===3&&volume.n>0n&&poly.exactVolumeM3.n*volume.d===volume.n*poly.exactVolumeM3.d&&poly.vertexKeys.every(k=>v.some(w=>key(w)===k)),'exact cell reconstruction mismatch');
  const handle=Object.freeze({id:cellId,materialRef:Object.freeze({...materialRef}),exactVolumeM3:Object.freeze(volume),maxCoordinateErrorM:Object.freeze(error)});admitted.set(handle,cell);return handle;
 }
@@ -62,3 +62,73 @@ export function admitCompiledBox(node,part,{maxErrorM}={}){
 function cells(handles){check(Array.isArray(handles)&&handles.length>=1&&handles.length<=4&&handles.every(h=>admitted.has(h))&&new Set(handles.map(h=>h.id)).size===handles.length,'one to four distinct admitted cells required');return handles.map(h=>admitted.get(h));}
 export function intersectExactConvex(handles){return structuredClone(intersect(cells(handles)));}
 export function measureExactUnion(handles){const cs=cells(handles);let total=rational(0n);for(let mask=1;mask<2**cs.length;mask++){const subset=cs.filter((_,i)=>mask&(1<<i)),v=intersect(subset).exactVolumeM3;total=subset.length%2?plus(total,v):minus(total,v);}return {exactVolumeM3:total,materials:handles.map(h=>({cellId:h.id,materialRef:{...h.materialRef}})),materialM3:null,physicalEvaluation:'not-performed'};}
+
+// FINITIO: exposed boundary of admitted convex cells, with face-level provenance.
+function cutPolygon(poly,h){
+ const signs=poly.map(v=>evalPlane(h,v));if(!signs.some(s=>s>0n)||!signs.some(s=>s<0n))return [poly];
+ const neg=[],pos=[];for(let i=0;i<poly.length;i++){
+  const j=(i+1)%poly.length,a=poly[i],b=poly[j],sa=signs[i],sb=signs[j];if(sa<=0n)neg.push(a);if(sa>=0n)pos.push(a);
+  if(sa*sb<0n){const v=homogeneous(sub(mul(b.n,sa),mul(a.n,sb)),sa*b.d-sb*a.d);neg.push(v);pos.push(v);}
+ }return [neg,pos];
+}
+const sample=poly=>homogeneous(poly.reduce((n,v)=>add(n,v.n),[0n,0n,0n]),poly.reduce((d,v)=>d+v.d,0n));
+function edgePlanes(f){return f.vertices.map((a,i)=>{const b=f.vertices[(i+1)%f.vertices.length],n=cross(diff(b,a),f.plane.n);return plane(mul(n,a.d),dot(n,a.n));});}
+function bounds(c){return {lo:axes.map(k=>c.vertices.reduce((a,b)=>cmp(a,b,k)<=0?a:b)),hi:axes.map(k=>c.vertices.reduce((a,b)=>cmp(a,b,k)>=0?a:b))};}
+// Sweep on exact x intervals; inclusive comparisons retain boundary contacts.
+function neighborhood(cs){const boxes=cs.map(c=>({id:c.id,...bounds(c)})).sort((a,b)=>cmp(a.lo[0],b.lo[0],0)),neighbors=new Map(cs.map(c=>[c.id,new Set()]));let pairs=0,comparisons=0;
+ for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];comparisons++;if(cmp(a.hi[0],b.lo[0],0)<0)break;if([1,2].every(k=>cmp(a.hi[k],b.lo[k],k)>=0&&cmp(b.hi[k],a.lo[k],k)>=0)){neighbors.get(a.id).add(b.id);neighbors.get(b.id).add(a.id);pairs++;}}
+ return {neighbors,pairs,comparisons};
+}
+function exposedFragments(c,neighbors){const out=[];for(const f of c.facets){const h=f.plane,k=planeKey(h),cuts=new Map(),coplanar=new Map();
+  for(const b of neighbors){for(const p of b.planes)cuts.set(planeKey(p),p);const fs=b.facets.filter(g=>planeKey(g.plane)===k).map(g=>({source:g.source,edges:edgePlanes(g)}));coplanar.set(b.id,fs);for(const g of fs)for(const p of g.edges)cuts.set(planeKey(p),p);}
+  let polys=[f.vertices];for(const p of cuts.values()){polys=polys.flatMap(poly=>cutPolygon(poly,p));check(polys.length<=4096,'exact boundary fragment budget');}
+  for(const poly of polys){const q=sample(poly),sources=[f.source];let exposed=true;
+   for(const b of neighbors){const signs=b.planes.map(p=>evalPlane(p,q));if(signs.some(s=>s>0n))continue;const active=b.planes.filter((_,i)=>signs[i]===0n);
+    if(!active.length||active.some(p=>dot(p.n,h.n)<0n)||b.id<c.id){exposed=false;break;}
+    check(active.every(p=>planeKey(p)===k),'unpartitioned exposed fragment');const covering=coplanar.get(b.id).filter(g=>g.edges.every(p=>evalPlane(p,q)<=0n));check(covering.length===1,'ambiguous source face coverage');sources.push(covering[0].source);
+   }
+   if(exposed)out.push({owner:c.id,sourceFace:f.source.face,vertices:poly,sources:sources.sort((a,b)=>a.cellId<b.cellId?-1:a.cellId>b.cellId?1:a.face-b.face)});
+  }
+ }return out;}
+// Any raw vertex subdividing an edge lies in both owners' closed AABBs.
+function stitchOwner(fragments,candidates){
+ const vs=[...new Map(candidates.flatMap(f=>f.vertices.map(v=>[key(v),v]))).values()];
+ check(fragments.reduce((s,f)=>s+f.vertices.length,0)*vs.length<=10000000,'exact boundary stitching budget');
+ return fragments.map(f=>{const contour=[];for(let i=0;i<f.vertices.length;i++){const a=f.vertices[i],b=f.vertices[(i+1)%f.vertices.length],d=diff(b,a),k=axes.find(k=>d[k]!==0n);check(k!==undefined,'zero length edge');const order=cmp(a,b,k),mid=vs.filter(w=>cmp(a,w,k)===order&&cmp(w,b,k)===order&&cross(d,diff(w,a)).every(x=>x===0n));mid.sort((a,b)=>-order*cmp(a,b,k));contour.push(a,...mid);}
+  return {owner:f.owner,sourceFace:f.sourceFace,vertexKeys:contour.map(key),sources:f.sources};});
+}
+function boundaryAudit(fragments,faces){const edges=new Map(),links=new Map();let volume=rational(0n);
+ for(const f of fragments)volume=plus(volume,signedVolume(f.vertices,[f.vertices.map((_,i)=>i)]));
+ for(const f of faces){const ks=f.vertexKeys;for(let i=0;i<ks.length;i++){const a=ks[i],b=ks[(i+1)%ks.length],prev=ks[(i+ks.length-1)%ks.length],k=a<b?a+'|'+b:b+'|'+a,r=edges.get(k)??{count:0,balance:0};r.count++;r.balance+=a<b?1:-1;edges.set(k,r);if(!links.has(a))links.set(a,[]);links.get(a).push([prev,b]);}}
+ check(volume.n>0n&&[...edges.values()].every(e=>e.balance===0),'unbalanced exact boundary');
+ let nonManifoldVertices=0;for(const link of links.values()){const adj=new Map();for(const [a,b] of link){if(!adj.has(a))adj.set(a,[]);if(!adj.has(b))adj.set(b,[]);adj.get(a).push(b);adj.get(b).push(a);}const seen=new Set(),todo=[adj.keys().next().value];while(todo.length){const v=todo.pop();if(seen.has(v))continue;seen.add(v);todo.push(...adj.get(v));}if(seen.size!==adj.size||[...adj.values()].some(a=>a.length!==2))nonManifoldVertices++;}
+ return {faces,exactVolumeM3:volume,topology:{vertices:links.size,edges:edges.size,faces:faces.length,euler:links.size-edges.size+faces.length,nonManifoldEdges:[...edges.values()].filter(e=>e.count!==2).length,nonManifoldVertices}};
+}
+const boundaries=new WeakMap();
+// Immutable internal cache; the public observation is a detached copy.
+export function buildExactBoundary(handles,previous=null,{reference=false}={}){
+ check(Array.isArray(handles)&&handles.length>=1&&handles.length<=64&&handles.every(h=>admitted.has(h))&&new Set(handles.map(h=>h.id)).size===handles.length,'one to 64 distinct admitted cells required');
+ const old=previous===null?null:boundaries.get(previous);check(previous===null||old,'invalid previous boundary');const cs=handles.map(h=>admitted.get(h)),byId=new Map(cs.map(c=>[c.id,c])),{neighbors,pairs,comparisons}=neighborhood(cs),map=new Map(handles.map(h=>[h.id,h]));
+ check(!old||map.size===old.handles.size&&[...map.keys()].every(id=>old.handles.has(id)),'boundary domain IDs changed');
+ const changed=handles.filter(h=>old?.handles.get(h.id)!==h).map(h=>h.id),dirty=new Set(changed);for(const id of changed)for(const n of [...(old?.neighbors.get(id)??[]),...neighbors.get(id)])dirty.add(n);
+ const fragments=new Map(old?.fragments);for(const c of cs)if(dirty.has(c.id))fragments.set(c.id,exposedFragments(c,[...neighbors.get(c.id)].sort().map(id=>byId.get(id))));
+ const recut=new Set(dirty);for(const id of dirty)for(const n of [...(old?.neighbors.get(id)??[]),...neighbors.get(id)])recut.add(n);
+ const all=cs.flatMap(c=>fragments.get(c.id)),records=new Map(old?.records);let stitched=0;
+ for(const c of cs)if(reference||recut.has(c.id)){records.set(c.id,stitchOwner(fragments.get(c.id),reference?all:[c.id,...neighbors.get(c.id)].flatMap(id=>fragments.get(id))));stitched++;}
+ const mesh=boundaryAudit(all,cs.flatMap(c=>records.get(c.id))),revision=old?old.revision+1:0;check(Number.isSafeInteger(revision),'boundary revision overflow');
+ const owners=[...records].filter(([id,fs])=>!old||JSON.stringify(fs)!==JSON.stringify(old.records.get(id))).map(([id,faces])=>({id,faces}));
+ const result=structuredClone({...mesh,revision,delta:{baseRevision:old?.revision??null,revision,owners},work:{recomputed:dirty.size,stitched,candidatePairs:pairs,comparisons},physicalEvaluation:'not-performed'});
+ boundaries.set(result,{handles:map,neighbors,fragments,records,revision,mesh});return result;
+}
+// Direct rational -> binary32, rounding ties to even, as in ORIGO TRANSMISSIO.
+function binary32(q){if(q.n===0n)return 0;const n=abs(q.n),d=q.d;let e=n.toString(2).length-d.toString(2).length;if((e>=0?n<d<<BigInt(e):n<<BigInt(-e)<d))e--;check(e<=127,'Float32 overflow');const step=Math.max(-149,e-23),a=step<0?n<<BigInt(-step):n,b=step>0?d<<BigInt(step):d;let m=a/b;const rem=a%b;if(2n*rem>b||2n*rem===b&&m%2n!==0n)m++;const x=Number(m)*2**step*(q.n<0n?-1:1);check(Number.isFinite(Math.fround(x)),'Float32 overflow');return Math.fround(x);}
+function parseVertex(k){const q=k.split(',').map(BigInt);return {n:q.slice(0,3),d:q[3]};}
+export function projectExactBoundary(boundary,{origin=[0,0,0],maxErrorM}={}){
+ const state=boundaries.get(boundary);check(state&&Array.isArray(origin)&&origin.length===3&&origin.every(Number.isFinite)&&Number.isFinite(maxErrorM)&&maxErrorM>=0,'boundary and projection budget required');
+ const o=origin.map(binary),limit=binary(maxErrorM),positions=[],indices=[],keys=[],lookup=new Map(),rounded=new Set(),exact=[],converted=[],triangleSources=[];let error=rational(0n);
+ function put(k){if(lookup.has(k))return lookup.get(k);const v=parseVertex(k),qs=v.n.map((n,i)=>minus(rational(n,v.d),o[i])),xyz=qs.map(binary32);for(let i=0;i<3;i++){const q=minus(binary(xyz[i]),qs[i]),a=rational(abs(q.n),q.d);check(a.n*limit.d<=limit.n*a.d,'Float32 error budget exceeded');if(a.n*error.d>error.n*a.d)error=a;}
+  const tag=xyz.join(',');check(!rounded.has(tag),'Float32 vertex collision');rounded.add(tag);const i=keys.length;lookup.set(k,i);keys.push(k);positions.push(...xyz);exact.push(v);converted.push(pack(xyz.map(binary)));return i;}
+ for(const f of state.mesh.faces){const ks=f.vertexKeys,vs=ks.map(parseVertex),nonzero=(a,b,c)=>cross(diff(b,a),diff(c,a)).some(x=>x!==0n),fan=vs.slice(1,-1).every((v,i)=>nonzero(vs[0],v,vs[i+2])),center=fan?null:key(sample(vs)),ts=fan?ks.slice(1,-1).map((k,i)=>[ks[0],k,ks[i+2]]):ks.map((k,i)=>[center,k,ks[(i+1)%ks.length]]);
+  for(const t of ts){check(triangleSources.length<100000,'projection triangle budget');const ix=t.map(put),normal=vs=>cross(diff(vs[ix[1]],vs[ix[0]]),diff(vs[ix[2]],vs[ix[0]]));check(dot(normal(exact),normal(converted))>0n,'Float32 triangle degenerate or inverted');indices.push(...ix);triangleSources.push(f.sources);}
+ }return {origin:origin.slice(),positions:new Float32Array(positions),indices:new Uint32Array(indices),vertexKeys:keys,triangleSources:structuredClone(triangleSources),maxCoordinateErrorM:error};
+}

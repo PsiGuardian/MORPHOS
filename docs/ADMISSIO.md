@@ -150,7 +150,7 @@ Ne pas mettre à jour un vendor ARKHÉ automatiquement.
 | PRI-55 | Huit tests ciblés, plugin isolé vérifié ; campagne native intégrale ouverte |
 | PRI-55 | Exploitation HYDROS/ARKHÉ préparée conceptuellement ; pas d'intégration ni vendor modifié |
 
-Suite : ADMISSIO II — FINITIO. Généraliser la frontière d'union
+Suite publiée : [ADMISSIO II — FINITIO](FINITIO.md). Généraliser la frontière d'union
 d'EXTERIORA aux cellules convexes admises, partager les prédicats
 rationnels de ce module au lieu de créer un second noyau, préserver
 les partitions de provenance, puis porter la projection contrôlée
