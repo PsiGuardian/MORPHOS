@@ -118,3 +118,34 @@ export function diffExactPlanar(previous,next,{stream,baseRevision,revision}={})
   return {created,updated,removed,unchanged};}
  return {version:1,stream,baseRevision,revision,vertices:diff(previous.vertices,next.vertices,()=>true),edges:diff(previous.atomicEdges,next.atomicEdges,(a,b)=>a.meshIncidence===b.meshIncidence&&equal(a.sources,b.sources)),triangles:diff(previous.triangles,next.triangles,(a,b)=>equal(a.regions,b.regions)&&equal(a.vertices,b.vertices)),exactArea:next.exactArea,identity:'exact-chart-fragment-key; no inferred lineage'};
 }
+// A sufficient fast path for a simple ring and the lower envelope of affine fields.
+// Cells are exact intersections of half-planes, not an approximate skeleton.
+export function triangulateSimpleLowerEnvelope(ring,planes){
+ check(Array.isArray(ring)&&ring.length>=3&&ring.length<=120&&Array.isArray(planes)&&planes.length>=1&&planes.length<=16,'convex field budget');
+ let r=ring.map(point);const signed=r.reduce((a,b,i)=>add(a,cross(b,r[(i+1)%r.length])),zero);if(!signed.n||new Set(r.map(pk)).size!==r.length)return null;
+ const reversed=signed.n<0n;if(reversed)r.reverse();
+ const convex=r.every((a,i)=>r.every((p,j)=>j===i||j===(i+1)%r.length||orient(a,r[(i+1)%r.length],p).n>0n));
+ let pieces=[r];if(!convex){
+  // Reject crossing/touching nonadjacent edges before ear decomposition.
+  for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){const a=r[i],b=r[(i+1)%r.length],c=r[j],d=r[(j+1)%r.length],hits=intersections({a,b},{a:c,b:d}),adjacent=j===i+1||i===0&&j===r.length-1;if(adjacent?hits.length!==1:hits.length!==0)return null;}
+  pieces=[];const work=r.slice();while(work.length>3){const i=work.findIndex((b,i)=>{const a=work[(i+work.length-1)%work.length],c=work[(i+1)%work.length];return orient(a,b,c).n>0n&&work.every(p=>p===a||p===b||p===c||[orient(a,b,p),orient(b,c,p),orient(c,a,p)].some(v=>v.n<0n));});if(i<0)return null;pieces.push([work[(i+work.length-1)%work.length],work[i],work[(i+1)%work.length]]);work.splice(i,1);}if(orient(...work).n<=0n)return null;pieces.push(work);
+ }
+ const fields=planes.map(p=>{const n=point(p.n),c=scalar(p.c);return x=>add(add(mul(n[0],x[0]),mul(n[1],x[1])),c);});
+ const clean=p=>p.filter((a,i)=>!eq(a,p[(i+p.length-1)%p.length]));
+ const clip=(poly,f)=>{const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],u=f(a),v=f(b);if(u.n<=0n)out.push(a);if(u.n*v.n<0n){const t=div(u,sub(u,v));out.push(a.map((x,j)=>add(x,mul(t,sub(b[j],x)))));}}return clean(out);};
+ const vertices=new Map(),edges=new Map(),triangles=[];let area=zero,cells=0;
+ function put(a,b,c){const twice=orient(a,b,c);if(twice.n<=0n)return false;const ps=[a,b,c],ks=ps.map(pk);for(let i=0;i<3;i++){vertices.set(ks[i],ps[i]);const j=(i+1)%3,k=edgeKey(ps[i],ps[j]),e=edges.get(k)??{a:ps[i],b:ps[j],count:0,balance:0};e.count++;e.balance+=ks[i]<ks[j]?1:-1;edges.set(k,e);}triangles.push({id:ks.slice().sort().join('|'),vertices:ks,regions:['footprint']});area=add(area,mul(twice,half));return true;}
+ for(const piece of pieces)for(let i=0;i<fields.length;i++){let p=piece;for(let j=0;j<fields.length&&p.length>=3;j++)if(i!==j)p=clip(p,x=>sub(fields[i](x),fields[j](x)));if(p.length<3)continue;
+  if(p.every((a,j)=>orient(a,p[(j+1)%p.length],p[(j+2)%p.length]).n===0n))continue;
+  // Avoid introducing slab centres. If a collinear cut prevents a fan, use a cell centre.
+  cells++;let k=p.findIndex((a,k)=>Array.from({length:p.length-2},(_,j)=>orient(a,p[(k+j+1)%p.length],p[(k+j+2)%p.length]).n>0n).every(Boolean));
+  if(k>=0){for(let j=1;j<p.length-1;j++)if(!put(p[k],p[(k+j)%p.length],p[(k+j+1)%p.length]))return null;}
+  else{const c=[0,1].map(j=>div(p.reduce((a,b)=>add(a,b[j]),zero),q(BigInt(p.length))));for(let j=0;j<p.length;j++)if(!put(c,p[j],p[(j+1)%p.length]))return null;}
+ }
+ const expected=mul(half,r.reduce((a,b,i)=>add(a,cross(b,r[(i+1)%r.length])),zero));if(cmp(area,expected)!==0)return null;
+ const boundary=[];for(const e of edges.values()){if(e.count===2&&e.balance===0)continue;if(e.count!==1)return null;const i=r.findIndex((a,i)=>on(e.a,a,r[(i+1)%r.length])&&on(e.b,a,r[(i+1)%r.length]));if(i<0)return null;boundary.push({e,i});}
+ // Exact coverage of every original edge; no dangling internal edge or T-junction admitted.
+ for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length],axis=cmp(a[0],b[0])===0?1:0;const t=p=>div(sub(p[axis],a[axis]),sub(b[axis],a[axis]));const spans=boundary.filter(x=>x.i===i).map(({e})=>[t(e.a),t(e.b)].sort(cmp)).sort((a,b)=>cmp(a[0],b[0]));let end=zero;for(const [lo,hi] of spans){if(cmp(lo,end)!==0||cmp(hi,lo)<=0)return null;end=hi;}if(cmp(end,one)!==0)return null;}
+ const atomicEdges=boundary.map(({e,i})=>({id:edgeKey(e.a,e.b),vertices:[pk(e.a),pk(e.b)].sort(),sources:[JSON.stringify(['region','footprint',0,reversed?(r.length-2-i+r.length)%r.length:i])],meshIncidence:1}));
+ const result=deepFreeze({version:1,vertices:[...vertices].sort(([a],[b])=>a<b?-1:a>b?1:0).map(([id,coordinates])=>({id,coordinates})),atomicEdges,triangles,exactArea:area,work:{segments:r.length,events:0,cells},physicalEvaluation:'not-performed'});admitted.add(result);return result;
+}

@@ -1,6 +1,6 @@
 // TECTUM: bounded piecewise-affine roof candidates on exact planar footprints.
 import {preparePolygonalFootprint} from './polygonum.js';
-import {projectExactPlanar,integrateExactPlanarField} from '../geometry/exact-planar.js';
+import {projectExactPlanar,integrateExactPlanarField,triangulateSimpleLowerEnvelope} from '../geometry/exact-planar.js';
 import {binary,binaryRound,rational as q,plus as add,minus as sub,times as mul,compareRational as cmp} from '../geometry/exact-rational.js';
 const zero=q(0n),half=q(1n,2n),div=(a,b)=>q(a.n*b.d,a.d*b.n),neg=a=>q(-a.n,a.d);
 const check=(v,m)=>{if(!v)throw new TypeError('TECTUM '+m);};
@@ -17,9 +17,10 @@ function lineInBox(f,box){const hits=new Map();for(let i=0;i<4;i++){const a=box[
 function clipSegment(seg,f){if(!seg)return null;const [a,b]=seg,u=f(a),v=f(b);if(u.n>0n&&v.n>0n)return null;if(u.n<=0n&&v.n<=0n)return seg;const t=div(u,sub(u,v)),p=a.map((x,i)=>add(x,mul(t,sub(b[i],x))));return u.n>0n?[p,b]:[a,p];}
 // Convex quadrilaterals only; general straight skeleton is NOT claimed.
 export function supportsHipRoof(rings){if(!Array.isArray(rings)||rings.length!==1||!Array.isArray(rings[0])||rings[0].length!==4||!rings[0].every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))return false;const r=rings[0].map(p=>p.map(binary)),s=orient(r[0],r[1],r[2]).n;return s!==0n&&r.every((a,i)=>r.every((p,j)=>j===i||j===(i+1)%4||orient(a,r[(i+1)%4],p).n*s>0n));}
-export function generatePitchedRoof({rings,eaveY,ridgeY,kind='gable',maxErrorM=1e-8}={}){
+export function generatePitchedRoof({rings,eaveY,ridgeY,kind='gable',maxErrorM=1e-8,partition='auto'}={}){
  check(Array.isArray(rings)&&rings.length>0&&rings.length<=32&&rings.every(r=>Array.isArray(r)&&r.length>=3&&r.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))),'rings');
  check(rings.reduce((n,r)=>n+r.length,0)<=120,'segment budget');check([eaveY,ridgeY,maxErrorM].every(Number.isFinite)&&ridgeY>=eaveY&&maxErrorM>=0,'heights');
+ check(partition==='auto'||partition==='arrangement','partition mode');
  if(kind==='auto')kind=supportsHipRoof(rings)?'hip':'gable';
  check(['gable','hip','flat'].includes(kind)&&(kind==='flat'?ridgeY===eaveY:ridgeY>eaveY),'kind and rise');
  const r=rings[0].map(p=>p.map(binary)),points=rings.flat().map(p=>p.map(binary));
@@ -34,13 +35,14 @@ export function generatePitchedRoof({rings,eaveY,ridgeY,kind='gable',maxErrorM=1
   check(supportsHipRoof(rings),'hip requires strictly convex quadrilateral');const sign=orient(r[0],r[1],r[2]).n>0n?1:-1;
   planes=r.map((a,i)=>{const d=minus(r[(i+1)%4],a),len=binary(Math.hypot(...d.map(x=>binaryRound(x,64))));check(len.n>0n,'edge length');const n=[div(neg(d[1]),len),div(d[0],len)].map(x=>sign>0?x:neg(x));return plane(n,neg(dot(n,a)));});
  }
- const constraints=[];for(let i=0;i<planes.length;i++)for(let j=i+1;j<planes.length;j++){
+ const local=partition==='auto'&&rings.length===1?triangulateSimpleLowerEnvelope(rings[0],planes):null;
+ const constraints=[];if(!local)for(let i=0;i<planes.length;i++)for(let j=i+1;j<planes.length;j++){
   const f=p=>sub(planes[i].at(p),planes[j].at(p));let seg=lineInBox(f,box);
   for(let k=0;k<planes.length&&seg;k++)if(k!==i&&k!==j)seg=clipSegment(seg,p=>sub(planes[i].at(p),planes[k].at(p)));
   if(kind==='hip')for(const p of planes)if(seg)seg=clipSegment(seg,x=>neg(p.at(x)));
   if(seg&&key(seg[0])!==key(seg[1]))constraints.push({id:`crease:${i}:${j}`,a:seg[0],b:seg[1]});
  }
- const {mesh}=preparePolygonalFootprint(rings,constraints),coords=new Map(mesh.vertices.map(v=>[v.id,v.coordinates])),used=new Set(mesh.triangles.flatMap(t=>t.vertices));
+ const mesh=local??preparePolygonalFootprint(rings,constraints).mesh,coords=new Map(mesh.vertices.map(v=>[v.id,v.coordinates])),used=new Set(mesh.triangles.flatMap(t=>t.vertices));
  const h=new Map([...used].map(k=>[k,min(planes.map(f=>f.at(coords.get(k))))]));check([...h.values()].every(v=>v.n>=0n),'negative roof field');
  const peak=max([...h.values()]),rise=sub(binary(ridgeY),binary(eaveY));check(kind==='flat'||peak.n>0n,'zero roof rise');
  const heights=new Map([...h].map(([k,v])=>[k,kind==='flat'?zero:mul(div(v,peak),rise)]));
