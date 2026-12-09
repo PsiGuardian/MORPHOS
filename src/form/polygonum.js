@@ -9,9 +9,8 @@ const edge=(a,b)=>a<b?`${a}:${b}`:`${b}:${a}`;
 const serial=q=>({n:String(q.n),d:String(q.d)});
 // Rings are open, outer first, then disjoint strictly interior holes. Chart x/z, height y.
 // Constraints subdivide the footprint; they do not represent physical walls.
-export function generatePolygonalEnvelope({rings,baseY,topY,constraints=[],maxErrorM=1e-8}={}){
+export function preparePolygonalFootprint(rings,constraints=[]){
  check(Array.isArray(rings)&&rings.length>0&&rings.length<=32,'rings');
- check(Number.isFinite(baseY)&&Number.isFinite(topY)&&topY>baseY,'height');
  check(rings.every(r=>Array.isArray(r)&&r.length>=3&&r.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))),'coordinates');
  check(rings.reduce((n,r)=>n+r.length,0)+constraints.length<=256,'segment budget');
  const expected=rings.slice(1).reduce((s,r)=>minus(s,area(r)),area(rings[0]));
@@ -24,6 +23,11 @@ export function generatePolygonalEnvelope({rings,baseY,topY,constraints=[],maxEr
  const incidence=new Map();
  for(const e of sourceEdges)for(const k of e.vertices)incidence.set(k,(incidence.get(k)??0)+1);
  check([...incidence.values()].every(n=>n===2),'nonmanifold ring junction');
+ return {mesh,sourceEdges};
+}
+export function generatePolygonalEnvelope({rings,baseY,topY,constraints=[],maxErrorM=1e-8}={}){
+ check(Number.isFinite(baseY)&&Number.isFinite(topY)&&topY>baseY,'height');
+ const {mesh,sourceEdges}=preparePolygonalFootprint(rings,constraints);
  const p=projectExactPlanar(mesh,{maxErrorM}),n=p.positions.length/3,positions=new Float64Array(n*6);
  for(let i=0;i<n;i++){const x=p.positions[3*i],z=p.positions[3*i+2];positions.set([x,baseY,z],3*i);positions.set([x,topY,z],3*(i+n));}
  const floor=[],roof=[],walls=[],boundary=new Map();

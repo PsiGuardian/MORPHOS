@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.48",
-  "sourceBase": "1ec0535ce18c713f2abc6ecaeb6cb8e3c0e31af9",
+  "frameworkVersion": "1.2.0-alpha.49",
+  "sourceBase": "bf9845a3357d30b36cb68fe6b1cc89085803a669",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",
@@ -69,6 +69,7 @@ export const manifest=deepFreeze({
     "src/form/grammatica.js",
     "src/form/polygonum.js",
     "src/form/structura.js",
+    "src/form/tectum.js",
     "src/form/automatis.js",
     "src/form/compositio.js",
     "src/form/conversio.js",
@@ -123,6 +124,7 @@ export const manifest=deepFreeze({
     "src/form/grammatica.js",
     "src/form/polygonum.js",
     "src/form/structura.js",
+    "src/form/tectum.js",
     "src/geometry/compiler.js",
     "src/materials/registry.js",
     "LICENSE",
@@ -143,6 +145,7 @@ export const manifest=deepFreeze({
   ],
   "capabilities": [
     {"id":"geometry.compileShape","module":"src/geometry/compiler.js","symbol":"compileShape","kind":"query","dependencies":["src/core/validation.js","src/core/math.js","src/geometry/primitives.js","src/materials/registry.js"]},
+    {"id":"form.generatePitchedRoof","module":"src/form/tectum.js","symbol":"generatePitchedRoof","kind":"query","dependencies":["src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
     {"id":"form.generateWallStructure","module":"src/form/structura.js","symbol":"generateWallStructure","kind":"query","dependencies":["src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
     {"id":"form.generatePolygonalEnvelope","module":"src/form/polygonum.js","symbol":"generatePolygonalEnvelope","kind":"query","dependencies":["src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
     {"id":"form.generateMorphologicalDesign","module":"src/form/grammatica.js","symbol":"generateMorphologicalDesign","kind":"query","dependencies":["src/core/validation.js","src/core/math.js"]},
@@ -360,6 +363,7 @@ export const manifest=deepFreeze({
 });
 const loaders=Object.freeze({
   "src/geometry/compiler.js":()=>import("./src/geometry/compiler.js"),
+  "src/form/tectum.js":()=>import("./src/form/tectum.js"),
   "src/form/structura.js":()=>import("./src/form/structura.js"),
   "src/form/polygonum.js":()=>import("./src/form/polygonum.js"),
   "src/form/grammatica.js":()=>import("./src/form/grammatica.js"),
