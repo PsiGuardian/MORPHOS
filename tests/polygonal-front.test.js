@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {computeConvexFront as front,supportsConvexFront} from '../src/geometry/polygonal-front.js';
+const rect=[[0,0],[8,0],[8,6],[0,6]],square=[[0,0],[6,0],[6,6],[0,6]];
+const num=q=>Number(q.n)/Number(q.d),xy=p=>p.map(num);
+test('rectangle terminal ridge and exact inset',()=>{const r=front({ring:rect,times:[0,1,3,4]});assert.equal(num(r.terminalTime),3);assert.deepEqual(r.snapshots[1].points.map(xy),[[1,1],[7,1],[7,5],[1,5]]);assert.equal(r.snapshots[2].dimension,1);assert.deepEqual(r.snapshots[2].points.map(xy),[[3,3],[5,3]]);assert.equal(r.snapshots[3].dimension,-1);assert.equal(r.events.length,1);assert.deepEqual(r.events[0].disappearedEdges,[0,1,2,3]);assert.equal(r.skeleton.length,5);});
+test('square simultaneous terminal contact',()=>{const r=front({ring:square});assert.equal(r.events.length,1);assert.equal(r.events[0].front.dimension,0);assert.deepEqual(r.events[0].front.points.map(xy),[[3,3]]);assert.deepEqual(r.events[0].contacts[0].edges,[0,1,2,3]);});
+test('unequal speeds preserve exact time and direction',()=>{const r=front({ring:rect,speeds:[2,1,1,1],times:[1,2]});assert.equal(num(r.terminalTime),2);assert.deepEqual(r.snapshots[0].points.map(xy),[[1,2],[7,2],[7,5],[1,5]]);assert.equal(r.snapshots[1].dimension,1);});
+test('short bevel disappears before terminal time',()=>{const ring=[[0,0],[8,0],[8,5],[7,6],[0,6]],r=front({ring,times:[0,2.9]});assert(r.events.some(e=>e.kind==='edge-collapse'&&e.disappearedEdges.includes(2)));assert.equal(r.events.at(-1).kind,'terminal');assert.deepEqual(r,front({ring,times:[0,2.9]}));});
+test('clockwise ring and translation preserve time',()=>{const a=front({ring:rect}),b=front({ring:rect.slice().reverse().map(([x,y])=>[x+100,y-20])});assert.deepEqual(a.terminalTime,b.terminalTime);assert.equal(a.skeleton.length,b.skeleton.length);});
+test('reject unsupported topology, degeneracy and speed',()=>{for(const r of [[[0,0],[8,0],[3,3],[8,6],[0,6]],[[0,0],[4,4],[0,4],[4,0]],[[0,0],[4,0],[8,0],[8,6],[0,6]]]){assert(!supportsConvexFront(r));assert.throws(()=>front({ring:r}));}assert.throws(()=>front({ring:rect,speeds:[1,0,1,1]}));assert.throws(()=>front({ring:rect,times:[-1]}));});
