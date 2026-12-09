@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.47",
-  "sourceBase": "09b6692c1ce85ca40991edcef5f7c750a689e4f2",
+  "frameworkVersion": "1.2.0-alpha.48",
+  "sourceBase": "1ec0535ce18c713f2abc6ecaeb6cb8e3c0e31af9",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",

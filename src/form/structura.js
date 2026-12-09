@@ -12,8 +12,50 @@ const footprint=r=>r.slice(1).reduce((s,p)=>minus(s,area(p)),area(r[0]));
 const unit=v=>{const l=Math.hypot(...v);check(l>1e-6&&Number.isFinite(l),'short edge');return v.map(x=>x/l);};
 const lerp=(a,b,t)=>t===0?a:t===1?b:a.map((x,i)=>x+(b[i]-x)*t);
 const serial=q=>({n:String(q.n),d:String(q.d)});
+// Sufficient certificate: embedded wall-strip graph and oriented boundary cancellation.
+// A negative result means unknown, never invalid; the arrangement remains authoritative.
+function embeddedPartition(rings,offsets,faces,wallArea,interiorArea){
+ if(interiorArea.n<=0n||compareRational(plus(wallArea,interiorArea),footprint(rings))!==0)return false;
+ const points=[...rings.flat(),...offsets.flat()],raw=points.map(p=>p.map(binary));
+ if(new Set(points.map(p=>p.join(','))).size!==points.length)return false;
+ const d=raw.flat().reduce((m,q)=>q.d>m?q.d:m,1n);
+ const map=new Map(points.map((p,i)=>[p,raw[i].map(q=>q.n*(d/q.d))]));
+ const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const sign=x=>x>0n?1:x<0n?-1:0;
+ const between=(x,a,b)=>x>=a&&x<=b||x>=b&&x<=a;
+ const on=(p,a,b)=>between(p[0],a[0],b[0])&&between(p[1],a[1],b[1]);
+ const edges=[];for(const [j,r] of rings.entries())for(let i=0;i<r.length;i++){
+  const k=(i+1)%r.length;edges.push([r[i],r[k]],[offsets[j][i],offsets[j][k]],[r[i],offsets[j][i]]);
+ }
+ for(let i=0;i<edges.length;i++)for(let j=i+1;j<edges.length;j++){
+  const [a,b]=edges[i],[c,e]=edges[j];
+  if([0,1].some(k=>Math.max(a[k],b[k])<Math.min(c[k],e[k])||Math.max(c[k],e[k])<Math.min(a[k],b[k])))continue;
+  const [u,v,w,z]=[a,b,c,e].map(p=>map.get(p));
+  const shared=[a,b].find(p=>p===c||p===e);
+  if(shared){const o=map.get(shared),p=map.get(a===shared?b:a),q=map.get(c===shared?e:c);if(orient(o,p,q)===0n&&(on(p,o,q)||on(q,o,p)))return false;continue;}
+  const s=sign(orient(u,v,w)),t=sign(orient(u,v,z)),x=sign(orient(w,z,u)),y=sign(orient(w,z,v));
+  if(s*t<0&&x*y<0||s===0&&on(w,u,v)||t===0&&on(z,u,v)||x===0&&on(u,w,z)||y===0&&on(v,w,z))return false;
+ }
+ // With crossings excluded, one vertex suffices for strict ring containment.
+ function inside(p,r){const v=map.get(p);let odd=false;for(let i=0;i<r.length;i++){
+  const a=map.get(r[i]),b=map.get(r[(i+1)%r.length]);if((a[1]>v[1])!==(b[1]>v[1])&&sign(orient(a,b,v))===sign(b[1]-a[1]))odd=!odd;
+ }return odd;}
+ for(const rr of [rings,offsets])for(let i=1;i<rr.length;i++){
+  if(!inside(rr[i][0],rr[0]))return false;for(let j=1;j<i;j++)if(inside(rr[i][0],rr[j])||inside(rr[j][0],rr[i]))return false;
+ }
+ const wind=rings.map(r=>sign(signedArea(r).n));
+ if(offsets.some((r,i)=>sign(signedArea(r).n)!==wind[i]))return false;
+ // Every strip is strictly convex, oriented into material; paired spokes cancel.
+ // Thus the sum of oriented cell boundaries equals the original region boundary.
+ // Winding additivity gives exclusive coverage everywhere off the embedded edges.
+ for(const f of faces){const p=f.poly.map(v=>map.get(v)),s=wind[f.j]*(f.j===0?1:-1);
+  if(!s||!p.every((a,i)=>sign(orient(a,p[(i+1)%4],p[(i+2)%4]))===s))return false;
+ }
+ return true;
+}
 // Apertures use fractional edge stations (original ring order), absolute heights.
-export function generateWallStructure({rings,baseY,topY,thicknessM,apertures=[],miterLimit=4}={}){
+export function generateWallStructure({rings,baseY,topY,thicknessM,apertures=[],miterLimit=4,certification="auto"}={}){
+ check(certification==='auto'||certification==='arrangement','certification mode');
  check(Array.isArray(rings)&&rings.length>=1&&rings.length<=32&&rings.every(r=>Array.isArray(r)&&r.length>=3&&r.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))),'rings');
  const count=rings.reduce((n,r)=>n+r.length,0);
  check(count<=42,'segment budget');
@@ -34,14 +76,16 @@ export function generateWallStructure({rings,baseY,topY,thicknessM,apertures=[],
   faces.push({id:'wall:'+j+':'+i,j,i,a,b,c,d,poly,s});
  }
  // Exact arrangement certifies the represented offset candidate, not the irrational metric construction.
+ const wallArea=faces.reduce((s,f)=>plus(s,area(f.poly)),zero),interiorArea=footprint(offsets);
+ if(certification==='arrangement'||!embeddedPartition(rings,offsets,faces,wallArea,interiorArea)){
  const regions=[{id:'footprint',rings},{id:'interior',rings:offsets},...faces.map(f=>({id:f.id,rings:[f.poly]}))];
  const mesh=triangulateExactPlanar({regions,maxSegments:256,maxEvents:1024,maxTriangles:50000});
  check(mesh.triangles.every(t=>{const m=t.regions;return m.includes('footprint')&&Number(m.includes('interior'))+m.filter(id=>id.startsWith('wall:')).length===1;}),'overlap or uncovered footprint');
  check(compareRational(mesh.exactArea,footprint(rings))===0,'invalid footprint area');
- const wallArea=faces.reduce((s,f)=>plus(s,area(f.poly)),zero),interiorArea=footprint(offsets);
  check(interiorArea.n>0n&&compareRational(plus(wallArea,interiorArea),mesh.exactArea)===0,'invalid offset area');
  // Boundary simplicity: one original region edge per atomic edge and degree two per region boundary vertex.
  for(const id of ['footprint','interior']){const degree=new Map();for(const e of mesh.atomicEdges){const sources=e.sources.filter(s=>JSON.parse(s)[1]===id);if(!sources.length)continue;check(sources.length===1,'overlapping ring edge');for(const v of e.vertices)degree.set(v,(degree.get(v)??0)+1);}check([...degree.values()].every(n=>n===2),'nonmanifold ring');}
+ }
  const byEdge=new Map();for(const a of apertures){check(a&&Number.isInteger(a.ring)&&Number.isInteger(a.edge)&&faces.some(f=>f.j===a.ring&&f.i===a.edge),'aperture edge');check([a.t0,a.t1,a.bottomY,a.topY].every(Number.isFinite)&&a.t0>0&&a.t1<1&&a.t1>a.t0&&a.bottomY>=baseY&&a.topY<topY&&a.topY>a.bottomY,'aperture bounds');const id='wall:'+a.ring+':'+a.edge;check(!byEdge.has(id),'one aperture per edge');byEdge.set(id,a);}
  const levels=[...new Set([baseY,topY,...apertures.flatMap(a=>[a.bottomY,a.topY])])].sort((a,b)=>a-b);
  check(levels.length<=16&&count*levels.length<=672,'vertical budget');
