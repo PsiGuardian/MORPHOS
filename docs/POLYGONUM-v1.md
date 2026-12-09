@@ -1,0 +1,5 @@
+# POLYGONUM v1
+
+Pure bounded candidate envelope for an open planar exterior ring and strictly interior holes. Coordinates are finite Float64 values in a local x/z chart, with baseY and topY in metres. The existing rational planar arrangement validates coverage and triangulates optional cut constraints. It retains concavities and holes, refuses overlapping or nonmanifold ring boundaries and returns oriented floor, roof and wall indices sharing vertices, exact rational area and vertical envelope volume as decimal strings, and original facade tangent frames. No physical admission, material wall thickness, pitched roof, room layout or renderer. Projection budget applies to the planar Float64 projection. The exact values describe the represented binary coordinates, not survey accuracy. Limits: 32 rings, 256 segments, 1024 events, 50000 planar triangles. A constraint is a subdivision, not a physical wall.
+
+Capability: form.generatePolygonalEnvelope. Targeted tests: node --test tests/polygonum.test.js.
