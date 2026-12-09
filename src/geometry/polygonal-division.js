@@ -6,6 +6,23 @@ const cross=(a,b)=>sub(mul(a[0],b[1]),mul(a[1],b[0])),turn=(a,b,c)=>cross(diff(b
 const key=a=>a.n+'/'+a.d,serial=a=>({n:String(a.n),d:String(a.d)}),point=p=>p.map(serial),sgn=a=>a.n>0n?1:a.n<0n?-1:0;
 const check=(v,m)=>{if(!v)throw new TypeError('DIVISIO '+m);};
 function validate(rings){check(Array.isArray(rings)&&rings.length>=1&&rings.length<=8&&rings.every(r=>Array.isArray(r)&&r.length>=3&&r.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))&&rings.reduce((s,r)=>s+r.length,0)<=40,'ring budget');return preparePolygonalFootprint(rings).mesh.exactArea;}
+// Shared event detector for affine trajectories, in absolute time.
+export function detectFrontContacts(edges,vertices,after){
+ const at=(i,t)=>vertices[i].p.map((x,k)=>add(x,mul(vertices[i].v[k],t))),root=(a,b)=>b.n===0n?null:div(neg(a),b);
+ let first=null,contacts=[];
+ const put=(t,event)=>{if(t===null||cmp(t,after)<=0)return;if(first===null||cmp(t,first)<0){first=t;contacts=[];}if(cmp(t,first)===0)contacts.push(event);};
+ for(const [i,e] of edges.entries()){
+  const a=vertices[e.a],b=vertices[e.b],t=root(dot(diff(b.p,a.p),e.d),dot(diff(b.v,a.v),e.d));
+  if(t&&cmp(t,after)>0&&at(e.a,t).every((p,k)=>cmp(p,at(e.b,t)[k])===0))put(t,{kind:'edge-collapse',ring:e.ring,edge:e.edge,point:point(at(e.a,t))});
+ }
+ for(const [i,v] of vertices.entries())for(const [k,e] of edges.entries()){
+  if(v.incident.includes(k))continue;
+  const a=sub(dot(e.n,v.p),e.c),b=sub(dot(e.n,v.v),e.v),ts=[];
+  if(b.n!==0n)ts.push(root(a,b));else if(a.n===0n){for(const j of [e.a,e.b])ts.push(root(dot(diff(v.p,vertices[j].p),e.d),dot(diff(v.v,vertices[j].v),e.d)));}
+  for(const t of ts){if(!t||cmp(t,after)<=0||first&&cmp(t,first)>0)continue;const p=at(i,t),u=at(e.a,t),w=at(e.b,t);if(dot(diff(p,u),e.d).n<0n||dot(diff(w,p),e.d).n<0n)continue;put(t,{kind:'vertex-edge-contact',vertex:{ring:v.ring,index:v.vertex,reflex:v.reflex},edge:{ring:e.ring,index:e.edge},point:point(p),interior:dot(diff(p,u),e.d).n>0n&&dot(diff(w,p),e.d).n>0n});}
+ }
+ return {first,contacts,at};
+}
 // All support coefficients are exact after binary64 length approximation.
 // This query stops at the first event; no post-event topology is inferred.
 export function computeFirstFrontEvent({rings,speeds,times=[]}={}){
@@ -17,19 +34,7 @@ export function computeFirstFrontEvent({rings,speeds,times=[]}={}){
   for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length],d=diff(b,a),length=Math.hypot(...d.map(x=>binaryRound(x,64)));check(Number.isFinite(length)&&length>0,'edge length');const n=[neg(d[1]),d[0]].map(x=>sign>0?x:neg(x));edges.push({ring:j,edge:i,n,c:dot(n,a),v:mul(binary(length),binary(speeds[j][i])),d,a:first+i,b:first+(i+1)%r.length});}
   for(let i=0;i<r.length;i++){const prev=edges[first+(i+r.length-1)%r.length],next=edges[first+i],det=cross(prev.n,next.n);check(det.n!==0n,'collinear consecutive edges');const solve=(a,b)=>[div(sub(mul(a,next.n[1]),mul(prev.n[1],b)),det),div(sub(mul(prev.n[0],b),mul(a,next.n[0])),det)];const reflex=sgn(turn(r[(i+r.length-1)%r.length],r[i],r[(i+1)%r.length]))*sign<0;vertices.push({ring:j,vertex:i,p:r[i],v:solve(prev.v,next.v),reflex,incident:[first+(i+r.length-1)%r.length,first+i]});}
  }
- const at=(i,t)=>vertices[i].p.map((x,k)=>add(x,mul(vertices[i].v[k],t))),root=(a,b)=>b.n===0n?null:div(neg(a),b);
- let first=null,contacts=[];
- const put=(t,event)=>{if(t===null||t.n<=0n)return;if(first===null||cmp(t,first)<0){first=t;contacts=[];}if(cmp(t,first)===0)contacts.push(event);};
- for(const [i,e] of edges.entries()){
-  const a=vertices[e.a],b=vertices[e.b],t=root(dot(diff(b.p,a.p),e.d),dot(diff(b.v,a.v),e.d));
-  if(t&&t.n>0n&&at(e.a,t).every((p,k)=>cmp(p,at(e.b,t)[k])===0))put(t,{kind:'edge-collapse',ring:e.ring,edge:e.edge,point:point(at(e.a,t))});
- }
- for(const [i,v] of vertices.entries())for(const [k,e] of edges.entries()){
-  if(v.incident.includes(k))continue;
-  const a=sub(dot(e.n,v.p),e.c),b=sub(dot(e.n,v.v),e.v),ts=[];
-  if(b.n!==0n)ts.push(root(a,b));else if(a.n===0n){for(const j of [e.a,e.b])ts.push(root(dot(diff(v.p,vertices[j].p),e.d),dot(diff(v.v,vertices[j].v),e.d)));}
-  for(const t of ts){if(!t||t.n<=0n||first&&cmp(t,first)>0)continue;const p=at(i,t),u=at(e.a,t),w=at(e.b,t);if(dot(diff(p,u),e.d).n<0n||dot(diff(w,p),e.d).n<0n)continue;put(t,{kind:'vertex-edge-contact',vertex:{ring:v.ring,index:v.vertex,reflex:v.reflex},edge:{ring:e.ring,index:e.edge},point:point(p),interior:dot(diff(p,u),e.d).n>0n&&dot(diff(w,p),e.d).n>0n});}
- }
+ const {first,contacts,at}=detectFrontContacts(edges,vertices,zero);
  check(first!==null,'no positive event certified');
  return {version:1,contract:'DIVISIO-first-event-v1',metric:'binary64-length-rational-events',firstTime:serial(first),contacts,vertices:vertices.map(v=>({ring:v.ring,vertex:v.vertex,reflex:v.reflex,origin:point(v.p),velocity:point(v.v)})),snapshots:times.map(t=>{const x=binary(t);return {time:serial(x),status:cmp(x,first)>0?'beyond-first-event':cmp(x,first)===0?'contact':'before-event',rings:cmp(x,first)>0?null:rr.map((r,j)=>vertices.map((v,i)=>[v,i]).filter(([v])=>v.ring===j).map(([,i])=>point(at(i,x))))};}),physicalEvaluation:'not-performed'};
 }

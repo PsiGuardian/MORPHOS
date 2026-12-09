@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.52",
-  "sourceBase": "cde2942efb6127ec3ddf36941ac5fcf3df5ee0f5",
+  "frameworkVersion": "1.2.0-alpha.53",
+  "sourceBase": "c83a14c8dd8a4e14ca4a43202248e786f6310b0d",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",
@@ -72,6 +72,7 @@ export const manifest=deepFreeze({
     "src/form/tectum.js",
     "src/geometry/polygonal-front.js",
     "src/geometry/polygonal-division.js",
+    "src/geometry/polygonal-connectivity.js",
     "src/form/automatis.js",
     "src/form/compositio.js",
     "src/form/conversio.js",
@@ -129,6 +130,7 @@ export const manifest=deepFreeze({
     "src/form/tectum.js",
     "src/geometry/polygonal-front.js",
     "src/geometry/polygonal-division.js",
+    "src/geometry/polygonal-connectivity.js",
     "src/geometry/compiler.js",
     "src/materials/registry.js",
     "LICENSE",
@@ -149,6 +151,7 @@ export const manifest=deepFreeze({
   ],
   "capabilities": [
     {"id":"geometry.compileShape","module":"src/geometry/compiler.js","symbol":"compileShape","kind":"query","dependencies":["src/core/validation.js","src/core/math.js","src/geometry/primitives.js","src/materials/registry.js"]},
+    {"id":"geometry.computeKineticFront","module":"src/geometry/polygonal-connectivity.js","symbol":"computeKineticFront","kind":"query","dependencies":["src/geometry/polygonal-division.js","src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
     {"id":"geometry.computeFirstFrontEvent","module":"src/geometry/polygonal-division.js","symbol":"computeFirstFrontEvent","kind":"query","dependencies":["src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
     {"id":"geometry.computeOrthogonalInset","module":"src/geometry/polygonal-division.js","symbol":"computeOrthogonalInset","kind":"query","dependencies":["src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
     {"id":"geometry.computeConvexFront","module":"src/geometry/polygonal-front.js","symbol":"computeConvexFront","kind":"query","dependencies":["src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
@@ -370,6 +373,7 @@ export const manifest=deepFreeze({
 });
 const loaders=Object.freeze({
   "src/geometry/compiler.js":()=>import("./src/geometry/compiler.js"),
+  "src/geometry/polygonal-connectivity.js":()=>import("./src/geometry/polygonal-connectivity.js"),
   "src/geometry/polygonal-division.js":()=>import("./src/geometry/polygonal-division.js"),
   "src/geometry/polygonal-front.js":()=>import("./src/geometry/polygonal-front.js"),
   "src/form/tectum.js":()=>import("./src/form/tectum.js"),
