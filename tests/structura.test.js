@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {generateWallStructure as build} from '../src/form/structura.js';
+const rect=[[0,0],[8,0],[8,6],[0,6]],spec={rings:[rect],baseY:0,topY:3,thicknessM:.5};
+const volume=r=>Number(r.materialVolumeM3.n)/Number(r.materialVolumeM3.d);
+test('closed wall band, true material volume, void retained',()=>{const r=build(spec);assert.deepEqual(r.interiorRings,[[[.5,.5],[7.5,.5],[7.5,5.5],[.5,5.5]]]);assert.equal(volume(r),39);assert.equal(r.physicalEvaluation,'not-performed');});
+test('door and window subtract through-volume; deterministic',()=>{const a={ring:0,edge:0,t0:.25,t1:.5,bottomY:0,topY:2},b={ring:0,edge:1,t0:.25,t1:.5,bottomY:1,topY:2};const r=build({...spec,apertures:[a,b]});assert.equal(volume(r),36.4375);assert.deepEqual(r,build({...spec,apertures:[a,b]}));assert.equal(r.apertureCount,2);});
+test('concave building and courtyard; reversed orientation',()=>{const l=[[0,0],[8,0],[8,3],[3,3],[3,8],[0,8]],hole=[[2,2],[4,2],[4,4],[2,4]];for(const rings of [[l],[rect,hole],[rect.slice().reverse(),hole.slice().reverse()]]){const r=build({...spec,rings});assert.ok(volume(r)>0);assert.equal(r.interiorRings.length,rings.length);}});
+test('oblique walls retain thickness on long edges',()=>{const p=[[0,0],[5,5],[2,8],[-3,3]],r=build({...spec,rings:[p]});const a=r.interiorRings[0][0];assert.ok(Math.abs((a[1]-a[0])/Math.sqrt(2)-.5)<1e-12);});
+test('refuses collapse, excessive miter, invalid rings and invalid apertures',()=>{for(const s of [{thicknessM:4},{rings:[[[0,0],[8,0],[.001,.001]]]},{rings:[[[0,0],[4,4],[0,4],[4,0]]]},{rings:[rect,[[9,1],[10,1],[10,2],[9,2]]]},{apertures:[{ring:0,edge:0,t0:0,t1:.5,bottomY:0,topY:2}]}])assert.throws(()=>build({...spec,...s}));});

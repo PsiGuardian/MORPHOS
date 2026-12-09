@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.46",
-  "sourceBase": "df21fa6f6552ebc20e4d15e26761612b2931015a",
+  "frameworkVersion": "1.2.0-alpha.47",
+  "sourceBase": "09b6692c1ce85ca40991edcef5f7c750a689e4f2",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",
@@ -68,6 +68,7 @@ export const manifest=deepFreeze({
     "src/form/architectura.js",
     "src/form/grammatica.js",
     "src/form/polygonum.js",
+    "src/form/structura.js",
     "src/form/automatis.js",
     "src/form/compositio.js",
     "src/form/conversio.js",
@@ -121,6 +122,7 @@ export const manifest=deepFreeze({
   "vendorFiles": [
     "src/form/grammatica.js",
     "src/form/polygonum.js",
+    "src/form/structura.js",
     "src/geometry/compiler.js",
     "src/materials/registry.js",
     "LICENSE",
@@ -141,6 +143,7 @@ export const manifest=deepFreeze({
   ],
   "capabilities": [
     {"id":"geometry.compileShape","module":"src/geometry/compiler.js","symbol":"compileShape","kind":"query","dependencies":["src/core/validation.js","src/core/math.js","src/geometry/primitives.js","src/materials/registry.js"]},
+    {"id":"form.generateWallStructure","module":"src/form/structura.js","symbol":"generateWallStructure","kind":"query","dependencies":["src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
     {"id":"form.generatePolygonalEnvelope","module":"src/form/polygonum.js","symbol":"generatePolygonalEnvelope","kind":"query","dependencies":["src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
     {"id":"form.generateMorphologicalDesign","module":"src/form/grammatica.js","symbol":"generateMorphologicalDesign","kind":"query","dependencies":["src/core/validation.js","src/core/math.js"]},
     {"id":"geometry.transformExactSurfaceComplex","module":"src/geometry/exact-surface-complex.js","symbol":"transformExactSurfaceComplex","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
@@ -357,6 +360,7 @@ export const manifest=deepFreeze({
 });
 const loaders=Object.freeze({
   "src/geometry/compiler.js":()=>import("./src/geometry/compiler.js"),
+  "src/form/structura.js":()=>import("./src/form/structura.js"),
   "src/form/polygonum.js":()=>import("./src/form/polygonum.js"),
   "src/form/grammatica.js":()=>import("./src/form/grammatica.js"),
   "src/geometry/exact-surface-complex.js":()=>import("./src/geometry/exact-surface-complex.js"),
