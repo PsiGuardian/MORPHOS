@@ -86,3 +86,6 @@ Application MORPHOS : classer géométrie, topologie, anatomie, invariances, app
 
 ## GENERALIZATIO III · DYNAMICA
 Lire `docs/GENERALIZATIO-III-DYNAMICA.md` avant toute modification des nouvelles capacités. Préserver les refus, les budgets, la séparation entre observations géométriques, réponse mécanique candidate et autorité native. Ne pas annoncer l'admission dynamique intégrale, ni modifier les vendors sans lot qualifié.
+
+## GRAMMATICA
+Les règles de forme produisent des designs candidats GENESIS, sans créer de matière ni de solveur de maillage concurrent. Les grammaires régionales et historiques appartiennent au client Origins. Les limites de domaine, de filiation et de budget sont documentées dans docs/GRAMMATICA-v1.md.

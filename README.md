@@ -1,3 +1,7 @@
+## 1.2.0-alpha.45 — ARCHITECTURA I · GRAMMATICA (candidat autonome)
+
+Grammaire déclarative de subdivisions orthogonales, choix par graine et filiation, émission du design GENESIS natif avec volumes vides explicites. Voir [docs/GRAMMATICA-v1.md](docs/GRAMMATICA-v1.md). Aucune admission physique, polygonale ou intégration Origins.
+
 ## 1.2.0-alpha.44 — GENERALIZATIO III · DYNAMICA (candidat autonome)
 
 Voir [docs/GENERALIZATIO-III-DYNAMICA.md](docs/GENERALIZATIO-III-DYNAMICA.md) : contrats, qualifications et limites. Pas de promotion stable ni d'admission physique d'Origins.

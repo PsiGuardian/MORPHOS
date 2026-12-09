@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.44",
-  "sourceBase": "bafabe9ffa46e9a4f34a85fd0b3a1ba96d2bedd5",
+  "frameworkVersion": "1.2.0-alpha.45",
+  "sourceBase": "ec6612a9a0156ecb2ad7d0dd31e60d21d6e4d938",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",
@@ -66,6 +66,7 @@ export const manifest=deepFreeze({
     "src/core/validation.js",
     "src/fabrica/client.js",
     "src/form/architectura.js",
+    "src/form/grammatica.js",
     "src/form/automatis.js",
     "src/form/compositio.js",
     "src/form/conversio.js",
@@ -117,6 +118,9 @@ export const manifest=deepFreeze({
     "src/geometry/exact-surface-complex.js"
   ],
   "vendorFiles": [
+    "src/form/grammatica.js",
+    "src/geometry/compiler.js",
+    "src/materials/registry.js",
     "LICENSE",
     "plugin.js",
     "src/anatomy/kinesis.js",
@@ -134,6 +138,8 @@ export const manifest=deepFreeze({
     "src/geometry/exact-surface-complex.js"
   ],
   "capabilities": [
+    {"id":"geometry.compileShape","module":"src/geometry/compiler.js","symbol":"compileShape","kind":"query","dependencies":["src/core/validation.js","src/core/math.js","src/geometry/primitives.js","src/materials/registry.js"]},
+    {"id":"form.generateMorphologicalDesign","module":"src/form/grammatica.js","symbol":"generateMorphologicalDesign","kind":"query","dependencies":["src/core/validation.js","src/core/math.js"]},
     {"id":"geometry.transformExactSurfaceComplex","module":"src/geometry/exact-surface-complex.js","symbol":"transformExactSurfaceComplex","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
     {"id":"geometry.integrateExactHeightDifference","module":"src/geometry/exact-surface-complex.js","symbol":"integrateExactHeightDifference","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
     {"id":"geometry.compileExactSurfaceAssembly","module":"src/geometry/exact-surface-complex.js","symbol":"compileExactSurfaceAssembly","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
@@ -347,6 +353,8 @@ export const manifest=deepFreeze({
   ]
 });
 const loaders=Object.freeze({
+  "src/geometry/compiler.js":()=>import("./src/geometry/compiler.js"),
+  "src/form/grammatica.js":()=>import("./src/form/grammatica.js"),
   "src/geometry/exact-surface-complex.js":()=>import("./src/geometry/exact-surface-complex.js"),
   "src/geometry/exact-planar.js":()=>import("./src/geometry/exact-planar.js"),
   "src/geometry/exact-convex.js":()=>import("./src/geometry/exact-convex.js"),

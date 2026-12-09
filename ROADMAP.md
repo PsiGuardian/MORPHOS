@@ -108,3 +108,7 @@ Ce calendrier autonome supplante les cibles préliminaires de docs/CYCLE-II-AUDI
 ### GENERALIZATIO I — état candidat
 
 TER-03/M01–M04/M07/M10–M11 : noyau planaire, projections, sections, intégrale et deltas implémentés/ciblés ; filtre certifié, domaines réels et filiation ouverts.
+
+## ARCHITECTURA I · GRAMMATICA
+
+Voir [contrat v1, qualification et limites](docs/GRAMMATICA-v1.md). Prochain lot : contours polygonaux exacts et interfaces de façades, avant intégration du worker.

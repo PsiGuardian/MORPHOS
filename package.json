@@ -1,6 +1,6 @@
 {
   "name": "@arkhe/morphos",
-  "version": "1.2.0-alpha.44",
+  "version": "1.2.0-alpha.45",
   "private": true,
   "type": "module",
   "engines": {
@@ -23,7 +23,8 @@
     "benchmark:form": "node examples/form/benchmark.js",
     "benchmark:fabrica": "node examples/fabrica/benchmark.js",
     "benchmark:sdk": "node examples/sdk/benchmark.js",
-    "test:plugin": "node --test tests/vendor-plugin.test.js"
+    "test:plugin": "node --test tests/vendor-plugin.test.js",
+    "benchmark:grammatica": "node examples/grammatica-benchmark.mjs"
   },
   "license": "MIT"
 }

@@ -152,3 +152,5 @@ export {designAdaptivePlanarAlignment} from './geometry/planar-alignment.js';
 export {designVariableTerrainStrip} from './geometry/terrain-strip.js';
 
 export * from './geometry/exact-surface-complex.js';
+
+export * from './form/grammatica.js';
