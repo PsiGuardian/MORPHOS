@@ -1,3 +1,15 @@
+## 1.2.0-alpha.44 — GENERALIZATIO III · DYNAMICA (candidat autonome)
+
+Voir [docs/GENERALIZATIO-III-DYNAMICA.md](docs/GENERALIZATIO-III-DYNAMICA.md) : contrats, qualifications et limites. Pas de promotion stable ni d'admission physique d'Origins.
+
+## 1.2.0-alpha.43 — GENERALIZATIO II · COMPOSITIO (candidat autonome)
+
+Voir [docs/GENERALIZATIO-II-COMPOSITIO.md](docs/GENERALIZATIO-II-COMPOSITIO.md) pour les nouvelles capacités, invariants, qualifications et limites. Pas de promotion stable ni d'admission physique d'Origins.
+
+## 1.2.0-alpha.42 — GENERALIZATIO I · NUCLEUS (candidat expérimental)
+
+Noyau rationnel partagé, arrangement planaire exact de régions ouvertes, triangulation contrainte, projection affine et relèvement par champ, intégrale signée, deltas canoniques et sections adaptatives. 61 tests ciblés réussis. Pas de reconstruction 3D arbitraire ni admission mécanique. Voir [docs/GENERALIZATIO-I-NUCLEUS.md](docs/GENERALIZATIO-I-NUCLEUS.md).
+
 ## 1.2.0-alpha.41 — CAVITAS (candidat expérimental)
 
 Admission rationnelle des triangles décodés, intervalles occupés/libres, BVH persistant et deux capacités sélectives. 32 tests ciblés dont contacts natifs HYDROS par paires sur un pont ; pas de corps composé ni qualification GLB réelle. Voir [docs/CAVITAS.md](docs/CAVITAS.md).

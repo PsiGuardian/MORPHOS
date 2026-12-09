@@ -3,12 +3,8 @@
 import {add,sub,mul,cross,point} from '../core/math.js';
 import {id,ref,requireThat as check} from '../core/validation.js';
 import {primitive} from './primitives.js';
-const abs=x=>x<0n?-x:x,gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a;};
+import {abs,gcd,rational,plus,minus,times,binary,binaryRound,compareRational} from "./exact-rational.js";
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0n),axes=[0,1,2];
-function rational(n,d=1n){check(d!==0n,'zero denominator');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
-const plus=(a,b)=>rational(a.n*b.d+b.n*a.d,a.d*b.d),minus=(a,b)=>plus(a,{n:-b.n,d:b.d}),times=(a,b)=>rational(a.n*b.n,a.d*b.d);
-const buffer=new DataView(new ArrayBuffer(8));
-function binary(x){check(typeof x==='number'&&Number.isFinite(x),'finite coordinate required');if(x===0)return rational(0n);buffer.setFloat64(0,x);const bits=buffer.getBigUint64(0),exp=Number((bits>>52n)&2047n),n=((bits&((1n<<52n)-1n))+(exp?1n<<52n:0n))*(bits>>63n?-1n:1n),e=(exp||1)-1075;return e>=0?rational(n<<BigInt(e)):rational(n,1n<<BigInt(-e));}
 function homogeneous(n,d=1n){check(d!==0n,'zero homogeneous denominator');if(d<0n){n=mul(n,-1n);d=-d;}const g=[...n,d].reduce(gcd,0n);return {n:n.map(x=>x/g),d:d/g};}
 function pack(q){const d=q.reduce((a,b)=>a*b.d,1n);return homogeneous(q.map(x=>x.n*(d/x.d)),d);}
 const key=v=>[...v.n,v.d].join(','),diff=(a,b)=>sub(mul(a.n,b.d),mul(b.n,a.d)),evalPlane=(h,v)=>dot(h.n,v.n)-h.h*v.d;
@@ -130,7 +126,6 @@ export function buildExactBoundary(handles,previous=null,{reference=false}={}){
  boundaries.set(result,{handles:map,neighbors,fragments,records,revision,mesh,index});return result;
 }
 // Direct rational -> binary32, rounding ties to even, as in ORIGO TRANSMISSIO.
-function binaryRound(q,bits){const label='Float'+bits,limit=bits===32?127:1023,fraction=bits===32?23:52,minimum=bits===32?-149:-1074;if(q.n===0n)return 0;const n=abs(q.n),d=q.d;let e=n.toString(2).length-d.toString(2).length;if((e>=0?n<d<<BigInt(e):n<<BigInt(-e)<d))e--;check(e<=limit,label+' overflow');const step=Math.max(minimum,e-fraction),a=step<0?n<<BigInt(-step):n,b=step>0?d<<BigInt(step):d;let m=a/b;const rem=a%b;if(2n*rem>b||2n*rem===b&&m%2n!==0n)m++;const x=Number(m)*2**step*(q.n<0n?-1:1);const rounded=bits===32?Math.fround(x):x;check(Number.isFinite(rounded),label+' overflow');return rounded;}
 function parseVertex(k){const q=k.split(',').map(BigInt);return {n:q.slice(0,3),d:q[3]};}
 function projectFaces(faces,{origin=[0,0,0],maxErrorM}={},bits=32){
  const label='Float'+bits;check(Array.isArray(origin)&&origin.length===3&&origin.every(Number.isFinite)&&Number.isFinite(maxErrorM)&&maxErrorM>=0,'boundary and projection budget required');
@@ -206,7 +201,7 @@ export function admitDecodedConvexMesh({id:cellId,materialRef,positions,indices}
  const faces=[];for(let i=0;i<indices.length;i+=3){const f=[indices[i],indices[i+1],indices[i+2]];check(f.every(j=>Number.isSafeInteger(j)&&j>=0&&j<remap.length),'invalid decoded index');faces.push(f.map(j=>remap[j]));}
  return admit(cellId,materialRef,vertices,faces,rational(0n));
 }
-const compareRational=(a,b)=>{const d=a.n*b.d-b.n*a.d;return d<0n?-1:d>0n?1:0;};
+
 // Closed segment / closed convex cell clipping. Parameters are exact in [0,1].
 function segmentInterval(c,a,b){let lo=rational(0n),hi=rational(1n);for(const h of c.planes){const u=evalPlane(h,a)*b.d,v=evalPlane(h,b)*a.d;
  if(u>0n&&v>0n)return null;if(u<=0n&&v<=0n)continue;const t=rational(u,u-v);if(u>0n){if(compareRational(t,lo)>0)lo=t;}else if(compareRational(t,hi)<0)hi=t;
@@ -223,4 +218,35 @@ export function observeExactSegment(boundary,startM,endM){
  for(const r of occupied){if(compareRational(cursor,r.lo)<0)free.push({lo:cursor,hi:r.lo,includeLo,includeHi:false});cursor=r.hi;includeLo=false;}
  if(compareRational(cursor,one)<0)free.push({lo:cursor,hi:one,includeLo,includeHi:true});
  return {revision:state.revision,occupied,free,cellIntervals:intervals,work:{candidates:query.ids.length,bvhVisited:query.visited},physicalEvaluation:'not-performed'};
+}
+
+/** Partition a bounded open triangular sheet by the admitted solid union.
+ * Reuses FINITIO planes, BVH, polygon cuts and exact interior samples.
+ * Local side occupation distinguishes exposed face from buried shared interface.
+ * No volumetric remeshing, physical admission or material assignment. */
+export function classifyExactSheetAgainstSolids(boundary,triangleM,{maxFragments=4096}={}){
+ const state=boundaries.get(boundary);check(state&&Array.isArray(triangleM)&&triangleM.length===3&&Number.isSafeInteger(maxFragments)&&maxFragments>=1&&maxFragments<=4096,'admitted boundary and sheet budget required');
+ const vertices=triangleM.map(p=>{check(Array.isArray(p)&&p.length===3,'sheet vertex');return pack(p.map(binary));});
+ const n=cross(diff(vertices[1],vertices[0]),diff(vertices[2],vertices[0]));check(n.some(x=>x!==0n),'degenerate sheet');
+ const axis=axes.reduce((i,j)=>abs(n[j])>abs(n[i])?j:i,0),x=(axis+1)%3,y=(axis+2)%3;
+ const area=poly=>{let s=rational(0n);for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];s=plus(s,rational(a.n[x]*b.n[y]-a.n[y]*b.n[x],a.d*b.d));}return rational(abs(s.n),2n*s.d);};
+ const query=queryBoxes(state.index.root,bounds({vertices})),cs=query.ids.sort().map(id=>admitted.get(state.handles.get(id)));
+ const planes=new Map();for(const c of cs)for(const h of c.planes)planes.set(planeKey(h),h);
+ let polys=[vertices];for(const h of planes.values()){polys=polys.flatMap(p=>cutPolygon(p,h));check(polys.length<=maxFragments,'sheet fragment budget');}
+ const totals={outside:rational(0n),interior:rational(0n),'exposed-boundary':rational(0n)},fragments=[];
+ for(const poly of polys){
+  const a=area(poly);check(a.n>0n,'degenerate sheet fragment');const p=sample(poly),positive=[],negative=[];
+  for(const c of cs){
+   const signs=c.planes.map(h=>evalPlane(h,p));if(signs.some(s=>s>0n))continue;
+   const active=c.planes.filter((_,i)=>signs[i]===0n);
+   check(active.every(h=>cross(h.n,n).every(x=>x===0n)),'unpartitioned sheet incidence');
+   if(active.every(h=>dot(h.n,n)<=0n))positive.push(c.id);
+   if(active.every(h=>dot(h.n,n)>=0n))negative.push(c.id);
+  }
+  const classification=positive.length&&negative.length?'interior':positive.length||negative.length?'exposed-boundary':'outside';
+  totals[classification]=plus(totals[classification],a);
+  fragments.push({vertexKeys:poly.map(key),classification,positiveCells:positive,negativeCells:negative,exactProjectedArea:a});
+ }
+ const exactProjectedArea=area(vertices);check(compareRational(Object.values(totals).reduce(plus,rational(0n)),exactProjectedArea)===0,'sheet partition measure mismatch');
+ return {version:1,boundaryRevision:state.revision,projectionAxis:axis,exactProjectedArea,totals,fragments,work:{candidates:query.ids.length,bvhVisited:query.visited,cutPlanes:planes.size},physicalEvaluation:'not-performed'};
 }

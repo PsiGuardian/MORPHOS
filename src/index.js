@@ -145,3 +145,10 @@ export * from './form/informatio.js';
 export * from './geometry/rectilinear-footprint.js';
 
 export * from './geometry/exact-convex.js';
+
+export * from './geometry/exact-planar.js';
+
+export {designAdaptivePlanarAlignment} from './geometry/planar-alignment.js';
+export {designVariableTerrainStrip} from './geometry/terrain-strip.js';
+
+export * from './geometry/exact-surface-complex.js';

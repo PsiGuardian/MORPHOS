@@ -11,7 +11,7 @@ test('ADMISSIO selective ABI: isolated profile loads only exact geometry depende
  try{
   const symbols=['admitCompiledBox','admitExactConvexCell','intersectExactConvex','measureExactUnion'];
   const rows=symbols.map(s=>manifest.capabilities.find(r=>r.id==='geometry.'+s));assert.ok(rows.every(Boolean));
-  const files=new Set(['plugin.js',...rows.flatMap(r=>[r.module,...r.dependencies])]);assert.equal(files.size,5);
+  const files=new Set(['plugin.js',...rows.flatMap(r=>[r.module,...r.dependencies])]);assert.equal(files.size,6);assert.ok(files.has('src/geometry/exact-rational.js'));
   await writeFile(join(dir,'package.json'),JSON.stringify({type:'module'}));
   for(const file of files){assert.ok(manifest.vendorFiles.includes(file));const dest=join(dir,file);await mkdir(dirname(dest),{recursive:true});await copyFile(join(root,file),dest);}
   const plugin=await import(pathToFileURL(join(dir,'plugin.js')).href),loaded=await Promise.all(rows.map(r=>plugin.loadCapability(r.id)));assert.ok(loaded.every(fn=>typeof fn==='function'));

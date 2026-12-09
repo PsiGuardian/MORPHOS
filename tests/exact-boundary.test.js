@@ -45,3 +45,19 @@ test('FINITIO native compiler -> FORM cells -> subtraction of enclosed cavity',(
 test('FINITIO moving domain invalidates old and new neighbors, no hidden owner residue',()=>{
  const hs=[admit(cube('a')),admit(cube('b',[.5,0,0])),admit(cube('c',[3,0,0])),admit(cube('d',[9,0,0]))],a=boundary(hs),next=[hs[0],admit(cube('b',[3,0,0])),hs[2],hs[3]],b=boundary(next,a);assert.equal(b.work.recomputed,3);assert.equal(b.work.stitched,3);assert.deepEqual(b.faces,boundary(next,null,{reference:true}).faces);assert.equal(b.delta.owners.some(r=>r.id==='c'&&r.faces.length===0),true);assert.equal(b.delta.owners.some(r=>r.id==='d'),false);exact(b.exactVolumeM3,3n);
 });
+
+test('COMPOSITIO: open sheet through solid, exact projected partition and no fictitious material',async()=>{
+ const {classifyExactSheetAgainstSolids:classify}=await import('../src/geometry/exact-convex.js');
+ const b=boundary([admit(cube('a'))]),r=classify(b,[[-1,-1,.5],[3,-1,.5],[-1,3,.5]]);
+ exact(r.exactProjectedArea,8n);exact(r.totals.interior,1n);exact(r.totals.outside,7n);exact(r.totals['exposed-boundary'],0n);
+ assert.equal(r.physicalEvaluation,'not-performed');assert.ok(r.fragments.every(x=>x.classification!=='interior'||x.positiveCells[0]==='a'&&x.negativeCells[0]==='a'));
+ assert.throws(()=>classify(b,[[-1,-1,.5],[3,-1,.5],[-1,3,.5]],{maxFragments:1}),/budget/);
+});
+test('COMPOSITIO: two-sided occupied internal interface vs exposed face',async()=>{
+ const {classifyExactSheetAgainstSolids:classify}=await import('../src/geometry/exact-convex.js');
+ const b=boundary([admit(cube('a')),admit(cube('b',[1,0,0]))]),r=classify(b,[[1,0,0],[1,1,0],[1,0,1]]);
+ exact(r.totals.interior,1n,2n);exact(r.totals['exposed-boundary'],0n);
+ assert.deepEqual(r.fragments[0].positiveCells,['b']);assert.deepEqual(r.fragments[0].negativeCells,['a']);
+ const e=classify(b,[[0,0,0],[0,1,0],[0,0,1]]);
+ exact(e.totals['exposed-boundary'],1n,2n);assert.deepEqual(e.fragments[0].positiveCells,['a']);assert.deepEqual(e.fragments[0].negativeCells,[]);
+});

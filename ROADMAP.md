@@ -103,3 +103,8 @@ Ce calendrier autonome supplante les cibles préliminaires de docs/CYCLE-II-AUDI
 3. États dynamiques natifs et attaches compatibles ; grossesse et lésions via ANATOMIA/AETAS sans inventer état biologique.
 4. Fixtures, tests déterminisme/reprise, géométrie, poses, compatibilité, absence de vêtement inventé ; exemples 3D et benchmark.
 5. Recette COUPLING/ARKHÉ avec D3 ; vérifier absence de reconstruction anatomique et de sprite humain distant ; clôturer #2 seulement après validation.
+
+
+### GENERALIZATIO I — état candidat
+
+TER-03/M01–M04/M07/M10–M11 : noyau planaire, projections, sections, intégrale et deltas implémentés/ciblés ; filtre certifié, domaines réels et filiation ouverts.

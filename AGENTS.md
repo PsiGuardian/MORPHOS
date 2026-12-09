@@ -82,3 +82,7 @@ réutiliser les mécanismes existants. Respecter l'autorité native du framework
 aucune nouvelle dépendance ou double autorité ne découle de FUNDAMENTA.
 
 Application MORPHOS : classer géométrie, topologie, anatomie, invariances, approximations de représentation et croissance. Les coûts physiques et leur validation restent sous l'autorité HYDROS ; une symétrie visuelle n'est pas une loi physique.
+
+
+## GENERALIZATIO III · DYNAMICA
+Lire `docs/GENERALIZATIO-III-DYNAMICA.md` avant toute modification des nouvelles capacités. Préserver les refus, les budgets, la séparation entre observations géométriques, réponse mécanique candidate et autorité native. Ne pas annoncer l'admission dynamique intégrale, ni modifier les vendors sans lot qualifié.
