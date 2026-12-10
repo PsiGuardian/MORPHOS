@@ -7,18 +7,19 @@ const key=a=>a.n+'/'+a.d,serial=a=>({n:String(a.n),d:String(a.d)}),point=p=>p.ma
 const check=(v,m)=>{if(!v)throw new TypeError('DIVISIO '+m);};
 function validate(rings){check(Array.isArray(rings)&&rings.length>=1&&rings.length<=8&&rings.every(r=>Array.isArray(r)&&r.length>=3&&r.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))&&rings.reduce((s,r)=>s+r.length,0)<=40,'ring budget');return preparePolygonalFootprint(rings).mesh.exactArea;}
 // Shared event detector for affine trajectories, in absolute time.
-export function detectFrontContacts(edges,vertices,after){
+export function detectFrontContacts(edges,vertices,after,rootCache=null){
  const at=(i,t)=>vertices[i].p.map((x,k)=>add(x,mul(vertices[i].v[k],t))),root=(a,b)=>b.n===0n?null:div(neg(a),b);
+ const memo=(k,compute)=>{if(!rootCache||!k)return compute();if(rootCache.has(k))return rootCache.get(k);const v=compute();if(rootCache.size>=8192)rootCache.delete(rootCache.keys().next().value);rootCache.set(k,v);return v;};
  let first=null,contacts=[];
  const put=(t,event)=>{if(t===null||cmp(t,after)<=0)return;if(first===null||cmp(t,first)<0){first=t;contacts=[];}if(cmp(t,first)===0)contacts.push(event);};
  for(const [i,e] of edges.entries()){
-  const a=vertices[e.a],b=vertices[e.b],t=root(dot(diff(b.p,a.p),e.d),dot(diff(b.v,a.v),e.d));
+  const a=vertices[e.a],b=vertices[e.b],t=memo(e.cacheKey?'c:'+e.cacheKey:null,()=>root(dot(diff(b.p,a.p),e.d),dot(diff(b.v,a.v),e.d)));
   if(t&&cmp(t,after)>0&&at(e.a,t).every((p,k)=>cmp(p,at(e.b,t)[k])===0))put(t,{kind:'edge-collapse',ring:e.ring,edge:e.edge,point:point(at(e.a,t))});
  }
  for(const [i,v] of vertices.entries())for(const [k,e] of edges.entries()){
   if(v.incident.includes(k))continue;
-  const a=sub(dot(e.n,v.p),e.c),b=sub(dot(e.n,v.v),e.v),ts=[];
-  if(b.n!==0n)ts.push(root(a,b));else if(a.n===0n){for(const j of [e.a,e.b])ts.push(root(dot(diff(v.p,vertices[j].p),e.d),dot(diff(v.v,vertices[j].v),e.d)));}
+  const ts=memo(v.cacheKey&&e.cacheKey?'v:'+v.cacheKey+'|'+e.cacheKey:null,()=>{const a=sub(dot(e.n,v.p),e.c),b=sub(dot(e.n,v.v),e.v),ts=[];
+   if(b.n!==0n)ts.push(root(a,b));else if(a.n===0n){for(const j of [e.a,e.b])ts.push(root(dot(diff(v.p,vertices[j].p),e.d),dot(diff(v.v,vertices[j].v),e.d)));}return ts;});
   for(const t of ts){if(!t||cmp(t,after)<=0||first&&cmp(t,first)>0)continue;const p=at(i,t),u=at(e.a,t),w=at(e.b,t);if(dot(diff(p,u),e.d).n<0n||dot(diff(w,p),e.d).n<0n)continue;put(t,{kind:'vertex-edge-contact',vertex:{ring:v.ring,index:v.vertex,reflex:v.reflex},edge:{ring:e.ring,index:e.edge},point:point(p),interior:dot(diff(p,u),e.d).n>0n&&dot(diff(w,p),e.d).n>0n});}
  }
  return {first,contacts,at};
