@@ -63,10 +63,34 @@ function collectiveBoundary(g,t){
  }
  return cycles;
 }
-export function computeKineticFront({ring,rings,speeds,times=[],maxEvents=64,transactions='collective',schedule='cached'}={}){
- check(transactions==='collective'||transactions==='legacy','transaction mode');check(schedule==='cached'||schedule==='scan','schedule mode');
+// Reconstruct positively oriented strips over the certified kinetic intervals.
+// A strip carries its support and exact arrival time at every corner. The
+// boundary chain telescopes through certified transactions; positive winding
+// of every convex strip establishes exclusive coverage of the original region.
+function sweptSurface(phases,expected){
+ const faces=[],creases=[];let area=z,integral=z;
+ for(const {from,to,g} of phases){
+  const a=positions(g,from),b=positions(g,to);let phaseArea=z;
+  for(const e of g.edges){
+   const raw=[{p:a[e.a],t:from},{p:a[e.b],t:from},{p:b[e.b],t:to},{p:b[e.a],t:to}];
+   const r=raw.filter((v,i)=>!eq(v.p,raw[(i+3)%4].p));
+   check(r.length>=3&&r.every((v,i)=>turn(v.p,r[(i+1)%r.length].p,r[(i+2)%r.length].p).n>=0n),'nonconvex swept strip');
+   check(r.every(({p,t})=>cmp(dot(e.n,p),add(e.c,mul(e.v,t)))===0),'swept support');
+   const ar=mul(half,sumArea(r.map(v=>v.p)));check(ar.n>0n,'nonpositive swept strip');phaseArea=add(phaseArea,ar);
+   for(let i=1;i<r.length-1;i++){const u=r[0],v=r[i],w=r[i+1],twice=turn(u.p,v.p,w.p);check(twice.n>=0n,'inverted swept triangle');integral=add(integral,div(mul(twice,add(add(u.t,v.t),w.t)),q(6n)));}
+   faces.push({sources:e.sources.slice(),areaM2:serial(ar),corners:r.map(({p,t})=>({point:pt(p),time:serial(t)}))});
+  }
+  const balance=mul(half,sub(section(g,from).reduce((s,r)=>add(s,sumArea(r)),z),section(g,to).reduce((s,r)=>add(s,sumArea(r)),z)));
+  check(cmp(phaseArea,balance)===0,'swept phase area');area=add(area,phaseArea);
+  for(const v of g.vertices){const u=a[v.incident[1]],w=b[v.incident[1]];if(!eq(u,w))creases.push({a:pt(u),b:pt(w),from:serial(from),to:serial(to),kind:v.reflex?'valley':'hip',sources:v.incident.map(i=>g.edges[i].sources)});}
+ }
+ check(cmp(area,expected)===0,'swept footprint area');
+ return {version:1,contract:'SUPERFICIES-v1',exactAreaM2:serial(area),arrivalIntegral:serial(integral),faces,creases,coverage:'oriented-strip-partition',physicalEvaluation:'not-performed'};
+}
+export function computeKineticFront({ring,rings,speeds,times=[],maxEvents=64,transactions='collective',schedule='cached',swept=false}={}){
+ check(typeof swept==='boolean','swept option');check(transactions==='collective'||transactions==='legacy','transaction mode');check(schedule==='cached'||schedule==='scan','schedule mode');
  const multi=rings!==undefined;check(!multi||ring===undefined,'provide ring or rings');rings=multi?rings:[ring];
- check(Array.isArray(rings)&&rings.length>=1&&rings.length<=8&&rings.every(r=>Array.isArray(r)&&r.length>=3&&r.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))&&rings.reduce((s,r)=>s+r.length,0)<=40,'ring budget');preparePolygonalFootprint(rings);
+ check(Array.isArray(rings)&&rings.length>=1&&rings.length<=8&&rings.every(r=>Array.isArray(r)&&r.length>=3&&r.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))&&rings.reduce((s,r)=>s+r.length,0)<=40,'ring budget');const expected=preparePolygonalFootprint(rings).mesh.exactArea;
  speeds=speeds===undefined?rings.map(r=>r.map(()=>1)):multi?speeds:[speeds];check(Array.isArray(speeds)&&speeds.length===rings.length&&speeds.every((v,i)=>Array.isArray(v)&&v.length===rings[i].length&&v.every(x=>Number.isFinite(x)&&x>0)),'speeds');check(Array.isArray(times)&&times.length<=128&&times.every(t=>Number.isFinite(t)&&t>=0)&&Number.isInteger(maxEvents)&&maxEvents>=1&&maxEvents<=64,'query budget');
  let offset=0;const initial=rings.map((r,i)=>{const e=supports(r,speeds[i],i===0,offset);offset+=r.length;return e;});const ids=new WeakMap();let uid=0;const identity=schedule==='cached'?e=>{if(!ids.has(e))ids.set(e,++uid);return ids.get(e);}:null,rootCache=identity?new Map():null;let cycles=initial,g=graph(cycles,identity),now=z,status='complete',reason=null;const events=[],phases=[],traces=[];let pending=null;
  while(cycles.length){const {first,contacts}=pending??detectFrontContacts(g.edges,g.vertices,now,rootCache);pending=null;if(!first){status='stopped';reason='no future event';break;}if(!certify(g,mid(now,first))){status='stopped';reason='uncertified open interval';break;}
@@ -89,5 +113,5 @@ export function computeKineticFront({ring,rings,speeds,times=[],maxEvents=64,tra
   if(failure){status='stopped';reason=failure;break;}cycles=next;g=candidate;if(events.length>=maxEvents&&cycles.length){status='stopped';reason='event budget';break;}
  }
  const snapshots=times.map(t=>{const x=binary(t),p=phases.find(p=>cmp(x,p.from)>=0&&cmp(x,p.to)<0);if(p)return {time:serial(x),status:cmp(x,p.from)===0&&p.from.n>0n?'contact':'front',rings:section(p.g,x).map(r=>r.map(pt)),edgeSources:p.g.edges.map(e=>({ring:e.ring,edge:e.edge,sources:e.sources}))};if(status==='complete'&&cmp(x,now)>=0)return {time:serial(x),status:'extinct',rings:[]};if(cmp(x,now)===0&&events.at(-1)?.kind!=='unresolved'&&g)return {time:serial(x),status:'contact',rings:section(g,x).map(r=>r.map(pt))};return {time:serial(x),status:'unresolved',rings:null};});
- return {version:1,contract:'CONNECTIVITAS-v1',status,reason,reachedTime:serial(now),initialSources:initial.flat().map(e=>e.sources),...(multi?{sourceRings:rings.flatMap((r,j)=>r.map((_,i)=>({ring:j,edge:i})))}:{}),events,traces,snapshots,physicalEvaluation:'not-performed'};
+ return {version:1,contract:'CONNECTIVITAS-v1',status,reason,reachedTime:serial(now),initialSources:initial.flat().map(e=>e.sources),...(multi?{sourceRings:rings.flatMap((r,j)=>r.map((_,i)=>({ring:j,edge:i})))}:{}),events,traces,snapshots,...(swept?{surface:status==='complete'?sweptSurface(phases,expected):null}:{}),physicalEvaluation:'not-performed'};
 }
