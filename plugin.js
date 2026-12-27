@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.55",
-  "sourceBase": "b26b2ba676852f514079f22b79b4f7be67455d67",
+  "frameworkVersion": "1.2.0-alpha.56",
+  "sourceBase": "f08e3c8d32c2ceba2389a7b1abe4c8312e5af6be",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",
@@ -48,6 +48,7 @@ export const manifest=deepFreeze({
     "src/anatomy/radiatio.js",
     "src/anatomy/regeneratio.js",
     "src/anatomy/renovatio.js",
+    "src/anatomy/rig-retarget.js",
     "src/anatomy/selectio.js",
     "src/anatomy/spatial-ik.js",
     "src/anatomy/speciatio.js",
@@ -66,20 +67,13 @@ export const manifest=deepFreeze({
     "src/core/validation.js",
     "src/fabrica/client.js",
     "src/form/architectura.js",
-    "src/form/grammatica.js",
-    "src/form/polygonum.js",
-    "src/form/structura.js",
-    "src/form/tectum.js",
-    "src/form/superficies.js",
-    "src/geometry/polygonal-front.js",
-    "src/geometry/polygonal-division.js",
-    "src/geometry/polygonal-connectivity.js",
     "src/form/automatis.js",
     "src/form/compositio.js",
     "src/form/conversio.js",
     "src/form/convex-cells.js",
     "src/form/energia.js",
     "src/form/fabricatio.js",
+    "src/form/grammatica.js",
     "src/form/habitabilitas.js",
     "src/form/informatio.js",
     "src/form/infrastructura.js",
@@ -89,19 +83,27 @@ export const manifest=deepFreeze({
     "src/form/memoria.js",
     "src/form/native-structure.js",
     "src/form/operations.js",
+    "src/form/polygonum.js",
     "src/form/regulatio.js",
+    "src/form/structura.js",
     "src/form/structure-scene.js",
     "src/form/structure.js",
+    "src/form/superficies.js",
+    "src/form/tectum.js",
     "src/form/territorium.js",
     "src/form/transmissio.js",
     "src/form/vehiculum.js",
     "src/geometry/compiler.js",
     "src/geometry/exact-convex.js",
-    "src/geometry/exact-rational.js",
     "src/geometry/exact-planar.js",
+    "src/geometry/exact-rational.js",
+    "src/geometry/exact-surface-complex.js",
+    "src/geometry/planar-alignment.js",
+    "src/geometry/polygonal-connectivity.js",
+    "src/geometry/polygonal-division.js",
+    "src/geometry/polygonal-front.js",
     "src/geometry/primitives.js",
     "src/geometry/rectilinear-footprint.js",
-    "src/geometry/planar-alignment.js",
     "src/geometry/terrain-strip.js",
     "src/materials/composite.js",
     "src/materials/registry.js",
@@ -121,77 +123,478 @@ export const manifest=deepFreeze({
     "src/projection/scheduler.js",
     "src/projection/subjective-form.js",
     "src/release.js",
-    "src/sdk/session.js",
-    "src/geometry/exact-surface-complex.js"
+    "src/sdk/session.js"
   ],
   "vendorFiles": [
-    "src/form/grammatica.js",
-    "src/form/polygonum.js",
-    "src/form/structura.js",
-    "src/form/tectum.js",
-    "src/form/superficies.js",
-    "src/geometry/polygonal-front.js",
-    "src/geometry/polygonal-division.js",
-    "src/geometry/polygonal-connectivity.js",
-    "src/geometry/compiler.js",
-    "src/materials/registry.js",
     "LICENSE",
     "plugin.js",
     "src/anatomy/kinesis.js",
     "src/anatomy/morphogenesis.js",
+    "src/anatomy/rig-retarget.js",
     "src/anatomy/spatial-ik.js",
     "src/core/math.js",
     "src/core/validation.js",
+    "src/form/grammatica.js",
+    "src/form/polygonum.js",
+    "src/form/structura.js",
+    "src/form/superficies.js",
+    "src/form/tectum.js",
+    "src/geometry/compiler.js",
     "src/geometry/exact-convex.js",
-    "src/geometry/exact-rational.js",
     "src/geometry/exact-planar.js",
+    "src/geometry/exact-rational.js",
+    "src/geometry/exact-surface-complex.js",
+    "src/geometry/planar-alignment.js",
+    "src/geometry/polygonal-connectivity.js",
+    "src/geometry/polygonal-division.js",
+    "src/geometry/polygonal-front.js",
     "src/geometry/primitives.js",
     "src/geometry/rectilinear-footprint.js",
-    "src/geometry/planar-alignment.js",
     "src/geometry/terrain-strip.js",
-    "src/geometry/exact-surface-complex.js"
+    "src/materials/registry.js"
   ],
   "capabilities": [
-    {"id":"geometry.compileShape","module":"src/geometry/compiler.js","symbol":"compileShape","kind":"query","dependencies":["src/core/validation.js","src/core/math.js","src/geometry/primitives.js","src/materials/registry.js"]},
-    {"id":"geometry.computeKineticFront","module":"src/geometry/polygonal-connectivity.js","symbol":"computeKineticFront","kind":"query","dependencies":["src/geometry/polygonal-division.js","src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"geometry.computeFirstFrontEvent","module":"src/geometry/polygonal-division.js","symbol":"computeFirstFrontEvent","kind":"query","dependencies":["src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"geometry.computeOrthogonalInset","module":"src/geometry/polygonal-division.js","symbol":"computeOrthogonalInset","kind":"query","dependencies":["src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"geometry.computeConvexFront","module":"src/geometry/polygonal-front.js","symbol":"computeConvexFront","kind":"query","dependencies":["src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"form.generateKineticRoof","module":"src/form/superficies.js","symbol":"generateKineticRoof","kind":"query","dependencies":["src/geometry/polygonal-connectivity.js","src/geometry/polygonal-division.js","src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"form.generatePitchedRoof","module":"src/form/tectum.js","symbol":"generatePitchedRoof","kind":"query","dependencies":["src/form/polygonum.js","src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"form.generateWallStructure","module":"src/form/structura.js","symbol":"generateWallStructure","kind":"query","dependencies":["src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"form.generatePolygonalEnvelope","module":"src/form/polygonum.js","symbol":"generatePolygonalEnvelope","kind":"query","dependencies":["src/geometry/exact-planar.js","src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"form.generateMorphologicalDesign","module":"src/form/grammatica.js","symbol":"generateMorphologicalDesign","kind":"query","dependencies":["src/core/validation.js","src/core/math.js"]},
-    {"id":"geometry.transformExactSurfaceComplex","module":"src/geometry/exact-surface-complex.js","symbol":"transformExactSurfaceComplex","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
-    {"id":"geometry.integrateExactHeightDifference","module":"src/geometry/exact-surface-complex.js","symbol":"integrateExactHeightDifference","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
-    {"id":"geometry.compileExactSurfaceAssembly","module":"src/geometry/exact-surface-complex.js","symbol":"compileExactSurfaceAssembly","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
-    {"id":"geometry.classifyExactSheetAgainstSolids","module":"src/geometry/exact-convex.js","symbol":"classifyExactSheetAgainstSolids","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.relateExactSurfaceComplex","module":"src/geometry/exact-surface-complex.js","symbol":"relateExactSurfaceComplex","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
-    {"id":"geometry.projectExactSurfaceComplex","module":"src/geometry/exact-surface-complex.js","symbol":"projectExactSurfaceComplex","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
-    {"id":"geometry.orient3dFiltered","module":"src/geometry/exact-surface-complex.js","symbol":"orient3dFiltered","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
-    {"id":"geometry.intersectExactTriangles","module":"src/geometry/exact-surface-complex.js","symbol":"intersectExactTriangles","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
-    {"id":"geometry.composeExactSurfaceComplex","module":"src/geometry/exact-surface-complex.js","symbol":"composeExactSurfaceComplex","kind":"query","dependencies":["src/geometry/exact-rational.js","src/geometry/exact-planar.js","src/core/validation.js"]},
-    {"id":"geometry.triangulateExactPlanar","module":"src/geometry/exact-planar.js","symbol":"triangulateExactPlanar","kind":"query","dependencies":["src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"geometry.projectExactPlanar","module":"src/geometry/exact-planar.js","symbol":"projectExactPlanar","kind":"query","dependencies":["src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"geometry.diffExactPlanar","module":"src/geometry/exact-planar.js","symbol":"diffExactPlanar","kind":"query","dependencies":["src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"geometry.integrateExactPlanarField","module":"src/geometry/exact-planar.js","symbol":"integrateExactPlanarField","kind":"query","dependencies":["src/geometry/exact-rational.js","src/core/validation.js"]},
-    {"id":"geometry.admitCompiledBox","module":"src/geometry/exact-convex.js","symbol":"admitCompiledBox","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.admitExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"admitExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.intersectExactConvex","module":"src/geometry/exact-convex.js","symbol":"intersectExactConvex","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.measureExactUnion","module":"src/geometry/exact-convex.js","symbol":"measureExactUnion","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.diagnoseExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"diagnoseExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.splitExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"splitExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.projectExactConvexCell","module":"src/geometry/exact-convex.js","symbol":"projectExactConvexCell","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.admitDecodedConvexMesh","module":"src/geometry/exact-convex.js","symbol":"admitDecodedConvexMesh","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.observeExactSegment","module":"src/geometry/exact-convex.js","symbol":"observeExactSegment","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.buildExactBoundary","module":"src/geometry/exact-convex.js","symbol":"buildExactBoundary","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.projectExactBoundary","module":"src/geometry/exact-convex.js","symbol":"projectExactBoundary","kind":"query","dependencies":["src/core/math.js","src/core/validation.js","src/geometry/primitives.js","src/geometry/exact-rational.js"]},
-    {"id":"geometry.projectRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"projectRectilinearFootprint","kind":"query","dependencies":[]},
-    {"id":"geometry.sampleRectilinearFootprint","module":"src/geometry/rectilinear-footprint.js","symbol":"sampleRectilinearFootprint","kind":"query","dependencies":[]},
-    {"id": "geometry.designPlanarAlignment", "module": "src/geometry/planar-alignment.js", "symbol": "designPlanarAlignment", "kind": "query", "dependencies": ["src/core/math.js", "src/core/validation.js"]},
-    {"id":"geometry.designAdaptivePlanarAlignment","module":"src/geometry/planar-alignment.js","symbol":"designAdaptivePlanarAlignment","kind":"query","dependencies":["src/core/math.js","src/core/validation.js"]},
-    {"id":"geometry.designVariableTerrainStrip","module":"src/geometry/terrain-strip.js","symbol":"designVariableTerrainStrip","kind":"query","dependencies":[]},
-    {"id": "geometry.samplePlanarAlignment", "module": "src/geometry/planar-alignment.js", "symbol": "samplePlanarAlignment", "kind": "query", "dependencies": ["src/core/math.js", "src/core/validation.js"]},
+    {
+      "id": "geometry.compileShape",
+      "module": "src/geometry/compiler.js",
+      "symbol": "compileShape",
+      "kind": "query",
+      "dependencies": [
+        "src/core/validation.js",
+        "src/core/math.js",
+        "src/geometry/primitives.js",
+        "src/materials/registry.js"
+      ]
+    },
+    {
+      "id": "geometry.computeKineticFront",
+      "module": "src/geometry/polygonal-connectivity.js",
+      "symbol": "computeKineticFront",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/polygonal-division.js",
+        "src/form/polygonum.js",
+        "src/geometry/exact-planar.js",
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.computeFirstFrontEvent",
+      "module": "src/geometry/polygonal-division.js",
+      "symbol": "computeFirstFrontEvent",
+      "kind": "query",
+      "dependencies": [
+        "src/form/polygonum.js",
+        "src/geometry/exact-planar.js",
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.computeOrthogonalInset",
+      "module": "src/geometry/polygonal-division.js",
+      "symbol": "computeOrthogonalInset",
+      "kind": "query",
+      "dependencies": [
+        "src/form/polygonum.js",
+        "src/geometry/exact-planar.js",
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.computeConvexFront",
+      "module": "src/geometry/polygonal-front.js",
+      "symbol": "computeConvexFront",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-planar.js",
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "form.generateKineticRoof",
+      "module": "src/form/superficies.js",
+      "symbol": "generateKineticRoof",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/polygonal-connectivity.js",
+        "src/geometry/polygonal-division.js",
+        "src/form/polygonum.js",
+        "src/geometry/exact-planar.js",
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "form.generatePitchedRoof",
+      "module": "src/form/tectum.js",
+      "symbol": "generatePitchedRoof",
+      "kind": "query",
+      "dependencies": [
+        "src/form/polygonum.js",
+        "src/geometry/exact-planar.js",
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "form.generateWallStructure",
+      "module": "src/form/structura.js",
+      "symbol": "generateWallStructure",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-planar.js",
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "form.generatePolygonalEnvelope",
+      "module": "src/form/polygonum.js",
+      "symbol": "generatePolygonalEnvelope",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-planar.js",
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "form.generateMorphologicalDesign",
+      "module": "src/form/grammatica.js",
+      "symbol": "generateMorphologicalDesign",
+      "kind": "query",
+      "dependencies": [
+        "src/core/validation.js",
+        "src/core/math.js"
+      ]
+    },
+    {
+      "id": "geometry.transformExactSurfaceComplex",
+      "module": "src/geometry/exact-surface-complex.js",
+      "symbol": "transformExactSurfaceComplex",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/geometry/exact-planar.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.integrateExactHeightDifference",
+      "module": "src/geometry/exact-surface-complex.js",
+      "symbol": "integrateExactHeightDifference",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/geometry/exact-planar.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.compileExactSurfaceAssembly",
+      "module": "src/geometry/exact-surface-complex.js",
+      "symbol": "compileExactSurfaceAssembly",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/geometry/exact-planar.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.classifyExactSheetAgainstSolids",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "classifyExactSheetAgainstSolids",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.relateExactSurfaceComplex",
+      "module": "src/geometry/exact-surface-complex.js",
+      "symbol": "relateExactSurfaceComplex",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/geometry/exact-planar.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.projectExactSurfaceComplex",
+      "module": "src/geometry/exact-surface-complex.js",
+      "symbol": "projectExactSurfaceComplex",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/geometry/exact-planar.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.orient3dFiltered",
+      "module": "src/geometry/exact-surface-complex.js",
+      "symbol": "orient3dFiltered",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/geometry/exact-planar.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.intersectExactTriangles",
+      "module": "src/geometry/exact-surface-complex.js",
+      "symbol": "intersectExactTriangles",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/geometry/exact-planar.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.composeExactSurfaceComplex",
+      "module": "src/geometry/exact-surface-complex.js",
+      "symbol": "composeExactSurfaceComplex",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/geometry/exact-planar.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.triangulateExactPlanar",
+      "module": "src/geometry/exact-planar.js",
+      "symbol": "triangulateExactPlanar",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.projectExactPlanar",
+      "module": "src/geometry/exact-planar.js",
+      "symbol": "projectExactPlanar",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.diffExactPlanar",
+      "module": "src/geometry/exact-planar.js",
+      "symbol": "diffExactPlanar",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.integrateExactPlanarField",
+      "module": "src/geometry/exact-planar.js",
+      "symbol": "integrateExactPlanarField",
+      "kind": "query",
+      "dependencies": [
+        "src/geometry/exact-rational.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.admitCompiledBox",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "admitCompiledBox",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.admitExactConvexCell",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "admitExactConvexCell",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.intersectExactConvex",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "intersectExactConvex",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.measureExactUnion",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "measureExactUnion",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.diagnoseExactConvexCell",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "diagnoseExactConvexCell",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.splitExactConvexCell",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "splitExactConvexCell",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.projectExactConvexCell",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "projectExactConvexCell",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.admitDecodedConvexMesh",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "admitDecodedConvexMesh",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.observeExactSegment",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "observeExactSegment",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.buildExactBoundary",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "buildExactBoundary",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.projectExactBoundary",
+      "module": "src/geometry/exact-convex.js",
+      "symbol": "projectExactBoundary",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js",
+        "src/geometry/primitives.js",
+        "src/geometry/exact-rational.js"
+      ]
+    },
+    {
+      "id": "geometry.projectRectilinearFootprint",
+      "module": "src/geometry/rectilinear-footprint.js",
+      "symbol": "projectRectilinearFootprint",
+      "kind": "query",
+      "dependencies": []
+    },
+    {
+      "id": "geometry.sampleRectilinearFootprint",
+      "module": "src/geometry/rectilinear-footprint.js",
+      "symbol": "sampleRectilinearFootprint",
+      "kind": "query",
+      "dependencies": []
+    },
+    {
+      "id": "geometry.designPlanarAlignment",
+      "module": "src/geometry/planar-alignment.js",
+      "symbol": "designPlanarAlignment",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.designAdaptivePlanarAlignment",
+      "module": "src/geometry/planar-alignment.js",
+      "symbol": "designAdaptivePlanarAlignment",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js"
+      ]
+    },
+    {
+      "id": "geometry.designVariableTerrainStrip",
+      "module": "src/geometry/terrain-strip.js",
+      "symbol": "designVariableTerrainStrip",
+      "kind": "query",
+      "dependencies": []
+    },
+    {
+      "id": "geometry.samplePlanarAlignment",
+      "module": "src/geometry/planar-alignment.js",
+      "symbol": "samplePlanarAlignment",
+      "kind": "query",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js"
+      ]
+    },
     {
       "id": "geometry.designTerrainStrip",
       "module": "src/geometry/terrain-strip.js",
@@ -371,6 +774,16 @@ export const manifest=deepFreeze({
       "symbol": "humanoidPose",
       "kind": "geometry",
       "dependencies": []
+    },
+    {
+      "id": "anatomy.rig-retarget.prepareRigidRigRetarget",
+      "module": "src/anatomy/rig-retarget.js",
+      "symbol": "prepareRigidRigRetarget",
+      "kind": "geometry",
+      "dependencies": [
+        "src/core/math.js",
+        "src/core/validation.js"
+      ]
     }
   ]
 });
@@ -392,7 +805,8 @@ const loaders=Object.freeze({
   "src/geometry/terrain-strip.js":()=>import("./src/geometry/terrain-strip.js"),
   "src/core/math.js":()=>import("./src/core/math.js"),
   "src/anatomy/spatial-ik.js":()=>import("./src/anatomy/spatial-ik.js"),
-  "src/anatomy/morphogenesis.js":()=>import("./src/anatomy/morphogenesis.js")
+  "src/anatomy/morphogenesis.js":()=>import("./src/anatomy/morphogenesis.js"),
+  "src/anatomy/rig-retarget.js":()=>import("./src/anatomy/rig-retarget.js")
 });
 const modules=new Map();
 const capabilities=new Map(manifest.capabilities.map(row=>[row.id,row]));

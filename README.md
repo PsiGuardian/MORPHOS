@@ -1,3 +1,7 @@
+## 1.2.0-alpha.56 — ANATOMIA · RETARGET (candidat autonome)
+
+Transfert des canaux entre squelettes homologues : conservation des dimensions natives et des rotations relatives ; contrat, refus et qualification dans [docs/ANATOMIA-RIG-RETARGET.md](docs/ANATOMIA-RIG-RETARGET.md). Aucun contact physique ni rendu validé.
+
 ## 1.2.0-alpha.45 — ARCHITECTURA I · GRAMMATICA (candidat autonome)
 
 Grammaire déclarative de subdivisions orthogonales, choix par graine et filiation, émission du design GENESIS natif avec volumes vides explicites. Voir [docs/GRAMMATICA-v1.md](docs/GRAMMATICA-v1.md). Aucune admission physique, polygonale ou intégration Origins.

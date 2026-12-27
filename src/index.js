@@ -154,3 +154,4 @@ export {designVariableTerrainStrip} from './geometry/terrain-strip.js';
 export * from './geometry/exact-surface-complex.js';
 
 export * from './form/grammatica.js';
+export * from './anatomy/rig-retarget.js';
