@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.58",
-  "sourceBase": "0ad1e4f44d9e097214cf18adb5123f8811c50691",
+  "frameworkVersion": "1.2.0-alpha.59",
+  "sourceBase": "00d3cd6083f3c212d9b48780d34208b3cebfb1b8",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",
@@ -124,7 +124,8 @@ export const manifest=deepFreeze({
     "src/projection/subjective-form.js",
     "src/release.js",
     "src/sdk/session.js",
-    "src/geometry/panel.js"
+    "src/geometry/panel.js",
+    "src/geometry/surface-map.js"
   ],
   "vendorFiles": [
     "LICENSE",
@@ -153,7 +154,8 @@ export const manifest=deepFreeze({
     "src/geometry/rectilinear-footprint.js",
     "src/geometry/terrain-strip.js",
     "src/materials/registry.js",
-    "src/geometry/panel.js"
+    "src/geometry/panel.js",
+    "src/geometry/surface-map.js"
   ],
   "capabilities": [
     {
@@ -802,6 +804,13 @@ export const manifest=deepFreeze({
       "dependencies": []
     },
     {
+      "id": "geometry.surfaceMap",
+      "module": "src/geometry/surface-map.js",
+      "symbol": "surfaceMap",
+      "kind": "geometry",
+      "dependencies": []
+    },
+    {
       "id": "geometry.panel.remeshPanel",
       "module": "src/geometry/panel.js",
       "symbol": "remeshPanel",
@@ -811,6 +820,7 @@ export const manifest=deepFreeze({
   ]
 });
 const loaders=Object.freeze({
+  "src/geometry/surface-map.js":()=>import("./src/geometry/surface-map.js"),
   "src/geometry/compiler.js":()=>import("./src/geometry/compiler.js"),
   "src/geometry/polygonal-connectivity.js":()=>import("./src/geometry/polygonal-connectivity.js"),
   "src/geometry/polygonal-division.js":()=>import("./src/geometry/polygonal-division.js"),
