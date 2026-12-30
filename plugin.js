@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.56",
-  "sourceBase": "f08e3c8d32c2ceba2389a7b1abe4c8312e5af6be",
+  "frameworkVersion": "1.2.0-alpha.57",
+  "sourceBase": "74a0316e0cd21b63c890170613b6e1bceaa3f426",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",
@@ -123,7 +123,8 @@ export const manifest=deepFreeze({
     "src/projection/scheduler.js",
     "src/projection/subjective-form.js",
     "src/release.js",
-    "src/sdk/session.js"
+    "src/sdk/session.js",
+    "src/geometry/panel.js"
   ],
   "vendorFiles": [
     "LICENSE",
@@ -151,7 +152,8 @@ export const manifest=deepFreeze({
     "src/geometry/primitives.js",
     "src/geometry/rectilinear-footprint.js",
     "src/geometry/terrain-strip.js",
-    "src/materials/registry.js"
+    "src/materials/registry.js",
+    "src/geometry/panel.js"
   ],
   "capabilities": [
     {
@@ -784,6 +786,20 @@ export const manifest=deepFreeze({
         "src/core/math.js",
         "src/core/validation.js"
       ]
+    },
+    {
+      "id": "geometry.panel.samplePanel",
+      "module": "src/geometry/panel.js",
+      "symbol": "samplePanel",
+      "kind": "geometry",
+      "dependencies": []
+    },
+    {
+      "id": "geometry.panel.refinePanel",
+      "module": "src/geometry/panel.js",
+      "symbol": "refinePanel",
+      "kind": "geometry",
+      "dependencies": []
     }
   ]
 });
@@ -806,6 +822,7 @@ const loaders=Object.freeze({
   "src/core/math.js":()=>import("./src/core/math.js"),
   "src/anatomy/spatial-ik.js":()=>import("./src/anatomy/spatial-ik.js"),
   "src/anatomy/morphogenesis.js":()=>import("./src/anatomy/morphogenesis.js"),
+  "src/geometry/panel.js":()=>import("./src/geometry/panel.js"),
   "src/anatomy/rig-retarget.js":()=>import("./src/anatomy/rig-retarget.js")
 });
 const modules=new Map();

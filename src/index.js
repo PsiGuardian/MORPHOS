@@ -155,3 +155,4 @@ export * from './geometry/exact-surface-complex.js';
 
 export * from './form/grammatica.js';
 export * from './anatomy/rig-retarget.js';
+export * from './geometry/panel.js';
