@@ -4,8 +4,8 @@ const deepFreeze=value=>{if(value&&typeof value==='object'){for(const v of Objec
 export const manifest=deepFreeze({
   "abi": 1,
   "framework": "MORPHOS",
-  "frameworkVersion": "1.2.0-alpha.57",
-  "sourceBase": "74a0316e0cd21b63c890170613b6e1bceaa3f426",
+  "frameworkVersion": "1.2.0-alpha.58",
+  "sourceBase": "0ad1e4f44d9e097214cf18adb5123f8811c50691",
   "modules": [
     "adapters/coupling/human-identity.js",
     "adapters/worker/browser.js",
@@ -798,6 +798,13 @@ export const manifest=deepFreeze({
       "id": "geometry.panel.refinePanel",
       "module": "src/geometry/panel.js",
       "symbol": "refinePanel",
+      "kind": "geometry",
+      "dependencies": []
+    },
+    {
+      "id": "geometry.panel.remeshPanel",
+      "module": "src/geometry/panel.js",
+      "symbol": "remeshPanel",
       "kind": "geometry",
       "dependencies": []
     }

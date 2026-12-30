@@ -1,6 +1,6 @@
 {
   "name": "@arkhe/morphos",
-  "version": "1.2.0-alpha.57",
+  "version": "1.2.0-alpha.58",
   "private": true,
   "type": "module",
   "engines": {
@@ -24,6 +24,7 @@
     "benchmark:fabrica": "node examples/fabrica/benchmark.js",
     "benchmark:sdk": "node examples/sdk/benchmark.js",
     "test:plugin": "node --test tests/vendor-plugin.test.js",
+    "benchmark:panel": "node examples/panel-benchmark.js",
     "benchmark:grammatica": "node examples/grammatica-benchmark.mjs"
   },
   "license": "MIT"
